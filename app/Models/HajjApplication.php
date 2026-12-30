@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+
+use App\Traits\BelongsToSeason;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class HajjApplication extends Model
 {
+    use BelongsToSeason;
     use HasFactory, SoftDeletes;
 
     protected $guarded = ['id'];

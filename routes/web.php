@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\SeasonController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ExpenseController;
@@ -102,6 +103,20 @@ Route::middleware('auth')->group(function () {
         | USER MODULE (FIXED)
         |-------------------------
         */
+        Route::controller(SeasonController::class)
+            ->prefix('season')
+            ->group(function () {
+                Route::get('/', 'index')->name('season.index');
+                Route::get('create', 'create')->name('season.create');
+                Route::post('store', 'store')->name('season.store');
+                Route::get('edit/{id}', 'edit')->name('season.edit');
+                Route::put('update/{id}', 'update')->name('season.update');
+                Route::post('activate/{id}', 'activate')->name('season.activate');
+                Route::delete('delete/{id}', 'destroy')->name('season.delete');
+                Route::get('trash', 'trash')->name('season.trash');
+                Route::put('restore/{id}', 'restore')->name('season.restore');
+            });
+
         Route::controller(UserController::class)
             ->prefix('user')
             ->group(function () {

@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+
+use App\Traits\BelongsToSeason;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Laravel\Sanctum\HasApiTokens;
@@ -22,10 +24,12 @@ if (!trait_exists(HasApiTokens::class)) {
 
 class Booking extends Model
 {
+    use BelongsToSeason;
     use HasApiTokens;
     use SoftDeletes;
 
     protected $fillable = [
+        'season_id',
         'package_id',
         'client_id',
         'company_id',

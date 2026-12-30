@@ -2,14 +2,18 @@
 
 namespace App\Models;
 
+
+use App\Traits\BelongsToSeason;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class TravelRoute extends Model
 {
+    use BelongsToSeason;
     use SoftDeletes;
 
     protected $fillable = [
+        'season_id',
         'name',
         'arrival_date',
         'arrival_time',

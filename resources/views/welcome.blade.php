@@ -533,10 +533,10 @@
                     operational records.</p>
             </div>
 
-            {{-- 2 Cards Row --}}
+            {{-- Portal Card --}}
             <div class="cards-row">
 
-                {{-- CARD 1: Main Dashboard --}}
+                {{-- Main Dashboard --}}
                 <a href="{{ route('module.switch', 'main') }}" class="portal-card card-main">
                     <div class="card-band">
                         <div class="band-icon-wrap">
@@ -549,24 +549,6 @@
                         <div class="card-title">Main Dashboard</div>
                         <div class="card-cta-btn">
                             <span>Enter Main Dashboard</span>
-                            <span class="arrow-bubble">→</span>
-                        </div>
-                    </div>
-                </a>
-
-                {{-- CARD 2: Hotel Sale --}}
-                <a href="{{ route('module.switch', 'hotel_sale') }}" class="portal-card card-hotel">
-                    <div class="card-band">
-                        <div class="band-icon-wrap">
-                            <span>🏨</span>
-                        </div>
-                        <span class="band-badge">Hotel Inventory & Invoicing</span>
-                    </div>
-
-                    <div class="card-body-content">
-                        <div class="card-title">Hotel Sale</div>
-                        <div class="card-cta-btn">
-                            <span>Enter Hotel Sale</span>
                             <span class="arrow-bubble">→</span>
                         </div>
                     </div>

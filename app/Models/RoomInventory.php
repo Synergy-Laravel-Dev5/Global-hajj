@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+
+use App\Traits\BelongsToSeason;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -13,6 +15,7 @@ use App\Models\Hotel;
 
 class RoomInventory extends Model
 {
+    use BelongsToSeason;
     use HasFactory, SoftDeletes;
 
     protected $table = 'hotel_room_inventories';

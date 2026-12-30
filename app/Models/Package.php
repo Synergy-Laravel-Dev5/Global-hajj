@@ -2,17 +2,21 @@
 
 namespace App\Models;
 
+
+use App\Traits\BelongsToSeason;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Package extends Model
 {
+    use BelongsToSeason;
     use HasFactory, SoftDeletes;
 
     protected $guarded = ['id'];
 
     protected $fillable = [
+        'season_id',
         'year',
         'company_id',
         'package_number',

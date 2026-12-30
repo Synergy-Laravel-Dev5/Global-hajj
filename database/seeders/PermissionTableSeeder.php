@@ -17,6 +17,13 @@ class PermissionTableSeeder extends Seeder
         app()[PermissionRegistrar::class]->forgetCachedPermissions();
 
         $permissions = [
+            // Seasons
+            ['name' => 'season_view', 'guard_name' => 'web', 'group_name' => 'Season'],
+            ['name' => 'season_create', 'guard_name' => 'web', 'group_name' => 'Season'],
+            ['name' => 'season_edit', 'guard_name' => 'web', 'group_name' => 'Season'],
+            ['name' => 'season_activate', 'guard_name' => 'web', 'group_name' => 'Season'],
+            ['name' => 'season_trash', 'guard_name' => 'web', 'group_name' => 'Season'],
+
             // User Management
             ['name' => 'user_view', 'guard_name' => 'web', 'group_name' => 'User'],
             ['name' => 'user_create', 'guard_name' => 'web', 'group_name' => 'User'],

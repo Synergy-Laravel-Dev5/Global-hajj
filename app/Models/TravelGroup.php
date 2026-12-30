@@ -2,16 +2,20 @@
 
 namespace App\Models;
 
+
+use App\Traits\BelongsToSeason;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class TravelGroup extends Model
 {
+    use BelongsToSeason;
     use SoftDeletes;
 
     protected $table = 'travel_groups';
 
     protected $fillable = [
+        'season_id',
         'group_type',
         'group_name',
         'airline_id',

@@ -2,14 +2,18 @@
 
 namespace App\Models;
 
+
+use App\Traits\BelongsToSeason;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Flight extends Model
 {
+    use BelongsToSeason;
     use SoftDeletes;
 
     protected $fillable = [
+        'season_id',
         'airline_id',
         'name',
         'outbound_flight_no',

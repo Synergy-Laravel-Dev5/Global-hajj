@@ -25,7 +25,58 @@
                 </ul>
 
                 <!-- Right Action Navigation & User Profile -->
+                @php
+                    $__activeSeason = \App\Models\Season::active();
+                    $__allSeasons = \Illuminate\Support\Facades\Schema::hasTable('seasons')
+                        ? \App\Models\Season::orderByDesc('is_active')->orderByDesc('gregorian_year')->get()
+                        : collect();
+                @endphp
                 <ul class="list-unstyled topnav-menu mb-0 d-flex align-items-center gap-2">
+                    {{-- Active Season Quick Switcher --}}
+                    @if ($__allSeasons->count() > 0)
+                    <li class="dropdown d-none d-sm-block">
+                        <a href="#" class="topbar-nav-pill dropdown-toggle" data-bs-toggle="dropdown"
+                            style="background:rgba(17,128,50,0.38) !important;color:#FFFFFF !important;border:1px solid rgba(247,225,163,0.48) !important;"
+                            title="Active Season — click to switch">
+                            <i class="mdi mdi-calendar-star" style="color:#F7E1A3;"></i>
+                            <span>{{ $__activeSeason->name ?? 'Select Season' }}</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end shadow-lg"
+                            style="background:#04280D;border:1px solid rgba(212,160,23,0.45);border-radius:12px;min-width:240px;padding:6px;">
+                            <div class="px-3 py-1 text-uppercase fw-bold" style="font-size:10px;letter-spacing:0.8px;color:#EAC14B;">
+                                Switch Active Season
+                            </div>
+                            @foreach ($__allSeasons as $__s)
+                                @if ($__s->is_active)
+                                    <div class="dropdown-item d-flex align-items-center justify-content-between rounded-2"
+                                        style="background:rgba(212,160,23,0.18);color:#F7E1A3;font-size:12.5px;font-weight:700;">
+                                        <span>{{ $__s->name }}</span>
+                                        <i class="mdi mdi-check-circle text-warning"></i>
+                                    </div>
+                                @else
+                                    @can('season_activate')
+                                    <form action="{{ route('season.activate', $__s->id) }}" method="POST" class="m-0">
+                                        @csrf
+                                        <button type="submit" class="dropdown-item d-flex align-items-center justify-content-between rounded-2"
+                                            style="color:#E2EFE6;font-size:12.5px;">
+                                            <span>{{ $__s->name }}</span>
+                                            <span class="badge bg-success-subtle text-success" style="font-size:9.5px;">Activate</span>
+                                        </button>
+                                    </form>
+                                    @endcan
+                                @endif
+                            @endforeach
+                            @can('season_view')
+                            <div class="dropdown-divider" style="border-color:rgba(212,160,23,0.22);"></div>
+                            <a href="{{ route('season.index') }}" class="dropdown-item text-center rounded-2 fw-semibold"
+                                style="color:#F7E1A3;font-size:12px;">
+                                <i class="mdi mdi-cog-outline me-1"></i> Manage Seasons
+                            </a>
+                            @endcan
+                        </div>
+                    </li>
+                    @endif
+
                     @if (session('active_module') === 'hotel_sale')
                         {{-- <li class="d-none d-sm-block">
                             <span class="badge topbar-module-badge">
@@ -172,6 +223,15 @@
                             HOTEL SALE MODULE
                         </li>
 
+                        @can('season_view')
+                        <li class="{{ request()->routeIs('season.*') ? 'menuitem-active' : '' }}">
+                            <a href="{{ route('season.index') }}">
+                                <i data-feather="calendar"></i>
+                                <span>Seasons</span>
+                            </a>
+                        </li>
+                        @endcan
+
                         @can('hotel_sale_view')
                         <li class="{{ request()->routeIs('hotel-sales.*') ? 'menuitem-active' : '' }}">
                             <a href="{{ route('hotel-sales.index') }}">
@@ -222,6 +282,15 @@
                                 <span>Dashboard</span>
                             </a>
                         </li>
+
+                        @can('season_view')
+                        <li class="{{ request()->routeIs('season.*') ? 'menuitem-active' : '' }}">
+                            <a href="{{ route('season.index') }}">
+                                <i data-feather="layers"></i>
+                                <span>Seasons</span>
+                            </a>
+                        </li>
+                        @endcan
 
                         @canany(['role_view', 'user_view', 'user_activity_view'])
                         <li>
@@ -445,15 +514,6 @@
                             <a href="{{ route('room-inventory.index') }}">
                                 <i data-feather="home"></i>
                                 <span>Rooming List & Stock</span>
-                            </a>
-                        </li>
-                        @endcan
-
-                        @can('hotel_sale_view')
-                        <li>
-                            <a href="{{ route('hotel-sales.index') }}">
-                                <i data-feather="file-text"></i>
-                                <span>Hotel Sale Invoices</span>
                             </a>
                         </li>
                         @endcan

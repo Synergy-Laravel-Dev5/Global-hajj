@@ -2,14 +2,18 @@
 
 namespace App\Models;
 
+
+use App\Traits\BelongsToSeason;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Client extends Model
 {
+    use BelongsToSeason;
     use SoftDeletes;
 
     protected $fillable = [
+        'season_id',
         'name',
         'company_name',
         'passport_number',

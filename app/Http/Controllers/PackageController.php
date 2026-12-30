@@ -21,7 +21,7 @@ class PackageController extends Controller
     public function index()
     {
         $this->authorize('package_view');
-        $packages = Package::latest()->paginate(20);
+        $packages = Package::with(['accommodations'])->latest()->paginate(20);
         $trashCount = Package::onlyTrashed()->count();
 
         return view('package.index', compact('packages', 'trashCount'));

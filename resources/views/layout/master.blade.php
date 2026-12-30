@@ -112,38 +112,55 @@
         }
 
         /* ── Polished Sidebar Menu Items (Global Hajj Emerald & Gold) ── */
+        .app-sidebar-menu [data-simplebar] .simplebar-scrollbar::before {
+            background: rgba(6, 59, 20, 0.22) !important;
+        }
+
         #side-menu {
-            padding: 10px 10px 28px !important;
+            padding: 8px 10px 30px !important;
         }
 
         #side-menu .menu-title {
-            color: #7A8C7F !important;
-            font-size: 10.5px !important;
+            color: #7D9082 !important;
+            font-size: 10px !important;
             font-weight: 700 !important;
-            letter-spacing: 1px !important;
+            letter-spacing: 1.1px !important;
             text-transform: uppercase !important;
-            padding: 14px 12px 6px !important;
+            padding: 12px 12px 5px !important;
         }
 
         #side-menu > li > a {
             display: flex !important;
             align-items: center !important;
-            gap: 10px !important;
-            padding: 9px 12px !important;
-            margin: 2px 0 !important;
+            gap: 9px !important;
+            padding: 8px 12px !important;
+            margin: 1.5px 0 !important;
             border-radius: 9px !important;
-            font-size: 13.5px !important;
+            font-size: 12.7px !important;
             font-weight: 500 !important;
-            color: #24382A !important;
+            color: #263A2C !important;
             border-left: 3px solid transparent !important;
             transition: all 0.18s ease !important;
+            position: relative !important;
+            white-space: nowrap !important;
+        }
+
+        #side-menu > li > a[data-bs-toggle="collapse"] {
+            padding-right: 30px !important;
+        }
+
+        #side-menu > li > a span:not(.menu-arrow) {
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+            min-width: 0 !important;
+            flex: 1 1 auto !important;
         }
 
         #side-menu > li > a i,
         #side-menu > li > a svg {
-            width: 17px !important;
-            height: 17px !important;
-            color: #55705D !important;
+            width: 16px !important;
+            height: 16px !important;
+            color: #56715E !important;
             stroke: currentColor !important;
             flex-shrink: 0 !important;
             transition: color 0.18s ease !important;
@@ -162,7 +179,7 @@
 
         #side-menu > li.menuitem-active > a,
         #side-menu > li > a.active {
-            background: linear-gradient(90deg, rgba(6, 59, 20, 0.10) 0%, rgba(212, 160, 23, 0.08) 100%) !important;
+            background: linear-gradient(90deg, rgba(6, 59, 20, 0.09) 0%, rgba(212, 160, 23, 0.07) 100%) !important;
             color: #063B14 !important;
             font-weight: 700 !important;
             border-left: 3px solid #D4A017 !important;
@@ -176,38 +193,50 @@
         }
 
         #side-menu .nav-second-level {
-            padding: 3px 0 6px 22px !important;
-            margin-left: 16px !important;
-            border-left: 1.5px solid #E2EAE3 !important;
+            padding: 3px 0 6px 14px !important;
+            margin: 2px 0 4px 20px !important;
+            border-left: 1.5px solid #E1E9E2 !important;
         }
 
         #side-menu .nav-second-level li a {
             display: block !important;
-            padding: 6px 12px !important;
+            padding: 5.5px 10px !important;
             margin: 1px 0 !important;
             border-radius: 7px !important;
-            font-size: 12.8px !important;
+            font-size: 12.3px !important;
             font-weight: 500 !important;
-            color: #465B4C !important;
-            transition: all 0.18s ease !important;
+            color: #485E4F !important;
+            transition: all 0.16s ease !important;
         }
 
         #side-menu .nav-second-level li a:hover {
             background: #F1F7F2 !important;
             color: #063B14 !important;
-            padding-left: 16px !important;
+            padding-left: 14px !important;
         }
 
         #side-menu .nav-second-level li a.active,
         #side-menu .nav-second-level li.menuitem-active > a {
-            background: rgba(212, 160, 23, 0.13) !important;
+            background: rgba(212, 160, 23, 0.14) !important;
             color: #063B14 !important;
             font-weight: 700 !important;
         }
 
         #side-menu .menu-arrow {
-            margin-left: auto !important;
+            position: absolute !important;
+            right: 10px !important;
+            top: 50% !important;
+            transform: translateY(-50%) !important;
+            margin: 0 !important;
             color: #7A8E80 !important;
+            font-size: 13px !important;
+            line-height: 1 !important;
+            float: none !important;
+        }
+
+        #side-menu li > a[aria-expanded="true"] .menu-arrow {
+            transform: translateY(-50%) rotate(90deg) !important;
+            color: #0B5D22 !important;
         }
 
         /* ── CRITICAL: Hide logo-box and collapse cleanly when sidebar is closed/hidden ── */

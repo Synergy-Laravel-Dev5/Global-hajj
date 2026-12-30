@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+
+use App\Traits\BelongsToSeason;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class HotelSale extends Model
 {
+    use BelongsToSeason;
     use HasFactory, SoftDeletes;
 
     protected $table = 'hotel_sales';
@@ -58,7 +61,7 @@ class HotelSale extends Model
     {
         $year = date('Y');
         $prefix = "HR-{$year}-";
-        $last = self::withTrashed()
+        $last = self::withoutSeasonScope()->withTrashed()
             ->where('invoice_number', 'like', "{$prefix}%")
             ->orderBy('id', 'desc')
             ->first();
