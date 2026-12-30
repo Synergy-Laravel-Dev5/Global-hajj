@@ -252,7 +252,7 @@ class CheckInReportController extends Controller
             return response()->streamDownload(function () use ($data, $activeCols, $isConsolidated, $filterSummary) {
                 echo '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">';
                 echo '<head><meta charset="UTF-8"><style>table{border-collapse:collapse;width:100%;} th,td{border:1px solid #475569;padding:6px;font-family:Arial,sans-serif;font-size:11px;vertical-align:middle;} th{background-color:#f1f5f9;color:#0f172a;font-weight:bold;text-align:center;} .text-center{text-align:center;} .fw-bold{font-weight:bold;}</style></head><body>';
-                echo '<h2>PIRWANI HAJJ GROUP - ' . ($isConsolidated ? 'CONSOLIDATED PILGRIM STAY & CHECK-IN MANIFEST' : 'HOTEL CHECK-IN & GUEST MANIFEST') . '</h2>';
+                echo '<h2>GLOBAL HAJJ & UMRAH SERVICES - ' . ($isConsolidated ? 'CONSOLIDATED PILGRIM STAY & CHECK-IN MANIFEST' : 'HOTEL CHECK-IN & GUEST MANIFEST') . '</h2>';
                 echo '<p>' . htmlspecialchars($filterSummary) . '</p>';
                 echo '<table><thead><tr>';
                 foreach ($activeCols as $cdef) {
@@ -389,8 +389,8 @@ class CheckInReportController extends Controller
 
         // Row 1: Title Banner
         $titleText = $isConsolidated
-            ? 'PIRWANI HAJJ GROUP — CONSOLIDATED PILGRIM STAY & HOTEL MANIFEST'
-            : 'PIRWANI HAJJ GROUP — HOTEL CHECK-IN & GUEST MANIFEST REPORT';
+            ? 'GLOBAL HAJJ & UMRAH SERVICES — CONSOLIDATED PILGRIM STAY & HOTEL MANIFEST'
+            : 'GLOBAL HAJJ & UMRAH SERVICES — HOTEL CHECK-IN & GUEST MANIFEST REPORT';
         $rowsXml .= '<row r="1" ht="28" customHeight="1">';
         $rowsXml .= '<c r="A1" t="inlineStr" s="1"><is><t>' . $xmlStr($titleText) . '</t></is></c>';
         for ($c = 2; $c <= $colCount; $c++) {

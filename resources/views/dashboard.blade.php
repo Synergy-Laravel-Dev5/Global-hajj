@@ -477,9 +477,9 @@
                     {{-- Title --}}
                     <div class="flex-grow-1">
                         <h4 class="page-title-font mb-1">
-                            🕋 Hajj Dashboard
+                            Hajj Dashboard
                         </h4>
-                        <p class="page-subtitle mb-0">Pirwani Hajj Group &mdash; {{ $year }}</p>
+                        <p class="page-subtitle mb-0">Global Hajj & Umrah Services &mdash; {{ $year }}</p>
                     </div>
 
                     {{-- Year Dropdown --}}

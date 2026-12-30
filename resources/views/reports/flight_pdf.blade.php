@@ -146,7 +146,7 @@
 
     {{-- Official Report Header --}}
     <div class="header-box">
-        <div class="header-title">PIRWANI HAJJ GROUP</div>
+        <div class="header-title">GLOBAL HAJJ & UMRAH SERVICES</div>
         <div class="header-subtitle">Official Booking Flight Report & Schedule Manifest</div>
         <div class="header-meta">
             <strong>Generated:</strong> {{ now()->format('d M Y, h:i A') }}

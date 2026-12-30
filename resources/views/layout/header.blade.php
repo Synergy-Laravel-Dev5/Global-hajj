@@ -12,7 +12,7 @@
                     <li class="d-none d-md-block ms-2">
                         <div class="d-flex align-items-center gap-2">
                             <span class="badge topbar-brand-badge">
-                                🕋 PIRWANI HAJJ GROUP
+                                GLOBAL HAJJ & UMRAH SERVICES
                             </span>
                         </div>
                     </li>
@@ -21,11 +21,11 @@
                 <!-- Right Action Navigation & User Profile -->
                 <ul class="list-unstyled topnav-menu mb-0 d-flex align-items-center gap-2">
                     @if (session('active_module') === 'hotel_sale')
-                        <li class="d-none d-sm-block">
+                        {{-- <li class="d-none d-sm-block">
                             <span class="badge topbar-module-badge">
                                 🏨 Hotel Sale
                             </span>
-                        </li>
+                        </li> --}}
                         <li class="d-none d-sm-block">
                             <a href="{{ route('module.switch', 'main') }}"
                                 class="topbar-nav-pill topbar-nav-pill-gold">
@@ -34,31 +34,31 @@
                             </a>
                         </li>
                     @else
-                        <li class="d-none d-sm-block">
+                        {{-- <li class="d-none d-sm-block">
                             <a href="{{ route('module.switch', 'hotel_sale') }}"
                                 class="topbar-nav-pill topbar-nav-pill-gold">
                                 <i class="mdi mdi-domain"></i>
                                 <span>Hotel Sale</span>
                             </a>
-                        </li>
+                        </li> --}}
                     @endif
 
                     <li class="d-none d-sm-block">
-                        <a href="{{ route('welcome') }}"
+                        {{-- <a href="{{ route('welcome') }}"
                             class="topbar-nav-pill topbar-nav-pill-portal"
                             title="Switch Portal / Module">
                             <i class="mdi mdi-apps"></i>
                             <span>Portal</span>
-                        </a>
+                        </a> --}}
                     </li>
 
                     @canany(['mobile_ops_dashboard_view', 'umrah_package_view', 'domestic_package_view', 'international_package_view', 'mobile_ops_inquiry_view', 'gallery_view', 'book_view', 'guideline_view', 'video_view', 'visa_country_view', 'visa_inquiry_view'])
-                    <li class="d-none d-lg-block">
+                    {{-- <li class="d-none d-lg-block">
                         <a href="{{ route('mobile-ops.dashboard') }}" class="mobile-ops-btn">
                             <i class="mdi mdi-cellphone-cog"></i>
                             <span>Mobile App Portal</span>
                         </a>
-                    </li>
+                    </li> --}}
                     @endcanany
 
                     <!-- Admin User Dropdown -->
@@ -91,7 +91,7 @@
                                             {{ Auth::user()->name ?? 'Admin User' }}
                                         </h6>
                                         <small class="text-white-50 text-truncate d-block" style="font-size: 11px;">
-                                            {{ Auth::user()->email ?? 'admin@pirwanihajj.com' }}
+                                            {{ Auth::user()->email ?? 'admin@globalhajj.com' }}
                                         </small>
                                         <span class="badge mt-1 profile-role-badge">
                                             {{ Auth::user()->roles->first()->name ?? 'Administrator' }}
@@ -101,7 +101,7 @@
                             </div>
 
                             <div class="dropdown-body-items py-1">
-                                <a href="{{ route('welcome') }}"
+                                {{-- <a href="{{ route('welcome') }}"
                                     class="dropdown-item notify-item d-flex align-items-center gap-2">
                                     <div class="icon-bubble icon-bubble-warning">
                                         <i class="mdi mdi-apps fs-15"></i>
@@ -110,7 +110,7 @@
                                         <span class="d-block fw-semibold">Switch Portal / Module</span>
                                         <small class="text-muted d-block" style="font-size: 11px; margin-top: -2px;">All applications & portals</small>
                                     </div>
-                                </a>
+                                </a> --}}
 
                                 <a href="{{ route('change.password') }}"
                                     class="dropdown-item notify-item d-flex align-items-center gap-2">
@@ -149,13 +149,13 @@
                     <a class="logo logo-dark"
                         href="{{ session('active_module') === 'hotel_sale' ? route('hotel-sales.index') : route('dashboard') }}">
                         <span class="logo-lg">
-                            <img src="{{ asset('assets/images/PIRWANI PNG FILE.png') }}?v={{ time() }}"
-                                alt="Pirwani Hajj Group" class="sidebar-logo-full"
+                            <img src="{{ asset('assets/images/Global Hajj.png') }}?v={{ time() }}"
+                                alt="Global Hajj & Umrah Services" class="sidebar-logo-full"
                                 style="height: 84px; width: auto; max-width: 220px; object-fit: contain;">
                         </span>
                         <span class="logo-sm">
-                            <img src="{{ asset('assets/images/PIRWANI PNG FILE.png') }}?v={{ time() }}"
-                                alt="Pirwani Hajj Group" class="sidebar-logo-small"
+                            <img src="{{ asset('assets/images/Global Hajj.png') }}?v={{ time() }}"
+                                alt="Global Hajj & Umrah Services" class="sidebar-logo-small"
                                 style="height: 40px; width: auto; object-fit: contain;">
                         </span>
                     </a>

@@ -3,12 +3,12 @@
 
 <head>
     <meta charset="utf-8" />
-    <title>Mobile Operations | Pirwani Hajj Group</title>
+    <title>Mobile Operations | Global Hajj & Umrah Services</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
     <!-- Favicon & Styles matching master.blade.php -->
-    <link rel="shortcut icon" href="{{ asset('assets/images/PIRWANI PNG FILE.png') }}">
+    <link rel="shortcut icon" href="{{ asset('assets/images/Global Hajj.png') }}">
     <link href="{{ asset('assets/css/app.min.css') }}" rel="stylesheet" type="text/css" id="app-style" />
     <!-- Icons & DataTables CSS matching master.blade.php -->
     <link href="{{ asset('assets/css/icons.min.css') }}" rel="stylesheet" type="text/css" />
@@ -27,11 +27,11 @@
     <script src="{{ asset('assets/libs/select2/js/select2.min.js') }}"></script>
 
     <style>
-        /* ── Header Topbar: Deep Midnight Navy & Luxury Gold (Exact Master Match) ── */
+        /* ── Header Topbar: Deep Masjid Emerald Green & Luxury Gold (Global Hajj Logo Themed) ── */
         .topbar-custom {
-            background: linear-gradient(135deg, #071527 0%, #0E233E 55%, #08162A 100%) !important;
-            border-bottom: 2px solid #C9A84C !important;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25), 0 1px 0 rgba(201, 168, 76, 0.2) !important;
+            background: linear-gradient(135deg, #042D0F 0%, #063B14 55%, #0B5D22 100%) !important;
+            border-bottom: 2px solid #D4A017 !important;
+            box-shadow: 0 4px 20px rgba(4, 45, 15, 0.25), 0 1px 0 rgba(212, 160, 23, 0.25) !important;
             height: 70px !important;
             padding: 0 20px !important;
             display: flex !important;
@@ -196,8 +196,8 @@
                     <div class="logo-box">
                         <a href="{{ route('mobile-ops.dashboard') }}" class="logo">
                             <span class="logo-lg">
-                                <img src="{{ asset('assets/images/PIRWANI PNG FILE.png') }}" class="sidebar-logo-full"
-                                    alt="Pirwani Logo">
+                                <img src="{{ asset('assets/images/Global Hajj.png') }}" class="sidebar-logo-full"
+                                    alt="Global Hajj Logo">
                             </span>
                         </a>
                     </div>

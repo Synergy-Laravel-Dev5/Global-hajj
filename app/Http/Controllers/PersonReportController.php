@@ -315,7 +315,7 @@ class PersonReportController extends Controller
             $mediaCount     = 0;
 
             $rowsXml  = '';
-            $rowsXml .= '<row r="1" ht="34" customHeight="1"><c r="A1" s="1" t="inlineStr"><is><t>' . $xmlEscape('PIRWANI HAJJ GROUP (PVT) LTD. - OFFICIAL BOOKING PERSON & PILGRIM MANIFEST') . '</t></is></c>';
+            $rowsXml .= '<row r="1" ht="34" customHeight="1"><c r="A1" s="1" t="inlineStr"><is><t>' . $xmlEscape('GLOBAL HAJJ & UMRAH SERVICES PVT LTD - OFFICIAL BOOKING PERSON & PILGRIM MANIFEST') . '</t></is></c>';
             for ($c = 2; $c <= $colCount; $c++) {
                 $rowsXml .= '<c r="' . $this->colLetter($c) . '1" s="1"/>';
             }
@@ -485,7 +485,7 @@ class PersonReportController extends Controller
             .gender-male { color: #1E3A8A; font-weight: bold; }
             .gender-female { color: #9D174D; font-weight: bold; }
         </style></head><body><table>';
-        echo '<tr><th colspan="' . $totalColsCount . '" style="font-size: 15px; height: 36px; background-color: #071527; color: #F3DC9B; border: none;">PIRWANI HAJJ GROUP - OFFICIAL BOOKING PERSON & PILGRIM MANIFEST</th></tr>';
+        echo '<tr><th colspan="' . $totalColsCount . '" style="font-size: 15px; height: 36px; background-color: #071527; color: #F3DC9B; border: none;">GLOBAL HAJJ & UMRAH SERVICES - OFFICIAL BOOKING PERSON & PILGRIM MANIFEST</th></tr>';
         echo '<tr><td colspan="' . $totalColsCount . '" style="text-align: center; font-style: italic; color: #64748B; border: none; height: 24px;">' . htmlspecialchars($filterSummary) . '</td></tr>';
         echo '<tr>';
         foreach ($activeCols as $cdef) {

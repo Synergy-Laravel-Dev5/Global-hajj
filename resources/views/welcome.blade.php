@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Management Portal | Pirwani Hajj Group</title>
-    <link rel="shortcut icon" href="{{ asset('assets/images/PIRWANI PNG FILE.png') }}">
+    <title>Management Portal | Global Hajj & Umrah Services</title>
+    <link rel="shortcut icon" href="{{ asset('assets/images/Global Hajj.png') }}">
     <link
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
@@ -57,13 +57,13 @@
                 radial-gradient(ellipse 55% 55% at 80% 80%, rgba(14, 35, 62, .06) 0%, transparent 60%);
         }
 
-        /* Topbar Header matching master layout */
+        /* Topbar Header matching Global Hajj Logo Emerald Green & Gold */
         .topbar-header {
             position: relative;
             z-index: 10;
-            background: linear-gradient(135deg, #071527 0%, #0E233E 55%, #08162A 100%);
-            border-bottom: 2px solid #C9A84C;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25), 0 1px 0 rgba(201, 168, 76, 0.2);
+            background: linear-gradient(135deg, #042D0F 0%, #063B14 55%, #0B5D22 100%);
+            border-bottom: 2px solid #D4A017;
+            box-shadow: 0 4px 20px rgba(4, 45, 15, 0.28), 0 1px 0 rgba(212, 160, 23, 0.25);
             padding: 12px 32px;
             display: flex;
             align-items: center;
@@ -82,7 +82,11 @@
             width: auto;
             max-width: 160px;
             object-fit: contain;
-            filter: drop-shadow(0 2px 6px rgba(201, 168, 76, 0.3));
+            background: #FFFFFF;
+            padding: 3px 8px;
+            border-radius: 10px;
+            border: 1.5px solid rgba(240, 198, 76, 0.65);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
         }
 
         .logo-text-block {
@@ -225,7 +229,7 @@
             font-family: 'Playfair Display', serif;
             font-size: clamp(28px, 4vw, 42px);
             font-weight: 800;
-            color: #0F2544;
+            color: #063B14;
             line-height: 1.2;
             margin-bottom: 10px;
         }
@@ -298,14 +302,14 @@
 
         /* Main Dashboard Band */
         .portal-card.card-main .card-band {
-            background: linear-gradient(135deg, #071527 0%, #0E233E 55%, #183863 100%);
-            border-bottom: 3px solid #C9A84C;
+            background: linear-gradient(135deg, #042D0F 0%, #063B14 55%, #0B5D22 100%);
+            border-bottom: 3px solid #D4A017;
         }
 
-        /* Hotel Sale Band (Deep Royal Navy & Warm Amber Gold) */
+        /* Hotel Sale Band (Deep Emerald & Warm Gold) */
         .portal-card.card-hotel .card-band {
-            background: linear-gradient(135deg, #0B1E36 0%, #163259 55%, #23487A 100%);
-            border-bottom: 3px solid #E5C368;
+            background: linear-gradient(135deg, #063B14 0%, #0B5D22 55%, #118032 100%);
+            border-bottom: 3px solid #F0C64C;
         }
 
         .band-icon-wrap {
@@ -394,29 +398,29 @@
         }
 
         .card-main .card-cta-btn {
-            background: linear-gradient(135deg, #071527 0%, #17365D 100%);
-            color: #F3DC9B;
-            border: 1.5px solid #C9A84C;
+            background: linear-gradient(135deg, #042D0F 0%, #0B5D22 100%);
+            color: #FCE8A6;
+            border: 1.5px solid #D4A017;
         }
 
         .portal-card.card-main:hover .card-cta-btn {
-            background: linear-gradient(135deg, #D4AF37 0%, #B88E28 100%);
-            color: #071527;
-            border-color: #D4AF37;
-            box-shadow: 0 6px 22px rgba(201, 168, 76, 0.45);
+            background: linear-gradient(135deg, #D4A017 0%, #B8860B 100%);
+            color: #042D0F;
+            border-color: #D4A017;
+            box-shadow: 0 6px 22px rgba(212, 160, 23, 0.45);
         }
 
         .card-hotel .card-cta-btn {
-            background: linear-gradient(135deg, #0B1E36 0%, #1A3E6D 100%);
-            color: #FBF0CC;
-            border: 1.5px solid #E5C368;
+            background: linear-gradient(135deg, #063B14 0%, #118032 100%);
+            color: #FCE8A6;
+            border: 1.5px solid #F0C64C;
         }
 
         .portal-card.card-hotel:hover .card-cta-btn {
-            background: linear-gradient(135deg, #E5C368 0%, #C9A84C 100%);
-            color: #071527;
-            border-color: #E5C368;
-            box-shadow: 0 6px 22px rgba(201, 168, 76, 0.45);
+            background: linear-gradient(135deg, #F0C64C 0%, #D4A017 100%);
+            color: #042D0F;
+            border-color: #F0C64C;
+            box-shadow: 0 6px 22px rgba(212, 160, 23, 0.45);
         }
 
         .arrow-bubble {
@@ -479,13 +483,13 @@
 <body>
     <div class="shell">
 
-        {{-- Topbar Header (Header at the top matching Pirwani Logo Navy & Gold) --}}
+        {{-- Topbar Header (Header at the top matching Global Hajj Logo Navy & Gold) --}}
         <header class="topbar-header">
             <a href="{{ route('welcome') }}" class="logo-area">
-                <img src="{{ asset('assets/images/PIRWANI PNG FILE.png') }}?v={{ time() }}"
-                    alt="Pirwani Hajj Group" class="logo-img">
+                <img src="{{ asset('assets/images/Global Hajj.png') }}?v={{ time() }}"
+                    alt="Global Hajj & Umrah Services" class="logo-img">
                 <div class="logo-text-block">
-                    <span class="logo-brand-badge">🕋 Pirwani Hajj Group</span>
+                    <span class="logo-brand-badge">🕋 Global Hajj & Umrah Services</span>
                     <span class="logo-system-title">Management System</span>
                 </div>
             </a>
@@ -523,7 +527,7 @@
         <main class="portal-main">
 
             <div class="headline">
-                <div class="eyebrow">❖ Pirwani Management Portal ❖</div>
+                <div class="eyebrow">❖ Global Hajj Management Portal ❖</div>
                 <h1 class="h1">Welcome, <em>{{ Auth::user()->name ?? 'User' }}</em></h1>
                 <p class="tagline">Select your workspace module below to access management tools, reports and
                     operational records.</p>
@@ -571,7 +575,7 @@
             </div>
 
             <div class="portal-footer">
-                &copy; {{ date('Y') }} Pirwani Hajj Group. All rights reserved.
+                &copy; {{ date('Y') }} Global Hajj & Umrah Services. All rights reserved.
             </div>
 
         </main>

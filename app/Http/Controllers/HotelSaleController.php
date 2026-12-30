@@ -310,7 +310,7 @@ class HotelSaleController extends Controller
         $this->authorize('hotel_sale_show');
         $sale = HotelSale::with(['items.hotel', 'company', 'client', 'hotelClient', 'supplier'])->findOrFail($id);
 
-        $logoPath = public_path('assets/images/PIRWANI PNG FILE.png');
+        $logoPath = public_path('assets/images/Global Hajj.png');
         $logoBase64 = '';
         if (file_exists($logoPath)) {
             $logoBase64 = 'data:image/png;base64,' . base64_encode(file_get_contents($logoPath));

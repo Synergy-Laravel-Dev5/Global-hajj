@@ -283,7 +283,7 @@
 <body>
 
     <div class="header-box">
-        <div class="header-title">Pirwani Hajj Group</div>
+        <div class="header-title">Global Hajj & Umrah Services</div>
         <div class="header-subtitle">Official Rooming List &amp; Manifest Report</div>
         <div class="header-meta">
             Generated on: <strong>{{ date('d M Y, h:i A') }}</strong>

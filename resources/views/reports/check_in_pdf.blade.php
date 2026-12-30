@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Hotel Check-In &amp; Pilgrim Manifest Report - Pirwani Hajj Group</title>
+    <title>Hotel Check-In &amp; Pilgrim Manifest Report - Global Hajj & Umrah Services</title>
     <style>
         @page {
             size: A4 landscape;
@@ -378,7 +378,7 @@
         <table class="header-table">
             <tr>
                 <td style="width: 65%;">
-                    <div class="brand-title">PIRWANI HAJJ GROUP</div>
+                    <div class="brand-title">GLOBAL HAJJ & UMRAH SERVICES</div>
                     <div class="report-title">
                         {{ $isConsolidated ? 'CONSOLIDATED PILGRIM STAY & HOTEL CHECK-IN MANIFEST' : 'HOTEL CHECK-IN & GUEST MANIFEST REPORT' }}
                     </div>
@@ -912,7 +912,7 @@
     @endif
 
     <div class="footer">
-        Pirwani Hajj Group &mdash; Official Hotel Check-In &amp; Pilgrim Manifest &bull; <span class="page-number"></span>
+        Global Hajj & Umrah Services &mdash; Official Hotel Check-In &amp; Pilgrim Manifest &bull; <span class="page-number"></span>
     </div>
 </body>
 </html>

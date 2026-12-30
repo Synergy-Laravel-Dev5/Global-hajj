@@ -458,7 +458,7 @@
 
         @php
             $company = $booking->company ?? \App\Models\Company::first();
-            $companyName = $company->company_name ?? 'PIRWANI HAJJ GROUP (PVT) LTD.';
+            $companyName = $company->company_name ?? 'GLOBAL HAJJ & UMRAH SERVICES PVT LTD';
             $licenceNo = $company->company_code ?? '2990';
             
             $companyAddress = 'Office # 106, First Floor, Balad Trade Center, Near Bahar-e-Shariat Masjid Bahadurabad, Karachi.';
@@ -541,7 +541,7 @@
             {{-- 1. HEADER --}}
             <div class="voucher-header">
                 <div class="voucher-logo-box">
-                    <img src="{{ asset('assets/images/PIRWANI PNG FILE.png') }}" alt="Pirwani Hajj Group">
+                    <img src="{{ asset('assets/images/Global Hajj.png') }}" alt="Global Hajj & Umrah Services">
                 </div>
                 <div class="voucher-company-info text-start">
                     <div class="company-title">{{ $companyName }}</div>
@@ -889,7 +889,7 @@
             </div>
 
             <div class="dev-watermark">
-                Issued electronically by Pirwani Hajj Group Management System • Valid without physical seal when verified online.
+                Issued electronically by Global Hajj & Umrah Services Management System • Valid without physical seal when verified online.
             </div>
 
         </div>

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Hotel &amp; Location Person Occupancy Report - Pirwani Hajj Group</title>
+    <title>Hotel &amp; Location Person Occupancy Report - Global Hajj & Umrah Services</title>
     <style>
         @page {
             size: A4 landscape;
@@ -357,7 +357,7 @@
         <table class="header-table">
             <tr>
                 <td style="width: 65%;">
-                    <div class="brand-title">PIRWANI HAJJ GROUP</div>
+                    <div class="brand-title">GLOBAL HAJJ & UMRAH SERVICES</div>
                     <div class="report-title">HOTEL &amp; LOCATION PERSON OCCUPANCY REPORT</div>
                 </td>
                 <td class="meta-info" style="width: 35%;">
@@ -587,7 +587,7 @@
     @endforelse
 
     <div class="footer">
-        Pirwani Hajj Group &mdash; Hotel &amp; Location Person Occupancy Report &bull; <span class="page-number"></span>
+        Global Hajj & Umrah Services &mdash; Hotel &amp; Location Person Occupancy Report &bull; <span class="page-number"></span>
     </div>
 </body>
 </html>

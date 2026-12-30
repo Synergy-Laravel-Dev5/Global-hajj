@@ -220,7 +220,7 @@ class FlightReportController extends Controller
             $mediaCount     = 0;
 
             $rowsXml  = '';
-            $rowsXml .= '<row r="1" ht="34" customHeight="1"><c r="A1" s="1" t="inlineStr"><is><t>' . $xmlEscape('PIRWANI HAJJ GROUP (PVT) LTD. - OFFICIAL BOOKING FLIGHT REPORT & SCHEDULE') . '</t></is></c>';
+            $rowsXml .= '<row r="1" ht="34" customHeight="1"><c r="A1" s="1" t="inlineStr"><is><t>' . $xmlEscape('GLOBAL HAJJ & UMRAH SERVICES PVT LTD - OFFICIAL BOOKING FLIGHT REPORT & SCHEDULE') . '</t></is></c>';
             for ($c = 2; $c <= $colCount; $c++) {
                 $rowsXml .= '<c r="' . $this->colLetter($c) . '1" s="1"/>';
             }
@@ -461,7 +461,7 @@ class FlightReportController extends Controller
             echo '<col style="width: ' . ($cdef['html_width'] ?? '100px') . ';">';
         }
         echo '</colgroup>';
-        echo '<tr><th colspan="' . $totalColsCount . '" style="font-size: 15px; height: 36px; background-color: #071527; color: #F3DC9B;">PIRWANI HAJJ GROUP - OFFICIAL BOOKING FLIGHT REPORT &amp; SCHEDULE</th></tr>';
+        echo '<tr><th colspan="' . $totalColsCount . '" style="font-size: 15px; height: 36px; background-color: #071527; color: #F3DC9B;">GLOBAL HAJJ & UMRAH SERVICES - OFFICIAL BOOKING FLIGHT REPORT &amp; SCHEDULE</th></tr>';
         echo '<tr><td colspan="' . $totalColsCount . '" style="text-align: center; font-style: italic; color: #475569; height: 22px;">' . htmlspecialchars($filterSummary) . '</td></tr>';
         echo '<tr>';
         foreach ($activeCols as $cdef) {

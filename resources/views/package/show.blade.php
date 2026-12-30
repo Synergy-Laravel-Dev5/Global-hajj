@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $package->package_title ?? ($package->name ?? 'Hajj Package') }} - Pirwani Hajj Group</title>
+    <title>{{ $package->package_title ?? ($package->name ?? 'Hajj Package') }} - Global Hajj & Umrah Services</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@7.2.96/css/materialdesignicons.min.css">
@@ -787,11 +787,11 @@
                 <div class="header-center-col">
                     <div class="brand-top-row">
                         <div class="brand-crest-box">
-                            <img src="{{ asset('assets/images/PIRWANI PNG FILE.png') }}" alt="Pirwani Crest" class="brand-crest-img">
+                            <img src="{{ asset('assets/images/Global Hajj.png') }}" alt="Global Hajj Crest" class="brand-crest-img">
                             <div class="brand-gl-number">{{ $package->company->gl_no ?? 'G.L. # 2990' }}</div>
                         </div>
                         <div class="brand-name-box">
-                            <div class="brand-name-pirwani">Pirwani</div>
+                            <div class="brand-name-pirwani">Global Hajj</div>
                             <div class="brand-name-sub">HAJJ GROUP (Pvt.) Ltd.</div>
                         </div>
                     </div>
@@ -1175,13 +1175,13 @@
                 });
 
                 pdf.addImage(imgData, 'JPEG', 0, 0, pdfWidth, pdfHeight, undefined, 'FAST');
-                const fileName = 'Pirwani-Hajj-Package-{{ $package->id ?? "brochure" }}-{{ $package->gregorian_year ?? "2027" }}.pdf';
+                const fileName = 'Global-Hajj-Package-{{ $package->id ?? "brochure" }}-{{ $package->gregorian_year ?? "2027" }}.pdf';
                 pdf.save(fileName);
             } catch (err) {
                 console.error('Direct PDF error, fallback to html2pdf:', err);
                 const opt = {
                     margin: 0,
-                    filename: 'Pirwani-Hajj-Package-{{ $package->id ?? "brochure" }}.pdf',
+                    filename: 'Global-Hajj-Package-{{ $package->id ?? "brochure" }}.pdf',
                     image: { type: 'jpeg', quality: 0.98 },
                     html2canvas: { scale: 2.5, useCORS: true, scrollY: 0 },
                     jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }

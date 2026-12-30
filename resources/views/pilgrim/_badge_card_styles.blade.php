@@ -1,5 +1,5 @@
     <style>
-        /* ── Official Hajji Lanyard ID Card (86mm x 126mm) — Pirwani Logo Palette ── */
+        /* ── Official Hajji Lanyard ID Card (86mm x 126mm) — Global Hajj Logo Palette ── */
         .badge-card {
             width: 86mm;
             height: 126mm;

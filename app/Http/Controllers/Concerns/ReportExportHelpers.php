@@ -454,7 +454,7 @@ trait ReportExportHelpers
 
             $chromeCss = '<style>'
                 . '* { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }'
-                . '@page { size: A4 ' . $orientation . '; margin: 7mm 7mm 10mm 7mm; @bottom-center { content: "Pirwani Hajj Group — Page " counter(page) " of " counter(pages); font-family: Arial, sans-serif; font-size: 6.5pt; color: #64748b; } }'
+                . '@page { size: A4 ' . $orientation . '; margin: 7mm 7mm 10mm 7mm; @bottom-center { content: "Global Hajj & Umrah Services — Page " counter(page) " of " counter(pages); font-family: Arial, sans-serif; font-size: 6.5pt; color: #64748b; } }'
                 . 'thead { display: table-header-group; } tr { break-inside: avoid; } .footer { display: none !important; }'
                 . '</style></head>';
             $html = str_ireplace('</head>', $chromeCss, $html);

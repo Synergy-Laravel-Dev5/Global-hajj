@@ -24,7 +24,7 @@ class AuthController extends Controller
         if (Auth::attempt($request->only('email', 'password'), $request->boolean('remember'))) {
             $request->session()->regenerate();
             session()->forget('active_module');
-            return redirect()->route('welcome')
+            return redirect()->route('login')
                 ->with('success', 'Login successful! Welcome back.');
         }
 

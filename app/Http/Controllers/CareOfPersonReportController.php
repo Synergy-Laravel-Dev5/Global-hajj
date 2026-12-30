@@ -665,7 +665,7 @@ class CareOfPersonReportController extends Controller
                     $rowsXml = '';
 
                     // Row 1: Title Header (Dark Navy & Gold)
-                    $rowsXml .= '<row r="1" ht="34" customHeight="1"><c r="A1" s="1" t="inlineStr"><is><t>' . $xmlEscape('PIRWANI HAJJ GROUP (PVT) LTD. - CARE OF PERSONS REPORT & BOOKING DETAILS') . '</t></is></c></row>';
+                    $rowsXml .= '<row r="1" ht="34" customHeight="1"><c r="A1" s="1" t="inlineStr"><is><t>' . $xmlEscape('GLOBAL HAJJ & UMRAH SERVICES PVT LTD - CARE OF PERSONS REPORT & BOOKING DETAILS') . '</t></is></c></row>';
                     $mergeCells[] = "A1:{$lastCol}1";
 
                     // Row 2: Subtitle & Filters
@@ -995,7 +995,7 @@ class CareOfPersonReportController extends Controller
 
             // Row 1: Title Header (Dark Navy & Gold)
             echo '<tr><td colspan="' . $totalColsCount . '" class="title-header">'
-                . 'PIRWANI HAJJ GROUP (PVT) LTD. - CARE OF PERSONS REPORT & BOOKING DETAILS'
+                . 'GLOBAL HAJJ & UMRAH SERVICES PVT LTD - CARE OF PERSONS REPORT & BOOKING DETAILS'
                 . '</td></tr>';
 
             // Row 2: Subtitle & Filters

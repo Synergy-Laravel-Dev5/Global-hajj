@@ -353,7 +353,7 @@ class BusAssignmentController extends Controller
         return response()->streamDownload(function () use ($bus, $passengers) {
             echo '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">';
             echo '<head><meta charset="UTF-8"><style>table{border-collapse:collapse;width:100%;} th,td{border:1px solid #000;padding:6px;font-family:Arial,sans-serif;font-size:11px;} th{background-color:#0f172a;color:#fff;font-weight:bold;text-align:center;} .text-center{text-align:center;} .fw-bold{font-weight:bold;}</style></head><body>';
-            echo '<h2>PIRWANI HAJJ GROUP - OFFICIAL BUS PASSENGER MANIFEST</h2>';
+            echo '<h2>GLOBAL HAJJ & UMRAH SERVICES - OFFICIAL BUS PASSENGER MANIFEST</h2>';
             echo '<p><strong>Sector:</strong> ' . htmlspecialchars($bus->route_name ?? '—') . ' | <strong>Bus:</strong> ' . htmlspecialchars($bus->group_name) . ' | <strong>Driver:</strong> ' . htmlspecialchars($bus->driver_name ?? '—') . ' (' . htmlspecialchars($bus->driver_phone ?? '') . ') | <strong>Plate:</strong> ' . htmlspecialchars($bus->plate_number ?? '—') . '</p>';
             echo '<table><thead><tr>';
             echo '<th>SEAT #</th><th>HAJJ ID</th><th>HB #</th><th>PILGRIM FULL NAME</th><th>GENDER</th><th>PASSPORT NO</th><th>CONTACT NO</th><th>BOOKING / VOUCHER #</th><th>PACKAGE</th><th>MAKTAB / CAMP</th>';

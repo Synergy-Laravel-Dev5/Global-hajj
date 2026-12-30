@@ -59,7 +59,7 @@
     <div class="badge-header-wrapper">
         <div class="badge-brand-plate">
             <div class="badge-brand-left">
-                <img src="{{ asset('assets/images/PIRWANI PNG FILE.png') }}" alt="Pirwani Hajj Group" class="badge-logo-img" onerror="this.src='{{ asset('assets/images/logo.png') }}'">
+                <img src="{{ asset('assets/images/Global Hajj.png') }}" alt="Global Hajj & Umrah Services" class="badge-logo-img" onerror="this.src='{{ asset('assets/images/logo.png') }}'">
                 <div class="badge-brand-text">
                     <div class="badge-brand-title">{{ $appName }}</div>
                     <div class="badge-brand-reg">G.L. #2990 · REG. #4171 · MUNAZZAM #3109</div>

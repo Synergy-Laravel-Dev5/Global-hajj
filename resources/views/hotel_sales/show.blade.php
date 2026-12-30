@@ -237,9 +237,9 @@
         <!-- 1. Official Company Logo (from Login Screen) & Header Credentials -->
         <div class="voucher-header">
             <div class="d-flex align-items-center gap-3">
-                <img src="{{ asset('assets/images/PIRWANI PNG FILE.png') }}" alt="Pirwani Hajj Group (Pvt.) Ltd." class="voucher-header-logo">
+                <img src="{{ asset('assets/images/Global Hajj.png') }}" alt="Global Hajj & Umrah Services Pvt Ltd" class="voucher-header-logo">
                 <div>
-                    <div class="company-name-title">PIRWANI HAJJ GROUP (PVT) LTD.</div>
+                    <div class="company-name-title">GLOBAL HAJJ & UMRAH SERVICES PVT LTD</div>
                     <div class="company-reg-line">Govt. Licence No. 2990 &nbsp;|&nbsp; Hajj Reg. No. 4171 &nbsp;|&nbsp; Munazzam # 20187</div>
                     <div class="company-contact-line">
                         Office # 106, 1st Floor, Balad Trade Center, Alamgir Road, BMCHS, Sharafabad, Karachi.<br>

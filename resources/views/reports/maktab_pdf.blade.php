@@ -141,7 +141,7 @@
 <body>
 
     <div class="header-box">
-        <div class="header-title">PIRWANI HAJJ GROUP (PVT) LTD.</div>
+        <div class="header-title">GLOBAL HAJJ & UMRAH SERVICES PVT LTD</div>
         <div class="header-subtitle">Official Maktab Report &amp; Manifest</div>
         <div class="header-meta">
             Generated: <strong>{{ date('d M Y, h:i A') }}</strong>

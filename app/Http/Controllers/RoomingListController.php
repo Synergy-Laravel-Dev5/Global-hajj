@@ -425,7 +425,7 @@ class RoomingListController extends Controller
             $mediaCount     = 0;
 
             $rowsXml = '';
-            $rowsXml .= '<row r="1" ht="34" customHeight="1"><c r="A1" s="1" t="inlineStr"><is><t>' . $xmlEscape('PIRWANI HAJJ GROUP (PVT) LTD. - OFFICIAL ROOMING LIST & MANIFEST REPORT') . '</t></is></c></row>';
+            $rowsXml .= '<row r="1" ht="34" customHeight="1"><c r="A1" s="1" t="inlineStr"><is><t>' . $xmlEscape('GLOBAL HAJJ & UMRAH SERVICES PVT LTD - OFFICIAL ROOMING LIST & MANIFEST REPORT') . '</t></is></c></row>';
             $mergeCells[] = "A1:{$lastCol}1";
 
             $rowsXml .= '<row r="2" ht="20" customHeight="1"><c r="A2" s="2" t="inlineStr"><is><t>' . $xmlEscape($filterSummary) . '</t></is></c></row>';
@@ -794,7 +794,7 @@ class RoomingListController extends Controller
             }
             echo '</colgroup>';
 
-            echo '<tr><td colspan="' . $totalColsCount . '" class="title-header">PIRWANI HAJJ GROUP (PVT) LTD. - OFFICIAL ROOMING LIST &amp; MANIFEST REPORT</td></tr>';
+            echo '<tr><td colspan="' . $totalColsCount . '" class="title-header">GLOBAL HAJJ & UMRAH SERVICES PVT LTD - OFFICIAL ROOMING LIST &amp; MANIFEST REPORT</td></tr>';
             echo '<tr><td colspan="' . $totalColsCount . '" class="subtitle-header">' . htmlspecialchars($filterSummary) . '</td></tr>';
             echo '<tr><td colspan="' . $totalColsCount . '" style="height: 8px; border: none; background: #FFFFFF;"></td></tr>';
 

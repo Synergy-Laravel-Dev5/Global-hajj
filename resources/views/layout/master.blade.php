@@ -9,14 +9,14 @@
 <head>
 
     <meta charset="utf-8" />
-    <title>Dashboard | Pirwani Hajj Group</title>
+    <title>Dashboard | Global Hajj & Umrah Services</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Pirwani Hajj Group Management System" />
-    <meta name="author" content="Pirwani Hajj Group" />
+    <meta name="description" content="Global Hajj & Umrah Services Management System" />
+    <meta name="author" content="Global Hajj & Umrah Services" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
     <!-- App favicon -->
-    <link rel="shortcut icon" href="{{ asset('assets/images/PIRWANI PNG FILE.png') }}">
+    <link rel="shortcut icon" href="{{ asset('assets/images/Global Hajj.png') }}">
 
     <!-- App css -->
     <link href="{{ asset('assets/css/app.min.css') }}" rel="stylesheet" type="text/css" id="app-style" />
@@ -132,11 +132,11 @@
             margin-left: 0 !important;
         }
 
-        /* ── Header Topbar: Deep Midnight Navy & Luxury Gold (Logo Themed) ── */
+        /* ── Header Topbar: Deep Masjid Emerald Green & Luxury Gold (Global Hajj Logo Themed) ── */
         .topbar-custom {
-            background: linear-gradient(135deg, #071527 0%, #0E233E 55%, #08162A 100%) !important;
-            border-bottom: 2px solid #C9A84C !important;
-            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3), 0 1px 0 rgba(201, 168, 76, 0.25) !important;
+            background: linear-gradient(135deg, #042D0F 0%, #063B14 55%, #0B5D22 100%) !important;
+            border-bottom: 2px solid #D4A017 !important;
+            box-shadow: 0 4px 24px rgba(4, 45, 15, 0.3), 0 1px 0 rgba(212, 160, 23, 0.25) !important;
             height: 70px !important;
             padding: 0 24px !important;
             display: flex !important;
@@ -328,9 +328,9 @@
 
         /* ── Modern Luxury Profile Dropdown ── */
         .profile-dropdown {
-            background: #0B1E36 !important;
+            background: #042D0F !important;
             border-radius: 14px !important;
-            border: 1px solid rgba(201, 168, 76, 0.45) !important;
+            border: 1px solid rgba(212, 160, 23, 0.45) !important;
             box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05) !important;
             padding: 8px !important;
             min-width: 250px !important;
@@ -474,22 +474,22 @@
         .btn-primary:focus,
         .btn-next,
         .btn-save-booking {
-            background: linear-gradient(135deg, #071527 0%, #0E233E 55%, #15325B 100%) !important;
-            color: #F3DC9B !important;
-            border: 1px solid #C9A84C !important;
+            background: linear-gradient(135deg, #042D0F 0%, #063B14 55%, #0B5D22 100%) !important;
+            color: #FCE8A6 !important;
+            border: 1px solid #D4A017 !important;
             font-weight: 600 !important;
             border-radius: 6px !important;
-            box-shadow: 0 2px 8px rgba(7, 21, 39, 0.25) !important;
+            box-shadow: 0 2px 8px rgba(4, 45, 15, 0.25) !important;
             transition: all 0.2s ease !important;
         }
 
         .btn-primary:hover,
         .btn-next:hover,
         .btn-save-booking:hover {
-            background: linear-gradient(135deg, #D4AF37 0%, #B88E28 100%) !important;
-            color: #071527 !important;
-            border-color: #D4AF37 !important;
-            box-shadow: 0 4px 14px rgba(201, 168, 76, 0.45) !important;
+            background: linear-gradient(135deg, #D4A017 0%, #B8860B 100%) !important;
+            color: #042D0F !important;
+            border-color: #D4A017 !important;
+            box-shadow: 0 4px 14px rgba(212, 160, 23, 0.45) !important;
             transform: translateY(-1px) !important;
         }
 

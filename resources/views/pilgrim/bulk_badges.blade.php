@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hajji ID Badges Sheet — Booking #{{ $booking->voucher_number ?? $booking->id }} ({{ $booking->persons->count() }} Pilgrims) | Pirwani Hajj Group</title>
+    <title>Hajji ID Badges Sheet — Booking #{{ $booking->voucher_number ?? $booking->id }} ({{ $booking->persons->count() }} Pilgrims) | Global Hajj & Umrah Services</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@
 
     @php
         $pkgType = strtolower($booking->package_type ?? 'hajj');
-        $appName = 'PIRWANI HAJJ GROUP';
+        $appName = 'GLOBAL HAJJ & UMRAH SERVICES';
         $agencyPhone = $booking->emergency_phone ?? ($booking->phone ?? '+92 300 0000000');
         $saudiHelpline = '911 / 1966';
         $packageYear = $booking->package_year ?? date('Y');

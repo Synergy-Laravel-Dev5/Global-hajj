@@ -123,7 +123,7 @@ class HotelPersonReportController extends Controller
             return response()->streamDownload(function () use ($hotelStays, $activeCols, $filterSummary) {
                 echo '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">';
                 echo '<head><meta charset="UTF-8"><style>table{border-collapse:collapse;width:100%;} th,td{border:1px solid #475569;padding:6px;font-family:Arial,sans-serif;font-size:11px;vertical-align:middle;} th{background-color:#f1f5f9;color:#0f172a;font-weight:bold;text-align:center;} .text-center{text-align:center;} .fw-bold{font-weight:bold;}</style></head><body>';
-                echo '<h2>PIRWANI HAJJ GROUP - HOTEL & LOCATION PERSON OCCUPANCY REPORT</h2>';
+                echo '<h2>GLOBAL HAJJ & UMRAH SERVICES - HOTEL & LOCATION PERSON OCCUPANCY REPORT</h2>';
                 echo '<p>' . htmlspecialchars($filterSummary) . '</p>';
                 echo '<table><thead><tr>';
                 foreach ($activeCols as $cdef) {
@@ -219,7 +219,7 @@ class HotelPersonReportController extends Controller
 
         // Row 1: Title Banner
         $rowsXml .= '<row r="1" ht="28" customHeight="1">';
-        $rowsXml .= '<c r="A1" t="inlineStr" s="1"><is><t>' . $xmlStr('PIRWANI HAJJ GROUP — HOTEL & LOCATION PERSON OCCUPANCY REPORT') . '</t></is></c>';
+        $rowsXml .= '<c r="A1" t="inlineStr" s="1"><is><t>' . $xmlStr('GLOBAL HAJJ & UMRAH SERVICES — HOTEL & LOCATION PERSON OCCUPANCY REPORT') . '</t></is></c>';
         for ($c = 2; $c <= $colCount; $c++) {
             $rowsXml .= '<c r="' . $this->colLetter($c) . '1" s="1"/>';
         }
