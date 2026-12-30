@@ -11,6 +11,7 @@ use App\Models\Client;
 use App\Models\HotelClient;
 use App\Models\RoomType;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -279,7 +280,7 @@ class HotelSaleController extends Controller
                 'ceo_title'           => $request->ceo_title ?: 'C.E.O,',
                 'status'              => $request->status ?: 'confirmed',
                 'notes'               => $request->notes ?: null,
-                'created_by'          => auth()->id(),
+                'created_by'          => Auth::id(),
             ]);
 
             foreach ($itemsData as $itemData) {
