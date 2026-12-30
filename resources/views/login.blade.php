@@ -14,24 +14,25 @@
     <!-- Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
 
     <style>
         :root {
             /* Global Hajj & Umrah Services logo palette */
-            --brand-green: #063B14;       /* Deep Masjid text green */
-            --brand-green-hover: #0B5D22; /* Masjid dome emerald */
-            --brand-green-deep: #04240C;
-            --brand-gold: #C89615;        /* Metallic globe gold */
-            --brand-gold-soft: #E5C158;
-            --brand-gold-tint: #FBF6E8;
+            --emerald-abyss: #031B09;
+            --emerald-deep: #04280D;
+            --emerald-main: #063B14;     /* Logo text green */
+            --emerald-dome: #118032;     /* Green dome accent */
 
-            --surface: #FFFFFF;
-            --input-bg: #F7F8F7;
-            --border: #D9E0DB;
-            --ink: #111F15;
-            --muted: #5C6B60;
+            --gold: #D4A017;             /* Globe & GLOBAL gold */
+            --gold-bright: #EAC14B;
+            --gold-soft: #F7E1A3;
+
+            --glass-ivory: rgba(255, 255, 252, 0.93);
+            --ink: #0E2214;
+            --muted: #56685C;
+            --line: #D8E1DA;
         }
 
         *,
@@ -46,30 +47,29 @@
         body {
             width: 100%;
             height: 100%;
-            background: var(--brand-green-deep);
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            color: var(--ink);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--emerald-abyss);
+            color: #FFFFFF;
             -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
         }
 
-        /* ════ Refined Editorial Motion ════ */
-        @keyframes slowZoom {
+        /* ════ Cinema & Craft Keyframes ════ */
+        @keyframes shutterOut {
+            0%   { transform: scaleY(1); }
+            100% { transform: scaleY(0); }
+        }
+
+        @keyframes videoZoom {
             0%   { transform: scale(1.02) translate3d(0, 0, 0); }
-            50%  { transform: scale(1.09) translate3d(-1%, -0.8%, 0); }
+            50%  { transform: scale(1.09) translate3d(-1.1%, -0.7%, 0); }
             100% { transform: scale(1.02) translate3d(0, 0, 0); }
         }
 
-        @keyframes lightDrift {
-            0%   { transform: translate3d(-8%, -4%, 0) scale(1); opacity: 0.24; }
-            50%  { transform: translate3d(8%, 4%, 0) scale(1.08); opacity: 0.36; }
-            100% { transform: translate3d(-8%, -4%, 0) scale(1); opacity: 0.24; }
-        }
-
-        @keyframes maskReveal {
+        @keyframes maskUp {
             from {
                 opacity: 0;
-                transform: translateY(108%);
+                transform: translateY(112%);
             }
             to {
                 opacity: 1;
@@ -77,10 +77,10 @@
             }
         }
 
-        @keyframes enterUp {
+        @keyframes fadeUp {
             from {
                 opacity: 0;
-                transform: translateY(16px);
+                transform: translateY(15px);
             }
             to {
                 opacity: 1;
@@ -88,15 +88,32 @@
             }
         }
 
-        @keyframes lineDraw {
+        @keyframes dockEnter {
+            from {
+                opacity: 0;
+                transform: translateX(38px) scale(0.968);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        @keyframes ribbonFlow {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes barExpand {
             from { transform: scaleX(0); }
             to   { transform: scaleX(1); }
         }
 
-        @keyframes cardIn {
+        @keyframes logoSettle {
             from {
                 opacity: 0;
-                transform: translateY(24px) scale(0.98);
+                transform: translateY(-6px) scale(0.93);
             }
             to {
                 opacity: 1;
@@ -104,60 +121,90 @@
             }
         }
 
-        @keyframes logoSettle {
-            from {
-                opacity: 0;
-                transform: scale(0.93) translateY(6px);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1) translateY(0);
-            }
-        }
-
         @keyframes foilSweep {
             0%   { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
-            25%  { opacity: 0.7; }
-            100% { transform: translateX(240%) skewX(-18deg); opacity: 0; }
+            30%  { opacity: 0.78; }
+            100% { transform: translateX(260%) skewX(-18deg); opacity: 0; }
         }
 
-        @keyframes errorShake {
+        @keyframes goldGlint {
+            0%   { background-position: 200% 50%; }
+            100% { background-position: -200% 50%; }
+        }
+
+        @keyframes arcDraw {
+            0%   { stroke-dashoffset: 1000; opacity: 0; }
+            14%  { opacity: 0.56; }
+            72%  { opacity: 0.45; }
+            100% { stroke-dashoffset: 0; opacity: 0; }
+        }
+
+        @keyframes planeFade {
+            0%   { opacity: 0; }
+            10%  { opacity: 0.9; }
+            76%  { opacity: 0.85; }
+            95%, 100% { opacity: 0; }
+        }
+
+        @keyframes moteRise {
+            0%   { transform: translateY(0) translateX(0); opacity: 0; }
+            22%  { opacity: 0.62; }
+            80%  { opacity: 0.36; }
+            100% { transform: translateY(-170px) translateX(20px); opacity: 0; }
+        }
+
+        @keyframes sunWash {
+            0%, 100% { opacity: 0.16; transform: translate3d(-4%, -2%, 0) scale(1); }
+            50%      { opacity: 0.29; transform: translate3d(4%, 2%, 0) scale(1.06); }
+        }
+
+        @keyframes shake {
             0%, 100% { transform: translateX(0); }
             20%, 60% { transform: translateX(-5px); }
             40%, 80% { transform: translateX(5px); }
+        }
+
+        @keyframes iconPop {
+            from { transform: scale(0.74); opacity: 0.45; }
+            to   { transform: scale(1); opacity: 1; }
         }
 
         @keyframes spin {
             to { transform: rotate(360deg); }
         }
 
-        @keyframes iconPop {
-            0%   { transform: scale(0.72); opacity: 0.4; }
-            100% { transform: scale(1); opacity: 1; }
+        /* ════ Opening Emerald Cinema Shutter ════ */
+        .cinema-shutter {
+            position: fixed;
+            inset: 0;
+            background: var(--emerald-abyss);
+            z-index: 50;
+            transform-origin: top center;
+            pointer-events: none;
+            animation: shutterOut 0.8s cubic-bezier(0.76, 0, 0.24, 1) 0.1s forwards;
         }
 
-        /* ════ Full-Screen Video Background ════ */
-        .bg-layer {
+        /* ════ Full-Viewport Crystal-Clear Masjid Video Backdrop ════ */
+        .video-backdrop {
             position: fixed;
             inset: 0;
             z-index: 0;
             overflow: hidden;
-            background: #07190C;
+            background: var(--emerald-abyss);
         }
 
-        /* Subtle lens-parallax wrapper controlled gently by cursor on desktop */
-        .bg-parallax {
+        .video-parallax {
             position: absolute;
-            inset: -2%;
-            transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+            inset: -2.4%;
+            transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
             will-change: transform;
         }
 
-        .bg-photo {
+        .video-poster {
             position: absolute;
             inset: 0;
             background: url("{{ asset('assets/images/logo/omer-f-arslan-W0FhhtnMd8k-unsplash.jpg') }}") center center / cover no-repeat;
-            animation: slowZoom 34s ease-in-out infinite;
+            animation: videoZoom 32s ease-in-out infinite;
         }
 
         .bg-video {
@@ -167,406 +214,627 @@
             height: 100%;
             object-fit: cover;
             opacity: 0;
-            transition: opacity 1.1s ease;
+            transition: opacity 1.15s ease;
         }
 
         .bg-video.is-ready {
             opacity: 1;
         }
 
-        /* Natural cinematic dark green-charcoal scrim for clean editorial contrast */
-        .bg-scrim {
+        /* Targeted contrast scrim — bright vivid Kaaba center, rich readable lower-left corner */
+        .video-grade {
             position: absolute;
             inset: 0;
-            background: linear-gradient(
-                105deg,
-                rgba(4, 28, 10, 0.84) 0%,
-                rgba(5, 34, 13, 0.62) 48%,
-                rgba(4, 20, 8, 0.56) 100%
-            );
+            background:
+                radial-gradient(ellipse 68% 58% at 18% 88%, rgba(2, 20, 7, 0.84) 0%, rgba(2, 20, 7, 0.36) 52%, transparent 78%),
+                linear-gradient(180deg, rgba(3, 24, 9, 0.22) 0%, rgba(3, 24, 9, 0.0) 36%, rgba(3, 24, 9, 0.2) 68%, rgba(3, 24, 9, 0.78) 100%),
+                linear-gradient(95deg, rgba(3, 24, 9, 0.42) 0%, rgba(3, 24, 9, 0.0) 48%, rgba(3, 24, 9, 0.36) 100%);
         }
 
-        /* Very soft warm sunlight wash drifting naturally over background */
-        .bg-sunlight {
+        /* Subtle warm sunlight breathing across courtyard */
+        .sunlight-wash {
             position: absolute;
-            inset: -10%;
+            inset: -8%;
             pointer-events: none;
-            background: radial-gradient(ellipse 46% 42% at 68% 36%, rgba(229, 193, 88, 0.22), transparent 68%);
-            animation: lightDrift 18s ease-in-out infinite;
+            background: radial-gradient(ellipse 40% 36% at 50% 34%, rgba(247, 225, 163, 0.28), transparent 70%);
+            animation: sunWash 16s ease-in-out infinite;
         }
 
-        /* ════ Main Layout (Fits 100vh cleanly at 100% zoom) ════ */
-        .page-shell {
-            position: relative;
+        /* Bespoke minimalist golden flight arc with gliding plane silhouette (homage to logo) */
+        .flight-arc-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
             z-index: 1;
-            min-height: 100vh;
-            height: 100vh;
-            max-width: 1240px;
-            margin: 0 auto;
-            padding: 28px 48px;
-            display: grid;
-            grid-template-columns: minmax(0, 1.15fr) minmax(350px, 410px);
-            align-items: center;
-            gap: 56px;
         }
 
-        /* ════ Left Editorial Brand Panel ════ */
-        .hero-copy {
-            color: #FFFFFF;
-            max-width: 540px;
-        }
-
-        .arabic-line {
-            font-family: 'Amiri', serif;
-            font-size: 24px;
-            color: var(--brand-gold-soft);
-            margin-bottom: 18px;
-            line-height: 1.5;
+        .flight-arc-path {
+            fill: none;
+            stroke: url(#goldArcGrad);
+            stroke-width: 1.5;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            stroke-linecap: round;
             opacity: 0;
-            animation: enterUp 0.65s ease 0.05s forwards;
+            animation: arcDraw 9s cubic-bezier(0.37, 0, 0.63, 1) 1s infinite;
         }
 
-        .eyebrow-rule {
+        .flight-arc-secondary {
+            fill: none;
+            stroke: url(#goldArcGrad2);
+            stroke-width: 1.1;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            stroke-linecap: round;
+            opacity: 0;
+            animation: arcDraw 11s cubic-bezier(0.37, 0, 0.63, 1) 3.8s infinite;
+        }
+
+        .flight-plane-group {
+            opacity: 0;
+            animation: planeFade 9s linear 1s infinite;
+        }
+
+        /* Whisper-subtle warm golden dust motes */
+        .dust-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .dust-mote {
+            position: absolute;
+            bottom: -10px;
+            border-radius: 50%;
+            background: rgba(247, 225, 163, 0.85);
+            filter: blur(0.6px);
+            opacity: 0;
+            animation: moteRise 12s ease-in infinite;
+        }
+
+        .dust-mote:nth-child(1) { left: 9%;  width: 3px;   height: 3px;   animation-duration: 11s; animation-delay: 0.4s; }
+        .dust-mote:nth-child(2) { left: 21%; width: 2px;   height: 2px;   animation-duration: 14s; animation-delay: 3.1s; }
+        .dust-mote:nth-child(3) { left: 35%; width: 3px;   height: 3px;   animation-duration: 12s; animation-delay: 1.4s; }
+        .dust-mote:nth-child(4) { left: 49%; width: 2px;   height: 2px;   animation-duration: 15s; animation-delay: 4.5s; }
+        .dust-mote:nth-child(5) { left: 61%; width: 3px;   height: 3px;   animation-duration: 13s; animation-delay: 2.2s; }
+        .dust-mote:nth-child(6) { left: 73%; width: 2px;   height: 2px;   animation-duration: 11s; animation-delay: 5.4s; }
+        .dust-mote:nth-child(7) { left: 15%; width: 2px;   height: 2px;   animation-duration: 16s; animation-delay: 6.6s; }
+        .dust-mote:nth-child(8) { left: 43%; width: 2.5px; height: 2.5px; animation-duration: 13s; animation-delay: 7.4s; }
+
+        /* ════ Main Scene (Clean Open Sky — Fits 100vh Zero Scroll) ════ */
+        .scene {
+            position: relative;
+            z-index: 2;
+            height: 100vh;
+            width: 100%;
+            padding: 32px 46px 32px;
             display: flex;
             align-items: center;
-            gap: 12px;
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.82);
-            margin-bottom: 14px;
-            opacity: 0;
-            animation: enterUp 0.65s ease 0.14s forwards;
-        }
-
-        .eyebrow-rule::before {
-            content: '';
-            width: 30px;
-            height: 1.5px;
-            background: var(--brand-gold-soft);
-            transform-origin: left center;
-            transform: scaleX(0);
-            animation: lineDraw 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
-        }
-
-        .reveal-mask {
-            display: block;
+            justify-content: space-between;
+            gap: 44px;
             overflow: hidden;
         }
 
-        .reveal-mask > span {
-            display: inline-block;
-            opacity: 0;
-            animation: maskReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        /* ════ Left Open-Air Editorial Statement ════ */
+        .hero-story {
+            max-width: 600px;
+            align-self: flex-end;
+            padding-bottom: 6px;
         }
 
-        .reveal-mask.r-1 > span { animation-delay: 0.22s; }
-        .reveal-mask.r-2 > span { animation-delay: 0.34s; }
+        .arabic-tag {
+            font-family: 'Amiri', serif;
+            font-size: clamp(22px, 2.3vw, 29px);
+            color: var(--gold-soft);
+            margin-bottom: 10px;
+            line-height: 1.45;
+            text-shadow: 0 2px 16px rgba(0, 0, 0, 0.78);
+            opacity: 0;
+            animation: fadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards;
+        }
 
-        .hero-heading {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: clamp(38px, 4.4vw, 56px);
+        .gold-rule-short {
+            width: 56px;
+            height: 2px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--gold-soft), var(--gold));
+            margin-bottom: 14px;
+            transform-origin: left center;
+            transform: scaleX(0);
+            animation: barExpand 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.52s forwards;
+        }
+
+        .display-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(36px, 4.3vw, 56px);
             font-weight: 700;
-            line-height: 1.06;
-            letter-spacing: -0.3px;
+            line-height: 1.02;
+            letter-spacing: -1.2px;
             color: #FFFFFF;
+            text-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
             margin-bottom: 16px;
         }
 
-        .hero-heading .accent {
-            color: var(--brand-gold-soft);
-        }
-
-        .hero-text {
-            font-size: 15px;
-            line-height: 1.65;
-            color: rgba(255, 255, 255, 0.8);
-            max-width: 440px;
+        .display-heading em {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-style: italic;
             font-weight: 400;
-            margin-bottom: 30px;
-            opacity: 0;
-            animation: enterUp 0.7s ease 0.3s forwards;
+            font-size: 1.13em;
+            letter-spacing: 0;
+            background: linear-gradient(100deg, var(--gold-soft) 10%, #FFFFFF 44%, var(--gold-bright) 72%, var(--gold-soft) 95%);
+            background-size: 260% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: goldGlint 9s ease-in-out infinite 1.4s;
         }
 
-        .hero-meta-row {
+        .clip-line {
+            display: block;
+            overflow: hidden;
+            padding-bottom: 5px;
+        }
+
+        .clip-line > span {
+            display: inline-block;
+            opacity: 0;
+            animation: maskUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .clip-line.l1 > span { animation-delay: 0.54s; }
+        .clip-line.l2 > span { animation-delay: 0.66s; }
+
+        .hero-caption {
             display: flex;
             align-items: center;
-            gap: 20px;
+            gap: 10px;
             flex-wrap: wrap;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.18);
             font-size: 12.5px;
-            color: rgba(255, 255, 255, 0.78);
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
             opacity: 0;
-            animation: enterUp 0.7s ease 0.38s forwards;
+            animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards;
         }
 
-        .hero-meta-item {
+        /* Smooth rotating operational subtitle */
+        .rotating-note {
+            height: 20px;
+            position: relative;
+            margin: -6px 0 14px;
+            overflow: hidden;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.84);
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+            opacity: 0;
+            animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.74s forwards;
+        }
+
+        .rotating-note span {
+            position: absolute;
+            left: 0;
+            top: 0;
+            white-space: nowrap;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .rotating-note span.is-active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .rotating-note span.is-exit {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+
+        .cap-item {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
-            font-weight: 500;
+            gap: 6px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            background: rgba(3, 27, 9, 0.48);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, background-color 0.25s ease;
         }
 
-        .hero-meta-item i {
-            color: var(--brand-gold-soft);
-            font-size: 15px;
+        .cap-item:hover {
+            transform: translateY(-2px);
+            border-color: rgba(247, 225, 163, 0.56);
+            background: rgba(6, 59, 20, 0.68);
         }
 
-        .meta-sep {
-            width: 1px;
-            height: 14px;
-            background: rgba(255, 255, 255, 0.26);
+        .cap-item i {
+            color: var(--gold-soft);
+            font-size: 13.5px;
         }
 
-        /* ════ Right Clean White Architectural Card ════ */
-        .login-card {
+        /* ════ Right Floating Frosted-Ivory Architectural Login Dock ════ */
+        .login-dock {
             width: 100%;
-            background: var(--surface);
-            border-radius: 14px;
-            padding: 26px 32px 22px;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+            max-width: 398px;
+            background: var(--glass-ivory);
+            backdrop-filter: blur(28px) saturate(145%);
+            -webkit-backdrop-filter: blur(28px) saturate(145%);
+            border-radius: 24px;
+            padding: 28px 34px 24px;
+            color: var(--ink);
+            box-shadow:
+                0 34px 82px rgba(0, 0, 0, 0.52),
+                0 0 0 1px rgba(247, 225, 163, 0.36),
+                inset 0 1px 0 rgba(255, 255, 255, 0.98);
             position: relative;
             overflow: hidden;
+            flex-shrink: 0;
             opacity: 0;
-            animation: cardIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+            animation: dockEnter 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
         }
 
-        /* Drawn metallic gold top hairline rule */
-        .login-card::before {
+        /* Flowing metallic emerald & gold top edge */
+        .login-dock::before {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
             height: 4px;
-            background: linear-gradient(90deg, var(--brand-gold), var(--brand-gold-soft), var(--brand-gold));
-            transform-origin: center;
-            transform: scaleX(0);
-            animation: lineDraw 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.32s forwards;
+            background: linear-gradient(90deg, var(--emerald-main), var(--gold), var(--gold-soft), var(--emerald-dome), var(--emerald-main));
+            background-size: 220% 100%;
+            animation: ribbonFlow 8s ease infinite;
+            z-index: 3;
         }
 
-        .logo-wrap {
+        /* Ultra-subtle cursor glass reflection sheen */
+        .dock-sheen {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            background: radial-gradient(
+                320px circle at var(--sx, 50%) var(--sy, 20%),
+                rgba(212, 160, 23, 0.085),
+                transparent 65%
+            );
+            z-index: 0;
+        }
+
+        .login-dock:hover .dock-sheen {
+            opacity: 1;
+        }
+
+        .dock-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .dock-logo {
             text-align: center;
-            margin-bottom: 14px;
+            margin-bottom: 10px;
             position: relative;
             overflow: hidden;
         }
 
-        /* Single subtle foil light sweep across logo on load */
-        .logo-wrap::after {
+        .dock-logo::after {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
-            width: 42%;
+            width: 40%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.78), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.86), transparent);
             pointer-events: none;
             opacity: 0;
-            animation: foilSweep 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.65s forwards;
+            animation: foilSweep 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.96s forwards;
         }
 
-        .logo-wrap img {
-            height: 98px;
+        .dock-logo img {
+            height: 112px;
             width: auto;
             max-width: 100%;
             object-fit: contain;
             display: inline-block;
             opacity: 0;
-            animation: logoSettle 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.28s forwards;
-            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: logoSettle 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.56s forwards;
+            transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .logo-wrap img:hover {
-            transform: scale(1.03);
+        .dock-logo img:hover {
+            transform: scale(1.04) translateY(-2px);
         }
 
-        .brand-rule {
-            height: 1px;
-            background: linear-gradient(90deg, transparent, #DDE3DF 20%, #DDE3DF 80%, transparent);
-            margin-bottom: 16px;
-            transform-origin: center;
-            transform: scaleX(0);
-            animation: lineDraw 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards;
-        }
-
-        .form-head {
-            margin-bottom: 16px;
-            opacity: 0;
-            animation: enterUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.38s forwards;
-        }
-
-        .card-anim {
-            opacity: 0;
-            animation: enterUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        .ca-1 { animation-delay: 0.44s; }
-        .ca-2 { animation-delay: 0.50s; }
-        .ca-3 { animation-delay: 0.56s; }
-        .ca-4 { animation-delay: 0.62s; }
-        .ca-5 { animation-delay: 0.68s; }
-
-        .form-head h1 {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: 27px;
-            font-weight: 700;
-            color: var(--brand-green);
-            line-height: 1.1;
-            margin-bottom: 4px;
-        }
-
-        .form-head p {
-            font-size: 13px;
-            color: var(--muted);
-            line-height: 1.4;
-        }
-
-        /* Alerts */
-        .alert-box {
-            border-radius: 8px;
-            padding: 9px 12px;
-            font-size: 12.5px;
-            margin-bottom: 14px;
-            line-height: 1.45;
-        }
-
-        .alert-success {
-            background: #EDF7F0;
-            border: 1px solid #B7DEC2;
-            color: var(--brand-green);
+        /* Clean hairline kicker */
+        .kicker-line {
             display: flex;
             align-items: center;
-            gap: 8px;
+            justify-content: center;
+            gap: 10px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: #7D641C;
+            margin: 0 auto 10px;
+            max-width: 240px;
+            opacity: 0;
+            animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.62s forwards;
         }
 
-        .alert-danger {
+        .kicker-line::before,
+        .kicker-line::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 160, 23, 0.55));
+        }
+
+        .kicker-line::after {
+            background: linear-gradient(90deg, rgba(212, 160, 23, 0.55), transparent);
+        }
+
+        .dock-head {
+            text-align: center;
+            margin-bottom: 18px;
+            opacity: 0;
+            animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.66s forwards;
+        }
+
+        .dock-head h1 {
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -0.45px;
+            color: var(--emerald-main);
+            margin-bottom: 2px;
+        }
+
+        .dock-head p {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .dock-step {
+            opacity: 0;
+            animation: fadeUp 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .ds-1 { animation-delay: 0.72s; }
+        .ds-2 { animation-delay: 0.79s; }
+        .ds-3 { animation-delay: 0.86s; }
+        .ds-4 { animation-delay: 0.93s; }
+
+        /* Alerts */
+        .alert-msg {
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 12px;
+            margin-bottom: 13px;
+            line-height: 1.4;
+            animation: fadeUp 0.32s ease forwards;
+        }
+
+        .alert-ok {
+            background: #EAF7EE;
+            border: 1px solid #B6DFC2;
+            color: var(--emerald-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .alert-ok-text {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .alert-close {
+            background: transparent;
+            border: none;
+            color: var(--emerald-main);
+            opacity: 0.65;
+            cursor: pointer;
+            font-size: 15px;
+            line-height: 1;
+            padding: 2px;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .alert-close:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .alert-err {
             background: #FEF2F2;
             border: 1px solid #FECACA;
             color: #991B1B;
-            animation: enterUp 0.3s ease forwards, errorShake 0.42s ease 0.08s;
+            animation: fadeUp 0.28s ease forwards, shake 0.42s ease 0.08s;
         }
 
-        .alert-danger ul {
-            margin: 4px 0 0 18px;
+        .alert-err ul {
+            margin: 3px 0 0 16px;
         }
 
-        /* Inputs */
-        .field {
-            margin-bottom: 13px;
-        }
-
-        .field label {
-            display: block;
-            font-size: 12.5px;
-            font-weight: 600;
-            color: var(--ink);
-            margin-bottom: 5px;
-        }
-
-        .input-wrap {
+        /* ════ Modern Floating-Label Inputs ════ */
+        .float-field {
             position: relative;
+            margin-bottom: 14px;
         }
 
-        .input-wrap input {
+        .float-field input {
             width: 100%;
-            height: 42px;
-            padding: 0 38px 0 38px;
-            font-family: 'Inter', sans-serif;
-            font-size: 13.5px;
-            color: var(--ink);
-            background: var(--input-bg);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            outline: none;
-            transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .input-wrap input::placeholder {
-            color: #8A968E;
-        }
-
-        .input-wrap input:hover {
-            border-color: #B6C2BA;
-        }
-
-        .input-wrap input:focus {
+            height: 50px;
+            padding: 17px 40px 5px 40px;
+            border-radius: 12px;
+            border: 1.3px solid var(--line);
             background: #FFFFFF;
-            border-color: var(--brand-gold);
-            box-shadow: 0 0 0 3px rgba(200, 150, 21, 0.16);
+            color: var(--ink);
+            caret-color: var(--emerald-dome);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 13.5px;
+            font-weight: 500;
+            outline: none;
+            transition: border-color 0.22s ease, box-shadow 0.22s ease;
         }
 
-        .input-wrap input.is-invalid {
+        .valid-check {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%) scale(0.6);
+            font-size: 17px;
+            color: var(--emerald-dome);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .valid-check.show {
+            opacity: 1;
+            transform: translateY(-50%) scale(1);
+        }
+
+        .float-field input:hover {
+            border-color: #B4C4B8;
+        }
+
+        .float-field input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3.5px rgba(212, 160, 23, 0.16);
+        }
+
+        .float-field input.is-invalid {
             border-color: #DC2626;
         }
 
-        .input-lead-icon {
-            position: absolute;
-            left: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 16px;
-            color: #718075;
-            pointer-events: none;
-            transition: color 0.2s ease;
+        /* Override Chrome/Edge blue autofill background */
+        .float-field input:-webkit-autofill,
+        .float-field input:-webkit-autofill:hover,
+        .float-field input:-webkit-autofill:focus {
+            -webkit-text-fill-color: var(--ink) !important;
+            -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+            box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+            transition: background-color 5000s ease-in-out 0s;
         }
 
-        .input-wrap input:focus ~ .input-lead-icon {
-            color: var(--brand-green);
+        .float-label {
+            position: absolute;
+            left: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 13px;
+            font-weight: 500;
+            color: #77877C;
+            pointer-events: none;
+            transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+            transform-origin: left top;
+        }
+
+        .float-field input:focus + .float-label,
+        .float-field input:not(:placeholder-shown) + .float-label,
+        .float-field input:-webkit-autofill + .float-label {
+            top: 7px;
+            transform: translateY(0) scale(0.8);
+            color: var(--emerald-main);
+            font-weight: 700;
+        }
+
+        .float-field input:focus + .float-label {
+            color: var(--emerald-dome);
+        }
+
+        .in-icon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 17px;
+            color: #75877A;
+            pointer-events: none;
+            transition: color 0.22s ease, transform 0.22s ease;
+        }
+
+        .float-field input:focus ~ .in-icon {
+            color: var(--emerald-dome);
             transform: translateY(-50%) scale(1.08);
         }
 
-        .input-line {
+        .in-bar {
             position: absolute;
             bottom: 0;
-            left: 8px;
-            right: 8px;
+            left: 12px;
+            right: 12px;
             height: 2px;
             border-radius: 2px;
-            background: linear-gradient(90deg, var(--brand-green), var(--brand-gold));
+            background: linear-gradient(90deg, var(--emerald-dome), var(--gold));
             transform-origin: left center;
             transform: scaleX(0);
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
             pointer-events: none;
         }
 
-        .input-wrap input:focus ~ .input-line {
+        .float-field input:focus ~ .in-bar {
             transform: scaleX(1);
         }
 
-        .pw-toggle i.pop {
-            animation: iconPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .pw-toggle {
+        .pw-btn {
             position: absolute;
-            right: 6px;
+            right: 7px;
             top: 50%;
             transform: translateY(-50%);
             width: 30px;
             height: 30px;
             border: none;
             background: transparent;
-            color: #6B786F;
-            border-radius: 6px;
+            color: #75877A;
+            border-radius: 7px;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 16px;
-            transition: color 0.18s ease, background-color 0.18s ease;
+            transition: color 0.2s ease, background-color 0.2s ease;
         }
 
-        .pw-toggle:hover {
-            color: var(--brand-green);
-            background: #EDF1EE;
+        .pw-btn:hover {
+            color: var(--emerald-main);
+            background: rgba(6, 59, 20, 0.08);
         }
 
-        /* Remember Row */
+        .pw-btn i.pop {
+            animation: iconPop 0.22s ease;
+        }
+
+        /* Subtle Caps Lock Hint */
+        .caps-hint {
+            display: none;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #A16207;
+            margin: -8px 0 10px 4px;
+        }
+
+        .caps-hint.show {
+            display: flex;
+            animation: fadeUp 0.2s ease forwards;
+        }
+
+        /* Custom Animated Checkbox */
         .remember-row {
             display: flex;
             align-items: center;
+            justify-content: space-between;
             margin: 2px 0 16px;
         }
 
@@ -574,186 +842,253 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            font-size: 12.5px;
+            font-size: 12px;
             color: var(--muted);
             cursor: pointer;
             user-select: none;
+            position: relative;
         }
 
         .remember-label input {
-            width: 15px;
-            height: 15px;
-            accent-color: var(--brand-green);
-            cursor: pointer;
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
         }
 
-        /* Submit Button — Deep Masjid Green + subtle gold bottom highlight */
-        .submit-btn {
-            width: 100%;
-            height: 44px;
-            border: none;
-            border-radius: 8px;
-            background: var(--brand-green);
-            color: #FFFFFF;
-            font-family: 'Inter', sans-serif;
-            font-size: 14px;
+        .custom-box {
+            width: 16px;
+            height: 16px;
+            border-radius: 5px;
+            background: #FFFFFF;
+            border: 1.5px solid #BFCBC2;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+            flex-shrink: 0;
+        }
+
+        .custom-box::after {
+            content: '';
+            width: 4.5px;
+            height: 8px;
+            border: solid #FFFFFF;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg) scale(0);
+            margin-top: -1.5px;
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .remember-label:hover .custom-box {
+            border-color: var(--gold);
+        }
+
+        .remember-label input:checked + .custom-box {
+            background: var(--emerald-main);
+            border-color: var(--emerald-main);
+            box-shadow: 0 0 0 3px rgba(17, 128, 50, 0.14);
+        }
+
+        .remember-label input:checked + .custom-box::after {
+            transform: rotate(45deg) scale(1);
+        }
+
+        .sec-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
             font-weight: 600;
-            letter-spacing: 0.2px;
+            color: var(--emerald-dome);
+        }
+
+        /* ════ Liquid Horizontal Wipe Emerald-to-Gold Button ════ */
+        .btn-enter {
+            width: 100%;
+            height: 47px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--emerald-deep) 0%, var(--emerald-main) 60%, var(--emerald-dome) 100%);
+            color: #FFFFFF;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            letter-spacing: 0.25px;
             cursor: pointer;
+            position: relative;
+            overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
+            box-shadow:
+                0 10px 24px rgba(6, 59, 20, 0.28),
+                inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, color 0.28s ease;
+        }
+
+        .btn-enter::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, var(--gold) 0%, var(--gold-bright) 55%, var(--gold-soft) 100%);
+            transform: translateX(-101%);
+            transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 0;
+        }
+
+        .btn-enter > * {
             position: relative;
-            overflow: hidden;
-            transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-            box-shadow: 0 6px 16px rgba(6, 59, 20, 0.22);
+            z-index: 1;
         }
 
-        .submit-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 38%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(229, 193, 88, 0.28), transparent);
-            transform: translateX(-160%) skewX(-18deg);
-            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-            pointer-events: none;
-        }
-
-        .submit-btn::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 2.5px;
-            background: var(--brand-gold-soft);
-        }
-
-        .submit-btn:hover {
-            background: var(--brand-green-hover);
-            transform: translateY(-1px);
-            box-shadow: 0 10px 22px rgba(6, 59, 20, 0.28);
-        }
-
-        .submit-btn:hover::before {
-            transform: translateX(360%) skewX(-18deg);
-        }
-
-        .submit-btn:active {
-            transform: translateY(0);
-        }
-
-        .submit-btn .btn-arrow {
-            color: var(--brand-gold-soft);
+        .btn-enter .arrow {
             font-size: 16px;
-            transition: transform 0.2s ease;
+            color: var(--gold-soft);
+            transition: transform 0.25s ease, color 0.28s ease;
         }
 
-        .submit-btn:hover .btn-arrow {
-            transform: translateX(3px);
+        .btn-enter:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(212, 160, 23, 0.42);
+            color: var(--emerald-abyss);
         }
 
-        .submit-btn.is-loading {
+        .btn-enter:hover::before {
+            transform: translateX(0);
+        }
+
+        .btn-enter:hover .arrow {
+            transform: translateX(5px);
+            color: var(--emerald-abyss);
+        }
+
+        .btn-enter:active {
+            transform: translateY(0) scale(0.985);
+        }
+
+        .btn-enter.is-loading {
             pointer-events: none;
-            opacity: 0.9;
+            opacity: 0.92;
         }
 
         .spinner {
             display: none;
             width: 15px;
             height: 15px;
-            border: 2px solid rgba(255, 255, 255, 0.35);
-            border-top-color: var(--brand-gold-soft);
+            border: 2px solid rgba(255, 255, 255, 0.38);
+            border-top-color: var(--gold-soft);
             border-radius: 50%;
             animation: spin 0.7s linear infinite;
         }
 
-        .submit-btn.is-loading .spinner { display: inline-block; }
-        .submit-btn.is-loading .btn-arrow { display: none; }
+        .btn-enter.is-loading .spinner { display: inline-block; }
+        .btn-enter.is-loading .arrow { display: none; }
 
-        .card-footer {
-            text-align: center;
-            margin-top: 16px;
-            padding-top: 12px;
-            border-top: 1px solid #EAEEEB;
-            font-size: 11px;
-            color: #6B786F;
+        @keyframes rippleExpand {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
         }
 
-        /* ════ Subtle Bottom-Left Video Control ════ */
-        .video-btn {
-            position: fixed;
-            bottom: 20px;
-            left: 28px;
-            z-index: 5;
-            display: inline-flex;
+        .btn-ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(247, 225, 163, 0.52);
+            transform: scale(0);
+            animation: rippleExpand 0.6s ease-out forwards;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .dock-footer {
+            margin-top: 15px;
+            padding-top: 11px;
+            border-top: 1px solid rgba(6, 59, 20, 0.09);
+            display: flex;
             align-items: center;
+            justify-content: center;
             gap: 6px;
-            padding: 6px 12px;
-            border-radius: 6px;
-            background: rgba(4, 24, 9, 0.52);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            color: rgba(255, 255, 255, 0.85);
-            font-family: 'Inter', sans-serif;
-            font-size: 11.5px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: background-color 0.2s ease, border-color 0.2s ease;
+            font-size: 10.5px;
+            color: var(--muted);
         }
 
-        .video-btn:hover {
-            background: rgba(6, 59, 20, 0.78);
-            border-color: var(--brand-gold-soft);
-            color: #FFFFFF;
+        .dock-footer .foot-gem {
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            transform: rotate(45deg);
+            flex-shrink: 0;
+        }
+
+        /* ════ Bottom Cinema Film Progress Line ════ */
+        .film-progress {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.14);
+            z-index: 6;
+            pointer-events: none;
+        }
+
+        .film-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--emerald-dome), var(--gold), var(--gold-soft));
+            transition: width 0.25s linear;
         }
 
         /* ════ Responsive ════ */
-        @media (max-width: 960px) {
-            .page-shell {
+        @media (max-width: 920px) {
+            .scene {
                 height: auto;
                 min-height: 100vh;
-                grid-template-columns: 1fr;
-                justify-items: center;
-                padding: 32px 20px 64px;
-                gap: 28px;
-            }
-            .hero-copy {
-                text-align: center;
-                max-width: 480px;
-            }
-            .eyebrow-rule,
-            .hero-meta-row {
+                flex-direction: column;
                 justify-content: center;
+                padding: 28px 16px;
+                gap: 24px;
+                overflow-y: auto;
             }
-            .eyebrow-rule::before {
-                display: none;
+            .hero-story {
+                align-self: center;
+                text-align: center;
+                max-width: 440px;
+                padding-bottom: 0;
             }
-            .hero-text {
+            .gold-rule-short {
                 margin-left: auto;
                 margin-right: auto;
-                margin-bottom: 18px;
             }
-            .login-card {
+            .hero-caption {
+                justify-content: center;
+            }
+            .rotating-note span {
+                left: 50%;
+                transform: translate(-50%, 10px);
+            }
+            .rotating-note span.is-active {
+                transform: translate(-50%, 0);
+            }
+            .rotating-note span.is-exit {
+                transform: translate(-50%, -10px);
+            }
+            .login-dock {
                 max-width: 410px;
             }
-            .video-btn {
-                left: 50%;
-                transform: translateX(-50%);
-                bottom: 14px;
+            .flight-arc-svg {
+                display: none;
             }
         }
 
-        @media (max-height: 560px) {
-            .page-shell {
+        @media (max-height: 550px) {
+            .scene {
                 height: auto;
                 min-height: 100vh;
-                padding: 20px 24px 56px;
+                overflow-y: auto;
             }
         }
 
@@ -765,142 +1100,196 @@
                 animation-iteration-count: 1 !important;
                 transition-duration: 0.01ms !important;
             }
+            .cinema-shutter { display: none; }
         }
     </style>
 </head>
 
 <body>
 
-    <!-- Full-screen Masjid al-Haram Background Video + Natural Photo Fallback -->
-    <div class="bg-layer" aria-hidden="true">
-        <div class="bg-parallax" id="bgParallax">
-            <div class="bg-photo"></div>
+    <!-- Opening Emerald Cinema Curtain -->
+    <div class="cinema-shutter" aria-hidden="true"></div>
+
+    <!-- Full-Viewport Clear Masjid al-Haram Video Backdrop -->
+    <div class="video-backdrop" aria-hidden="true">
+        <div class="video-parallax" id="videoParallax">
+            <div class="video-poster"></div>
             <video id="bgVideo" class="bg-video" autoplay muted loop playsinline preload="auto"
                 poster="{{ asset('assets/images/logo/omer-f-arslan-W0FhhtnMd8k-unsplash.jpg') }}">
-                <!-- Place a local HD clip at public/assets/videos/hajj-bg.mp4 for instant offline playback -->
+                <!-- Optional fast offline video: public/assets/videos/hajj-bg.mp4 -->
                 <source src="{{ asset('assets/videos/hajj-bg.mp4') }}" type="video/mp4">
                 <source src="https://upload.wikimedia.org/wikipedia/commons/c/c2/Great_Mosque_of_Mecca_%284k_video%29_-_May_27%2C_2014.webm" type="video/webm">
             </video>
         </div>
-        <div class="bg-scrim"></div>
-        <div class="bg-sunlight"></div>
+
+        <div class="video-grade"></div>
+        <div class="sunlight-wash"></div>
+
+        <!-- Minimal golden flight arc + gliding plane silhouette (logo homage) -->
+        <svg class="flight-arc-svg" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
+            <defs>
+                <linearGradient id="goldArcGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#F7E1A3" stop-opacity="0" />
+                    <stop offset="45%" stop-color="#F7E1A3" stop-opacity="0.92" />
+                    <stop offset="100%" stop-color="#D4A017" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="goldArcGrad2" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#E5C158" stop-opacity="0" />
+                    <stop offset="50%" stop-color="#F7E1A3" stop-opacity="0.6" />
+                    <stop offset="100%" stop-color="#D4A017" stop-opacity="0" />
+                </linearGradient>
+            </defs>
+            <path id="flightArc" class="flight-arc-path" d="M 60 390 Q 430 48 920 245" />
+            <path class="flight-arc-secondary" d="M 140 520 Q 520 140 960 320" />
+            <g class="flight-plane-group">
+                <path d="M 10 0 L -7 -6 L -3 0 L -7 6 Z" fill="#F7E1A3">
+                    <animateMotion dur="9s" begin="1s" repeatCount="indefinite" rotate="auto">
+                        <mpath href="#flightArc" />
+                    </animateMotion>
+                </path>
+            </g>
+        </svg>
+
+        <!-- Whisper-subtle warm golden dust motes -->
+        <div class="dust-layer">
+            <span class="dust-mote"></span>
+            <span class="dust-mote"></span>
+            <span class="dust-mote"></span>
+            <span class="dust-mote"></span>
+            <span class="dust-mote"></span>
+            <span class="dust-mote"></span>
+            <span class="dust-mote"></span>
+            <span class="dust-mote"></span>
+        </div>
     </div>
 
-    <!-- Main Two-Column Editorial Scene -->
-    <main class="page-shell">
+    <!-- Main Open-Air Scene -->
+    <main class="scene">
 
-        <!-- Left Brand Message -->
-        <section class="hero-copy">
-            <div class="arabic-line">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ &nbsp;&bull;&nbsp; بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-            <div class="eyebrow-rule">Official Management Portal</div>
-            <h2 class="hero-heading">
-                <span class="reveal-mask r-1"><span>Global <span class="accent">Hajj &amp; Umrah</span></span></span>
-                <span class="reveal-mask r-2"><span>Services Pvt Ltd</span></span>
+        <section class="hero-story">
+            <div class="arabic-tag">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ &nbsp;&bull;&nbsp; بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <div class="gold-rule-short" aria-hidden="true"></div>
+            <h2 class="display-heading">
+                <span class="clip-line l1"><span>Where Sacred Journeys</span></span>
+                <span class="clip-line l2"><span><em>Begin with Precision.</em></span></span>
             </h2>
-            <p class="hero-text">
-                Central workspace for pilgrim registrations, flight schedules, hotel allocations, vouchers, and financial operations.
-            </p>
-            <div class="hero-meta-row">
-                <span class="hero-meta-item"><i class="ri-compass-3-line"></i> Hajj &amp; Umrah</span>
-                <span class="meta-sep" aria-hidden="true"></span>
-                <span class="hero-meta-item"><i class="ri-hotel-line"></i> Hotels &amp; Flights</span>
-                <span class="meta-sep" aria-hidden="true"></span>
-                <span class="hero-meta-item"><i class="ri-file-list-3-line"></i> Accounts &amp; Reports</span>
+            <div class="rotating-note" aria-live="polite">
+                <span class="is-active">Pilgrim contracts, groups &amp; complete Hajj management</span>
+                <span>Seamless flight logistics, hotels &amp; room allocations</span>
+                <span>Live pilgrim E-passes, vouchers &amp; financial ledgers</span>
+            </div>
+            <div class="hero-caption">
+                <span class="cap-item"><i class="ri-compass-3-line"></i> Hajj &amp; Umrah</span>
+                <span class="cap-item"><i class="ri-flight-takeoff-line"></i> Flights &amp; Transfers</span>
+                <span class="cap-item"><i class="ri-hotel-line"></i> Hotels &amp; Accounts</span>
             </div>
         </section>
 
-        <!-- Right Clean White Login Card (Matches Native Logo Background) -->
-        <section class="login-card" aria-label="Portal sign in">
+        <section class="login-dock" id="loginDock" aria-label="Portal sign in">
+            <div class="dock-sheen" id="dockSheen" aria-hidden="true"></div>
 
-            <div class="logo-wrap">
-                <img src="{{ asset('assets/images/Global Hajj.png') }}" alt="Global Hajj & Umrah Services Pvt Ltd">
-            </div>
+            <div class="dock-content">
 
-            <div class="brand-rule" aria-hidden="true"></div>
-
-            <div class="form-head">
-                <h1>Sign in</h1>
-                <p>Enter your account credentials to access the portal.</p>
-            </div>
-
-            @if (session('success'))
-                <div class="alert-box alert-success">
-                    <i class="ri-checkbox-circle-fill"></i>
-                    <span>{{ session('success') }}</span>
+                <div class="dock-logo">
+                    <img src="{{ asset('assets/images/Global Hajj.png') }}" alt="Global Hajj & Umrah Services Pvt Ltd">
                 </div>
-            @endif
 
-            @if ($errors->any())
-                <div class="alert-box alert-danger">
-                    <strong>Unable to sign in</strong>
-                    <ul>
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
+                <div class="kicker-line">Management Portal</div>
+
+                <div class="dock-head">
+                    <h1>Welcome Back</h1>
+                    <p>Sign in with your account credentials</p>
                 </div>
-            @endif
 
-            <form method="POST" action="{{ route('login.post') }}" id="loginForm">
-                @csrf
+                @if (session('success'))
+                    <div class="alert-msg alert-ok" id="successAlert">
+                        <span class="alert-ok-text">
+                            <i class="ri-checkbox-circle-fill"></i>
+                            <span>{{ session('success') }}</span>
+                        </span>
+                        <button type="button" class="alert-close" onclick="dismissSuccessAlert()" aria-label="Dismiss message">
+                            <i class="ri-close-line"></i>
+                        </button>
+                    </div>
+                @endif
 
-                <div class="field card-anim ca-1">
-                    <label for="email">Email Address</label>
-                    <div class="input-wrap">
+                @if ($errors->any())
+                    <div class="alert-msg alert-err">
+                        <strong>Unable to sign in</strong>
+                        <ul>
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <form method="POST" action="{{ route('login.post') }}" id="loginForm">
+                    @csrf
+
+                    <div class="float-field dock-step ds-1">
                         <input type="email" id="email" name="email"
                             class="@error('email') is-invalid @enderror"
                             value="{{ old('email') }}" required autofocus
                             autocomplete="email"
-                            placeholder="name@globalhajj.com">
-                        <i class="ri-mail-line input-lead-icon"></i>
-                        <span class="input-line" aria-hidden="true"></span>
+                            placeholder=" ">
+                        <label class="float-label" for="email">Email Address</label>
+                        <i class="ri-mail-line in-icon"></i>
+                        <i class="ri-checkbox-circle-line valid-check" id="emailValidIcon" aria-hidden="true"></i>
+                        <span class="in-bar" aria-hidden="true"></span>
                     </div>
-                </div>
 
-                <div class="field card-anim ca-2">
-                    <label for="password">Password</label>
-                    <div class="input-wrap">
+                    <div class="float-field dock-step ds-2">
                         <input type="password" id="password" name="password"
                             class="@error('password') is-invalid @enderror"
                             required autocomplete="current-password"
-                            placeholder="Enter your password">
-                        <i class="ri-lock-line input-lead-icon"></i>
-                        <button type="button" class="pw-toggle" onclick="togglePassword()" aria-label="Show or hide password">
+                            placeholder=" ">
+                        <label class="float-label" for="password">Password</label>
+                        <i class="ri-lock-line in-icon"></i>
+                        <button type="button" class="pw-btn" onclick="togglePassword()" aria-label="Show or hide password">
                             <i id="pwIcon" class="ri-eye-line"></i>
                         </button>
-                        <span class="input-line" aria-hidden="true"></span>
+                        <span class="in-bar" aria-hidden="true"></span>
                     </div>
+
+                    <div class="caps-hint" id="capsHint">
+                        <i class="ri-error-warning-line"></i> Caps Lock is on
+                    </div>
+
+                    <div class="remember-row dock-step ds-3">
+                        <label class="remember-label">
+                            <input type="checkbox" name="remember" {{ old('remember') ? 'checked' : '' }}>
+                            <span class="custom-box" aria-hidden="true"></span>
+                            <span>Remember me</span>
+                        </label>
+                        <span class="sec-tag"><i class="ri-shield-check-line"></i> Secured</span>
+                    </div>
+
+                    <button type="submit" class="btn-enter dock-step ds-4" id="submitBtn">
+                        <span class="spinner" aria-hidden="true"></span>
+                        <span id="submitText">Enter Management Portal</span>
+                        <i class="ri-arrow-right-line arrow"></i>
+                    </button>
+                </form>
+
+                <div class="dock-footer">
+                    <span>&copy; {{ date('Y') }}</span>
+                    <span class="foot-gem" aria-hidden="true"></span>
+                    <span>Global Hajj &amp; Umrah Services Pvt Ltd</span>
                 </div>
 
-                <div class="remember-row card-anim ca-3">
-                    <label class="remember-label">
-                        <input type="checkbox" name="remember" {{ old('remember') ? 'checked' : '' }}>
-                        <span>Keep me signed in</span>
-                    </label>
-                </div>
-
-                <button type="submit" class="submit-btn card-anim ca-4" id="submitBtn">
-                    <span class="spinner" aria-hidden="true"></span>
-                    <span id="submitText">Sign In</span>
-                    <i class="ri-arrow-right-line btn-arrow"></i>
-                </button>
-            </form>
-
-            <div class="card-footer card-anim ca-5">
-                &copy; {{ date('Y') }} Global Hajj &amp; Umrah Services Pvt Ltd
             </div>
-
         </section>
 
     </main>
 
-    <!-- Subtle Video Play/Pause Control -->
-    {{-- <button type="button" class="video-btn" id="videoToggleBtn" aria-label="Pause or play background video">
-        <i class="ri-pause-line" id="videoToggleIcon"></i>
-        <span id="videoToggleLabel">Pause Video</span>
-    </button> --}}
+    <!-- Subtle bottom video timeline progress -->
+    <div class="film-progress" aria-hidden="true">
+        <div class="film-progress-fill" id="filmProgress"></div>
+    </div>
 
     <script>
+        /* Password visibility toggle */
         function togglePassword() {
             const input = document.getElementById('password');
             const icon = document.getElementById('pwIcon');
@@ -914,22 +1303,75 @@
             setTimeout(() => icon.classList.remove('pop'), 240);
         }
 
-        // Subtle lens-like background parallax on desktop hover
-        const bgParallax = document.getElementById('bgParallax');
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-        if (bgParallax && !reducedMotion && canHover) {
-            document.addEventListener('mousemove', function (e) {
-                const offsetX = ((e.clientX / window.innerWidth) - 0.5) * -14;
-                const offsetY = ((e.clientY / window.innerHeight) - 0.5) * -10;
-                bgParallax.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0)`;
+        /* Helpful Caps Lock indicator */
+        const pwInput = document.getElementById('password');
+        const capsHint = document.getElementById('capsHint');
+        if (pwInput && capsHint) {
+            ['keyup', 'keydown'].forEach(evt => {
+                pwInput.addEventListener(evt, function (e) {
+                    if (e.getModifierState && e.getModifierState('CapsLock')) {
+                        capsHint.classList.add('show');
+                    } else {
+                        capsHint.classList.remove('show');
+                    }
+                });
             });
+            pwInput.addEventListener('blur', () => capsHint.classList.remove('show'));
         }
 
+        /* Dismissible success alert */
+        function dismissSuccessAlert() {
+            const el = document.getElementById('successAlert');
+            if (!el) return;
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(-6px)';
+            setTimeout(() => el.remove(), 260);
+        }
+
+        /* Live email valid checkmark */
+        const emailField = document.getElementById('email');
+        const emailValidIcon = document.getElementById('emailValidIcon');
+        function checkEmailValid() {
+            if (!emailField || !emailValidIcon) return;
+            const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.value.trim());
+            emailValidIcon.classList.toggle('show', ok);
+        }
+        if (emailField) {
+            emailField.addEventListener('input', checkEmailValid);
+            setTimeout(checkEmailValid, 150);
+        }
+
+        /* Subtle rotating editorial note */
+        const noteItems = document.querySelectorAll('.rotating-note span');
+        let noteIdx = 0;
+        if (noteItems.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            setInterval(() => {
+                const curr = noteItems[noteIdx];
+                curr.classList.remove('is-active');
+                curr.classList.add('is-exit');
+                setTimeout(() => curr.classList.remove('is-exit'), 600);
+                noteIdx = (noteIdx + 1) % noteItems.length;
+                noteItems[noteIdx].classList.add('is-active');
+            }, 4200);
+        }
+
+        /* Button tactile ripple */
         const form = document.getElementById('loginForm');
         const submitBtn = document.getElementById('submitBtn');
         const submitText = document.getElementById('submitText');
+        if (submitBtn) {
+            submitBtn.addEventListener('click', function (e) {
+                const rect = submitBtn.getBoundingClientRect();
+                const r = document.createElement('span');
+                const size = Math.max(rect.width, rect.height);
+                r.className = 'btn-ripple';
+                r.style.width = r.style.height = size + 'px';
+                r.style.left = (e.clientX - rect.left - size / 2) + 'px';
+                r.style.top = (e.clientY - rect.top - size / 2) + 'px';
+                submitBtn.appendChild(r);
+                setTimeout(() => r.remove(), 650);
+            });
+        }
         if (form && submitBtn) {
             form.addEventListener('submit', function () {
                 if (form.checkValidity()) {
@@ -939,15 +1381,18 @@
             });
         }
 
+        /* Background video fade-in & timeline progress bar */
         const bgVideo = document.getElementById('bgVideo');
-        const videoBtn = document.getElementById('videoToggleBtn');
-        const videoIcon = document.getElementById('videoToggleIcon');
-        const videoLabel = document.getElementById('videoToggleLabel');
-        let paused = false;
+        const filmProgress = document.getElementById('filmProgress');
 
         if (bgVideo) {
             bgVideo.addEventListener('canplay', function () {
                 bgVideo.classList.add('is-ready');
+            });
+            bgVideo.addEventListener('timeupdate', function () {
+                if (filmProgress && bgVideo.duration) {
+                    filmProgress.style.width = ((bgVideo.currentTime / bgVideo.duration) * 100) + '%';
+                }
             });
             const p = bgVideo.play();
             if (p !== undefined) {
@@ -957,19 +1402,28 @@
             }
         }
 
-        if (videoBtn && bgVideo) {
-            videoBtn.addEventListener('click', function () {
-                paused = !paused;
-                if (paused) {
-                    bgVideo.pause();
-                    videoIcon.className = 'ri-play-line';
-                    videoLabel.textContent = 'Play Video';
-                } else {
-                    bgVideo.play().catch(() => {});
-                    videoIcon.className = 'ri-pause-line';
-                    videoLabel.textContent = 'Pause Video';
-                }
-            });
+        /* Subtle lens-like parallax + gentle dock glass reflection on desktop */
+        const parallax = document.getElementById('videoParallax');
+        const dock = document.getElementById('loginDock');
+        const dockSheen = document.getElementById('dockSheen');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+        if (!reducedMotion && canHover) {
+            if (parallax) {
+                document.addEventListener('mousemove', function (e) {
+                    const dx = ((e.clientX / window.innerWidth) - 0.5) * -15;
+                    const dy = ((e.clientY / window.innerHeight) - 0.5) * -10;
+                    parallax.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+                });
+            }
+            if (dock && dockSheen) {
+                dock.addEventListener('mousemove', function (e) {
+                    const r = dock.getBoundingClientRect();
+                    dockSheen.style.setProperty('--sx', `${e.clientX - r.left}px`);
+                    dockSheen.style.setProperty('--sy', `${e.clientY - r.top}px`);
+                });
+            }
         }
     </script>
 

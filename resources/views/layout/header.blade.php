@@ -9,10 +9,16 @@
                             <i data-feather="menu" class="noti-icon"></i>
                         </button>
                     </li>
+                    <li class="ms-2">
+                        <a href="{{ session('active_module') === 'hotel_sale' ? route('hotel-sales.index') : route('dashboard') }}"
+                            class="topbar-collapsed-logo" aria-label="Global Hajj Home">
+                            <img src="{{ asset('assets/images/Global Hajj.png') }}" alt="Global Hajj & Umrah Services">
+                        </a>
+                    </li>
                     <li class="d-none d-md-block ms-2">
                         <div class="d-flex align-items-center gap-2">
                             <span class="badge topbar-brand-badge">
-                                GLOBAL HAJJ & UMRAH SERVICES
+                                GLOBAL HAJJ &amp; UMRAH SERVICES
                             </span>
                         </div>
                     </li>
@@ -162,7 +168,7 @@
                 </div>
                 <ul id="side-menu">
                     @if (session('active_module') === 'hotel_sale')
-                        <li class="menu-title" style="color: #C9A84C; font-weight: 700; letter-spacing: 0.8px;">
+                        <li class="menu-title" style="color: #B4840E; font-weight: 700; letter-spacing: 0.8px;">
                             HOTEL SALE MODULE
                         </li>
 

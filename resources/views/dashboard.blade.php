@@ -5,25 +5,25 @@
         @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
 
         :root {
-            --gold: #C9A84C;
-            --gold-light: #F0D080;
-            --gold-subtle: #FBF5E6;
-            --emerald: #1A6B4A;
-            --emerald-light: #228B5E;
-            --emerald-subtle: #E8F5EE;
-            --navy: #0F2544;
-            --navy-light: #1B3A6B;
-            --cream: #FDFAF4;
-            --text-dark: #1C1C1E;
-            --text-muted: #6B7280;
-            --border: #EDE8DC;
-            --card-shadow: 0 2px 16px rgba(15, 37, 68, .08);
-            --card-shadow-hover: 0 8px 32px rgba(15, 37, 68, .14);
+            --gold: #D4A017;
+            --gold-light: #EAC14B;
+            --gold-subtle: #FBF6E6;
+            --emerald: #0B5D22;
+            --emerald-light: #118032;
+            --emerald-subtle: #EAF6EE;
+            --navy: #063B14;
+            --navy-light: #0B5D22;
+            --cream: #FAF8F3;
+            --text-dark: #122116;
+            --text-muted: #5C6B60;
+            --border: #E5E3DA;
+            --card-shadow: 0 2px 14px rgba(6, 59, 20, .06);
+            --card-shadow-hover: 0 10px 28px rgba(6, 59, 20, .12);
 
             /* Dynamic accent based on package */
-            --accent: {{ $package === 'hajj' ? '#C9A84C' : '#1A6B4A' }};
-            --accent-light: {{ $package === 'hajj' ? '#F0D080' : '#4CAF82' }};
-            --accent-subtle: {{ $package === 'hajj' ? '#FBF5E6' : '#E8F5EE' }};
+            --accent: {{ $package === 'hajj' ? '#D4A017' : '#0B5D22' }};
+            --accent-light: {{ $package === 'hajj' ? '#EAC14B' : '#118032' }};
+            --accent-subtle: {{ $package === 'hajj' ? '#FBF6E6' : '#EAF6EE' }};
         }
 
         body {
@@ -471,33 +471,51 @@
         <div class="content">
             <div class="container-fluid">
 
-                {{-- ════ Page Header ════ --}}
-                <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column gap-3 mb-2 flex-wrap">
+                {{-- ════ Page Header (Global Hajj Branded Banner) ════ --}}
+                <div class="d-flex align-items-sm-center flex-sm-row flex-column gap-3 mb-3 mt-2 p-3 rounded-4"
+                    style="background:linear-gradient(135deg,#04280D 0%,#063B14 55%,#0B5D22 100%);border-bottom:3px solid #D4A017;box-shadow:0 8px 24px rgba(4,40,13,0.16);">
 
-                    {{-- Title --}}
-                    <div class="flex-grow-1">
-                        <h4 class="page-title-font mb-1">
-                            Hajj Dashboard
-                        </h4>
-                        <p class="page-subtitle mb-0">Global Hajj & Umrah Services &mdash; {{ $year }}</p>
+                    {{-- Logo + Title --}}
+                    <div class="d-flex align-items-center gap-3 flex-grow-1">
+                        <div style="background:#FFFFFF;padding:5px 10px;border-radius:12px;border:1.5px solid rgba(247,225,163,0.65);box-shadow:0 4px 12px rgba(0,0,0,0.2);flex-shrink:0;">
+                            <img src="{{ asset('assets/images/Global Hajj.png') }}" alt="Global Hajj & Umrah Services"
+                                style="height:44px;width:auto;object-fit:contain;display:block;">
+                        </div>
+                        <div>
+                            <h4 class="page-title-font mb-0 text-white" style="letter-spacing:0.2px;">
+                                Hajj Dashboard
+                            </h4>
+                            <p class="page-subtitle mb-0" style="color:#F7E1A3;opacity:0.9;">
+                                Global Hajj &amp; Umrah Services &mdash; {{ $year }}
+                            </p>
+                        </div>
                     </div>
 
-                    {{-- Year Dropdown --}}
-                    <form method="GET" action="{{ route('dashboard') }}" id="yearForm">
-                        <input type="hidden" name="package" value="hajj">
-                        <select name="year" class="year-select" onchange="document.getElementById('yearForm').submit()">
-                            @foreach ($availableYears as $yr)
-                                <option value="{{ $yr }}" {{ $yr == $year ? 'selected' : '' }}>
-                                    {{ $yr }}</option>
-                            @endforeach
-                        </select>
-                    </form>
+                    {{-- Quick Actions + Year + Date --}}
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        @can('booking_create')
+                        <a href="{{ route('booking.create') }}" class="btn btn-sm px-3 py-2 fw-semibold"
+                            style="background:linear-gradient(135deg,#EAC14B 0%,#C89615 100%);color:#04280D;border:none;border-radius:10px;font-size:12px;">
+                            <i class="mdi mdi-plus-circle-outline me-1"></i> New Booking
+                        </a>
+                        @endcan
 
-                    {{-- Date Badge --}}
-                    <span class="badge rounded-pill px-3 py-2"
-                        style="background:var(--gold-subtle);color:var(--gold);border:1px solid #E0C97A;font-size:12px;font-weight:600;">
-                        <i class="mdi mdi-calendar-month me-1"></i> {{ now()->format('d M Y') }}
-                    </span>
+                        <form method="GET" action="{{ route('dashboard') }}" id="yearForm" class="m-0">
+                            <input type="hidden" name="package" value="hajj">
+                            <select name="year" class="year-select" onchange="document.getElementById('yearForm').submit()"
+                                style="border-color:rgba(247,225,163,0.5);border-radius:10px;">
+                                @foreach ($availableYears as $yr)
+                                    <option value="{{ $yr }}" {{ $yr == $year ? 'selected' : '' }}>
+                                        {{ $yr }}</option>
+                                @endforeach
+                            </select>
+                        </form>
+
+                        <span class="badge rounded-pill px-3 py-2"
+                            style="background:rgba(255,255,255,0.12);color:#F7E1A3;border:1px solid rgba(247,225,163,0.38);font-size:12px;font-weight:600;">
+                            <i class="mdi mdi-calendar-month me-1"></i> {{ now()->format('d M Y') }}
+                        </span>
+                    </div>
                 </div>
 
                 {{-- ════ ROW 1 — STAT CARDS ════ --}}
@@ -600,7 +618,7 @@
                             </div>
                             <div class="stat-value d-flex align-items-baseline gap-2">
                                 <span>{{ number_format($totalBookings) }}</span>
-                                <span class="badge bg-dark text-white fw-bold px-2 py-1" style="font-size:12px; letter-spacing:0.5px;" title="Total Pilgrims (Pax)">
+                                <span class="badge fw-bold px-2 py-1" style="background:#063B14;color:#F7E1A3;font-size:12px;letter-spacing:0.4px;border:1px solid rgba(212,160,23,0.45);" title="Total Pilgrims (Pax)">
                                     <i class="mdi mdi-account-group me-1"></i>{{ number_format($totalPax ?? 0) }} Pax
                                 </span>
                             </div>
@@ -879,30 +897,12 @@
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            {{-- <tr>
-                                                <td style="font-weight:600;font-size:13px;">Ahmed Raza</td>
-                                                <td>5</td>
-                                                <td>8</td>
-                                                <td>2</td>
-                                                <td style="font-weight:600;">15</td>
-                                                <td style="font-weight:600;">1,250,000</td>
-                                            </tr> --}}
-                                            {{-- <tr>
-                                                <td style="font-weight:600;font-size:13px;">Bilal Khan</td>
-                                                <td>3</td>
-                                                <td>12</td>
-                                                <td>1</td>
-                                                <td style="font-weight:600;">16</td>
-                                                <td style="font-weight:600;">980,500</td>
-                                            </tr>
                                             <tr>
-                                                <td style="font-weight:600;font-size:13px;">Sara Malik</td>
-                                                <td>7</td>
-                                                <td>4</td>
-                                                <td>3</td>
-                                                <td style="font-weight:600;">14</td>
-                                                <td style="font-weight:600;">1,540,750</td>
-                                            </tr> --}}
+                                                <td colspan="6" class="text-center py-4" style="color:var(--text-muted);font-size:13px;">
+                                                    <i class="mdi mdi-chart-bar me-1" style="color:var(--gold);"></i>
+                                                    Agent-wise sales data will appear here once bookings are assigned to agents.
+                                                </td>
+                                            </tr>
                                         </tbody>
                                     </table>
                                 </div>
@@ -921,8 +921,8 @@
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const isHajj = '{{ $package }}' === 'hajj';
-            const barColor = isHajj ? '#C9A84C' : '#1A6B4A';
-            const barLight = isHajj ? '#F0D080' : '#4CAF82';
+            const barColor = isHajj ? '#063B14' : '#0B5D22';
+            const barLight = isHajj ? '#D4A017' : '#118032';
 
             new ApexCharts(document.querySelector("#bookings-chart"), {
                 series: [{

@@ -80,14 +80,19 @@
 
         .logo-box .logo span.logo-lg img,
         .sidebar-logo-full {
-            height: 84px !important;
-            max-height: 84px !important;
+            height: 82px !important;
+            max-height: 82px !important;
             width: auto !important;
-            max-width: 220px !important;
+            max-width: 224px !important;
             object-fit: contain !important;
-            filter: drop-shadow(0 2px 6px rgba(201, 168, 76, 0.25)) !important;
+            filter: drop-shadow(0 2px 6px rgba(6, 59, 20, 0.12)) !important;
             display: block !important;
             margin: 0 auto !important;
+            transition: transform 0.25s ease !important;
+        }
+
+        .logo-box:hover .sidebar-logo-full {
+            transform: scale(1.03) !important;
         }
 
         .logo-box .logo span.logo-sm img,
@@ -101,7 +106,108 @@
         .app-sidebar-menu {
             padding-top: 100px !important;
             background: #FFFFFF !important;
+            border-right: 1px solid #E5E9E4 !important;
+            box-shadow: 4px 0 24px rgba(4, 40, 13, 0.04) !important;
             transition: all 0.2s ease-out !important;
+        }
+
+        /* ── Polished Sidebar Menu Items (Global Hajj Emerald & Gold) ── */
+        #side-menu {
+            padding: 10px 10px 28px !important;
+        }
+
+        #side-menu .menu-title {
+            color: #7A8C7F !important;
+            font-size: 10.5px !important;
+            font-weight: 700 !important;
+            letter-spacing: 1px !important;
+            text-transform: uppercase !important;
+            padding: 14px 12px 6px !important;
+        }
+
+        #side-menu > li > a {
+            display: flex !important;
+            align-items: center !important;
+            gap: 10px !important;
+            padding: 9px 12px !important;
+            margin: 2px 0 !important;
+            border-radius: 9px !important;
+            font-size: 13.5px !important;
+            font-weight: 500 !important;
+            color: #24382A !important;
+            border-left: 3px solid transparent !important;
+            transition: all 0.18s ease !important;
+        }
+
+        #side-menu > li > a i,
+        #side-menu > li > a svg {
+            width: 17px !important;
+            height: 17px !important;
+            color: #55705D !important;
+            stroke: currentColor !important;
+            flex-shrink: 0 !important;
+            transition: color 0.18s ease !important;
+        }
+
+        #side-menu > li > a:hover {
+            background: #EEF6F0 !important;
+            color: #063B14 !important;
+            border-left-color: #D4A017 !important;
+        }
+
+        #side-menu > li > a:hover i,
+        #side-menu > li > a:hover svg {
+            color: #0B5D22 !important;
+        }
+
+        #side-menu > li.menuitem-active > a,
+        #side-menu > li > a.active {
+            background: linear-gradient(90deg, rgba(6, 59, 20, 0.10) 0%, rgba(212, 160, 23, 0.08) 100%) !important;
+            color: #063B14 !important;
+            font-weight: 700 !important;
+            border-left: 3px solid #D4A017 !important;
+        }
+
+        #side-menu > li.menuitem-active > a i,
+        #side-menu > li.menuitem-active > a svg,
+        #side-menu > li > a.active i,
+        #side-menu > li > a.active svg {
+            color: #0B5D22 !important;
+        }
+
+        #side-menu .nav-second-level {
+            padding: 3px 0 6px 22px !important;
+            margin-left: 16px !important;
+            border-left: 1.5px solid #E2EAE3 !important;
+        }
+
+        #side-menu .nav-second-level li a {
+            display: block !important;
+            padding: 6px 12px !important;
+            margin: 1px 0 !important;
+            border-radius: 7px !important;
+            font-size: 12.8px !important;
+            font-weight: 500 !important;
+            color: #465B4C !important;
+            transition: all 0.18s ease !important;
+        }
+
+        #side-menu .nav-second-level li a:hover {
+            background: #F1F7F2 !important;
+            color: #063B14 !important;
+            padding-left: 16px !important;
+        }
+
+        #side-menu .nav-second-level li a.active,
+        #side-menu .nav-second-level li.menuitem-active > a {
+            background: rgba(212, 160, 23, 0.13) !important;
+            color: #063B14 !important;
+            font-weight: 700 !important;
+        }
+
+        #side-menu .menu-arrow {
+            margin-left: auto !important;
+            color: #7A8E80 !important;
         }
 
         /* ── CRITICAL: Hide logo-box and collapse cleanly when sidebar is closed/hidden ── */
@@ -157,25 +263,46 @@
 
         /* Brand Badge in Header */
         .topbar-brand-badge {
-            background: rgba(201, 168, 76, 0.12) !important;
-            color: #F3DC9B !important;
-            border: 1px solid rgba(201, 168, 76, 0.35) !important;
+            background: rgba(212, 160, 23, 0.14) !important;
+            color: #F7E1A3 !important;
+            border: 1px solid rgba(212, 160, 23, 0.4) !important;
             font-size: 11.5px !important;
             font-weight: 700 !important;
             padding: 6px 14px !important;
             border-radius: 30px !important;
             letter-spacing: 0.6px !important;
-            box-shadow: inset 0 0 10px rgba(201, 168, 76, 0.08) !important;
+            box-shadow: inset 0 0 10px rgba(212, 160, 23, 0.08) !important;
         }
 
         .topbar-module-badge {
-            background: rgba(201, 168, 76, 0.15) !important;
-            color: #F3DC9B !important;
-            border: 1px solid rgba(201, 168, 76, 0.4) !important;
+            background: rgba(212, 160, 23, 0.16) !important;
+            color: #F7E1A3 !important;
+            border: 1px solid rgba(212, 160, 23, 0.42) !important;
             font-size: 11.5px !important;
             font-weight: 700 !important;
             padding: 6px 14px !important;
             border-radius: 30px !important;
+        }
+
+        /* Compact Logo Shown in Topbar When Sidebar Is Collapsed */
+        .topbar-collapsed-logo {
+            display: none !important;
+            background: #FFFFFF !important;
+            padding: 3px 9px !important;
+            border-radius: 8px !important;
+            align-items: center !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22) !important;
+        }
+
+        .topbar-collapsed-logo img {
+            height: 30px !important;
+            width: auto !important;
+            object-fit: contain !important;
+            display: block !important;
+        }
+
+        body[data-sidebar="hidden"] .topbar-collapsed-logo {
+            display: inline-flex !important;
         }
 
         /* Topbar Navigation Pills */
@@ -192,17 +319,17 @@
         }
 
         .topbar-nav-pill-gold {
-            background: rgba(201, 168, 76, 0.14) !important;
-            color: #F3DC9B !important;
-            border: 1px solid rgba(201, 168, 76, 0.4) !important;
+            background: rgba(212, 160, 23, 0.16) !important;
+            color: #F7E1A3 !important;
+            border: 1px solid rgba(212, 160, 23, 0.44) !important;
         }
 
         .topbar-nav-pill-gold:hover {
-            background: linear-gradient(135deg, #D4AF37 0%, #B88E28 100%) !important;
-            color: #071527 !important;
-            border-color: #D4AF37 !important;
+            background: linear-gradient(135deg, #EAC14B 0%, #C89615 100%) !important;
+            color: #04280D !important;
+            border-color: #EAC14B !important;
             transform: translateY(-1px) !important;
-            box-shadow: 0 4px 12px rgba(201, 168, 76, 0.35) !important;
+            box-shadow: 0 4px 12px rgba(212, 160, 23, 0.38) !important;
         }
 
         .topbar-nav-pill-portal {
@@ -220,10 +347,10 @@
 
         /* Hamburger Sidebar Toggle Button */
         .topbar-custom .button-toggle-menu {
-            background: rgba(201, 168, 76, 0.12) !important;
-            border: 1px solid rgba(201, 168, 76, 0.35) !important;
+            background: rgba(212, 160, 23, 0.14) !important;
+            border: 1px solid rgba(212, 160, 23, 0.38) !important;
             border-radius: 8px !important;
-            color: #F3DC9B !important;
+            color: #F7E1A3 !important;
             width: 40px !important;
             height: 40px !important;
             display: inline-flex !important;
@@ -237,9 +364,9 @@
         }
 
         .topbar-custom .button-toggle-menu:hover {
-            background: linear-gradient(135deg, #D4AF37, #B88E28) !important;
-            border-color: #D4AF37 !important;
-            color: #071527 !important;
+            background: linear-gradient(135deg, #EAC14B, #C89615) !important;
+            border-color: #EAC14B !important;
+            color: #04280D !important;
             transform: none !important;
         }
 
@@ -284,17 +411,17 @@
             width: 28px;
             height: 28px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #D4AF37 0%, #A47E24 100%);
+            background: linear-gradient(135deg, #EAC14B 0%, #B8860B 100%);
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 1.5px solid rgba(243, 220, 155, 0.85);
+            border: 1.5px solid rgba(247, 225, 163, 0.9);
             box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
             flex-shrink: 0;
         }
 
         .user-avatar-wrap .user-initials {
-            color: #071527;
+            color: #04280D;
             font-weight: 800;
             font-size: 12.5px;
             line-height: 1;
@@ -308,7 +435,7 @@
         }
 
         .topbar-custom .nav-user .pro-user-role {
-            color: #C9A84C !important;
+            color: #EAC14B !important;
             font-size: 9.5px !important;
             font-weight: 700 !important;
             letter-spacing: 0.5px !important;
@@ -350,8 +477,8 @@
         }
 
         .profile-dropdown-header {
-            background: linear-gradient(135deg, rgba(201, 168, 76, 0.18) 0%, rgba(14, 35, 62, 0.6) 100%) !important;
-            border: 1px solid rgba(201, 168, 76, 0.25) !important;
+            background: linear-gradient(135deg, rgba(212, 160, 23, 0.2) 0%, rgba(11, 93, 34, 0.55) 100%) !important;
+            border: 1px solid rgba(212, 160, 23, 0.28) !important;
             border-radius: 10px !important;
             padding: 10px 12px !important;
             margin-bottom: 6px !important;
@@ -361,14 +488,14 @@
             width: 38px;
             height: 38px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #D4AF37 0%, #A47E24 100%);
+            background: linear-gradient(135deg, #EAC14B 0%, #B8860B 100%);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #071527;
+            color: #04280D;
             font-weight: 800;
             font-size: 16px;
-            border: 1.5px solid #F3DC9B;
+            border: 1.5px solid #F7E1A3;
             flex-shrink: 0;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
         }
@@ -608,14 +735,14 @@
             border-color: #C9A84C !important;
         }
 
-        /* ── GLOBAL INPUT FOCUS & TAB NAVIGATION HIGHLIGHT (Active Blue Accent) ── */
+        /* ── GLOBAL INPUT FOCUS & TAB NAVIGATION HIGHLIGHT (Global Hajj Gold & Emerald) ── */
         .form-control:focus,
         .form-select:focus,
         input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):focus,
         textarea:focus {
-            border-color: #0d6efd !important;
-            background-color: #f0f7ff !important;
-            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25), 0 0 8px rgba(13, 110, 253, 0.3) !important;
+            border-color: #D4A017 !important;
+            background-color: #FFFCF4 !important;
+            box-shadow: 0 0 0 0.2rem rgba(212, 160, 23, 0.22) !important;
             outline: 0 !important;
             transition: all 0.15s ease-in-out !important;
         }
@@ -741,9 +868,9 @@
         }
 
         .mobile-ops-btn {
-            background: rgba(201, 168, 76, 0.14);
-            color: #F3DC9B;
-            border: 1px solid rgba(201, 168, 76, 0.38);
+            background: rgba(212, 160, 23, 0.14);
+            color: #F7E1A3;
+            border: 1px solid rgba(212, 160, 23, 0.42);
             font-size: 11.5px;
             font-weight: 600;
             padding: 6px 14px;
@@ -756,9 +883,9 @@
         }
 
         .mobile-ops-btn:hover {
-            background: rgba(201, 168, 76, 0.25);
-            color: #FFFFFF;
-            border-color: #D4AF37;
+            background: linear-gradient(135deg, #EAC14B 0%, #C89615 100%);
+            color: #04280D;
+            border-color: #EAC14B;
         }
 
         /* .mobile-ops-btn {
