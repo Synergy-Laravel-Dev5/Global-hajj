@@ -111,132 +111,215 @@
             transition: all 0.2s ease-out !important;
         }
 
-        /* ── Polished Sidebar Menu Items (Global Hajj Emerald & Gold) ── */
+        /* ── Modern Icon-Bubble Grouped Sidebar (Matching Reference Screenshot + Global Hajj Emerald & Gold) ── */
         .app-sidebar-menu [data-simplebar] .simplebar-scrollbar::before {
-            background: rgba(6, 59, 20, 0.22) !important;
+            background: rgba(6, 59, 20, 0.2) !important;
         }
 
         #side-menu {
-            padding: 8px 10px 30px !important;
+            padding: 8px 10px 32px !important;
+            list-style: none !important;
         }
 
         #side-menu .menu-title {
-            color: #7D9082 !important;
-            font-size: 10px !important;
+            color: #849489 !important;
+            font-size: 10.5px !important;
             font-weight: 700 !important;
-            letter-spacing: 1.1px !important;
+            letter-spacing: 1.05px !important;
             text-transform: uppercase !important;
-            padding: 12px 12px 5px !important;
+            padding: 16px 12px 6px !important;
+            margin-top: 2px !important;
+        }
+
+        #side-menu .menu-title:first-child {
+            padding-top: 10px !important;
+        }
+
+        #side-menu > li {
+            position: relative !important;
         }
 
         #side-menu > li > a {
             display: flex !important;
             align-items: center !important;
-            gap: 9px !important;
-            padding: 8px 12px !important;
-            margin: 1.5px 0 !important;
-            border-radius: 9px !important;
-            font-size: 12.7px !important;
+            gap: 11px !important;
+            padding: 6px 12px 6px 8px !important;
+            margin: 3px 0 !important;
+            border-radius: 12px !important;
+            font-size: 13.5px !important;
             font-weight: 500 !important;
-            color: #263A2C !important;
-            border-left: 3px solid transparent !important;
-            transition: all 0.18s ease !important;
+            color: #2B3B30 !important;
+            border-left: none !important;
+            transition: background-color 0.18s ease, color 0.18s ease !important;
             position: relative !important;
             white-space: nowrap !important;
         }
 
         #side-menu > li > a[data-bs-toggle="collapse"] {
-            padding-right: 30px !important;
+            padding-right: 28px !important;
         }
 
-        #side-menu > li > a span:not(.menu-arrow) {
+        /* Soft rounded square icon bubble */
+        #side-menu > li > a .sb-icon {
+            width: 34px !important;
+            height: 34px !important;
+            border-radius: 10px !important;
+            background: #F2F5F3 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            flex-shrink: 0 !important;
+            transition: all 0.2s ease !important;
+        }
+
+        #side-menu > li > a .sb-icon i,
+        #side-menu > li > a .sb-icon svg,
+        #side-menu > li > a > i,
+        #side-menu > li > a > svg {
+            width: 17px !important;
+            height: 17px !important;
+            color: #4D6254 !important;
+            stroke: currentColor !important;
+            stroke-width: 1.9 !important;
+            flex-shrink: 0 !important;
+            transition: color 0.2s ease !important;
+        }
+
+        #side-menu > li > a span.sb-label {
             overflow: hidden !important;
             text-overflow: ellipsis !important;
             min-width: 0 !important;
             flex: 1 1 auto !important;
         }
 
-        #side-menu > li > a i,
-        #side-menu > li > a svg {
-            width: 16px !important;
-            height: 16px !important;
-            color: #56715E !important;
-            stroke: currentColor !important;
-            flex-shrink: 0 !important;
-            transition: color 0.18s ease !important;
-        }
-
+        /* Hover state */
         #side-menu > li > a:hover {
-            background: #EEF6F0 !important;
+            background: #F3F8F4 !important;
             color: #063B14 !important;
-            border-left-color: #D4A017 !important;
         }
 
-        #side-menu > li > a:hover i,
-        #side-menu > li > a:hover svg {
+        #side-menu > li > a:hover .sb-icon {
+            background: #E2F1E6 !important;
+        }
+
+        #side-menu > li > a:hover .sb-icon i,
+        #side-menu > li > a:hover .sb-icon svg {
             color: #0B5D22 !important;
         }
 
+        /* Active state — Solid Emerald Icon Box + Soft Pill + Left Curved Emerald Bar */
         #side-menu > li.menuitem-active > a,
         #side-menu > li > a.active {
-            background: linear-gradient(90deg, rgba(6, 59, 20, 0.09) 0%, rgba(212, 160, 23, 0.07) 100%) !important;
-            color: #063B14 !important;
-            font-weight: 700 !important;
-            border-left: 3px solid #D4A017 !important;
-        }
-
-        #side-menu > li.menuitem-active > a i,
-        #side-menu > li.menuitem-active > a svg,
-        #side-menu > li > a.active i,
-        #side-menu > li > a.active svg {
-            color: #0B5D22 !important;
-        }
-
-        #side-menu .nav-second-level {
-            padding: 3px 0 6px 14px !important;
-            margin: 2px 0 4px 20px !important;
-            border-left: 1.5px solid #E1E9E2 !important;
-        }
-
-        #side-menu .nav-second-level li a {
-            display: block !important;
-            padding: 5.5px 10px !important;
-            margin: 1px 0 !important;
-            border-radius: 7px !important;
-            font-size: 12.3px !important;
-            font-weight: 500 !important;
-            color: #485E4F !important;
-            transition: all 0.16s ease !important;
-        }
-
-        #side-menu .nav-second-level li a:hover {
-            background: #F1F7F2 !important;
-            color: #063B14 !important;
-            padding-left: 14px !important;
-        }
-
-        #side-menu .nav-second-level li a.active,
-        #side-menu .nav-second-level li.menuitem-active > a {
-            background: rgba(212, 160, 23, 0.14) !important;
+            background: linear-gradient(90deg, rgba(17, 128, 50, 0.11) 0%, rgba(212, 160, 23, 0.05) 100%) !important;
             color: #063B14 !important;
             font-weight: 700 !important;
         }
 
+        #side-menu > li.menuitem-active::before {
+            content: '' !important;
+            position: absolute !important;
+            left: -10px !important;
+            top: 8px !important;
+            bottom: 8px !important;
+            width: 4px !important;
+            border-radius: 0 6px 6px 0 !important;
+            background: linear-gradient(180deg, #063B14 0%, #118032 60%, #D4A017 100%) !important;
+        }
+
+        #side-menu > li.menuitem-active > a .sb-icon,
+        #side-menu > li > a.active .sb-icon {
+            background: linear-gradient(135deg, #063B14 0%, #118032 100%) !important;
+            box-shadow: 0 4px 10px rgba(6, 59, 20, 0.25) !important;
+        }
+
+        #side-menu > li.menuitem-active > a .sb-icon i,
+        #side-menu > li.menuitem-active > a .sb-icon svg,
+        #side-menu > li > a.active .sb-icon i,
+        #side-menu > li > a.active .sb-icon svg {
+            color: #FFFFFF !important;
+            stroke: #FFFFFF !important;
+        }
+
+        /* Right chevron arrow */
         #side-menu .menu-arrow {
             position: absolute !important;
             right: 10px !important;
             top: 50% !important;
             transform: translateY(-50%) !important;
             margin: 0 !important;
-            color: #7A8E80 !important;
+            color: #87968B !important;
             font-size: 13px !important;
             line-height: 1 !important;
             float: none !important;
+            transition: transform 0.2s ease, color 0.2s ease !important;
         }
 
         #side-menu li > a[aria-expanded="true"] .menu-arrow {
             transform: translateY(-50%) rotate(90deg) !important;
             color: #0B5D22 !important;
+        }
+
+        /* Clean nested dropdown list */
+        #side-menu .nav-second-level {
+            padding: 3px 0 8px 14px !important;
+            margin: 2px 0 4px 24px !important;
+            border-left: 1.5px solid #E1E8E2 !important;
+            list-style: none !important;
+        }
+
+        #side-menu .nav-second-level li a {
+            display: flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            padding: 6.5px 10px !important;
+            margin: 1.5px 0 !important;
+            border-radius: 8px !important;
+            font-size: 12.6px !important;
+            font-weight: 500 !important;
+            color: #4A5E50 !important;
+            text-decoration: none !important;
+            transition: all 0.16s ease !important;
+        }
+
+        #side-menu .nav-second-level li a::before {
+            content: '' !important;
+            width: 5px !important;
+            height: 5px !important;
+            border-radius: 50% !important;
+            background: #BFCBC2 !important;
+            flex-shrink: 0 !important;
+            transition: background-color 0.16s ease, transform 0.16s ease !important;
+        }
+
+        #side-menu .nav-second-level li a:hover {
+            background: #F1F7F2 !important;
+            color: #063B14 !important;
+            padding-left: 13px !important;
+        }
+
+        #side-menu .nav-second-level li a:hover::before {
+            background: #D4A017 !important;
+        }
+
+        #side-menu .nav-second-level li a.active,
+        #side-menu .nav-second-level li.menuitem-active > a {
+            background: rgba(17, 128, 50, 0.1) !important;
+            color: #063B14 !important;
+            font-weight: 700 !important;
+        }
+
+        #side-menu .nav-second-level li a.active::before,
+        #side-menu .nav-second-level li.menuitem-active > a::before {
+            background: #0B5D22 !important;
+            transform: scale(1.25) !important;
+        }
+
+        /* Crisp bottom gold-emerald divider under logo-box */
+        .logo-box {
+            border-bottom: 2px solid transparent !important;
+            background-image: linear-gradient(#FFFFFF, #FFFFFF), linear-gradient(90deg, #063B14, #118032, #D4A017) !important;
+            background-origin: border-box !important;
+            background-clip: padding-box, border-box !important;
         }
 
         /* ── CRITICAL: Hide logo-box and collapse cleanly when sidebar is closed/hidden ── */

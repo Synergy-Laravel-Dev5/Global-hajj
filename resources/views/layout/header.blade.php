@@ -206,444 +206,293 @@
                     <a class="logo logo-dark"
                         href="{{ session('active_module') === 'hotel_sale' ? route('hotel-sales.index') : route('dashboard') }}">
                         <span class="logo-lg">
-                            <img src="{{ asset('assets/images/Global Hajj.png') }}?v={{ time() }}"
+                            <img src="{{ asset('assets/images/global.jpg.jpeg') }}?v={{ time() }}"
                                 alt="Global Hajj & Umrah Services" class="sidebar-logo-full"
                                 style="height: 84px; width: auto; max-width: 220px; object-fit: contain;">
                         </span>
                         <span class="logo-sm">
-                            <img src="{{ asset('assets/images/Global Hajj.png') }}?v={{ time() }}"
+                            <img src="{{ asset('assets/images/global.jpg.jpeg') }}?v={{ time() }}"
                                 alt="Global Hajj & Umrah Services" class="sidebar-logo-small"
                                 style="height: 40px; width: auto; object-fit: contain;">
                         </span>
                     </a>
                 </div>
                 <ul id="side-menu">
-                    @if (session('active_module') === 'hotel_sale')
-                        <li class="menu-title" style="color: #B4840E; font-weight: 700; letter-spacing: 0.8px;">
-                            HOTEL SALE MODULE
-                        </li>
+                    @php
+                        $isUserMgmt = request()->routeIs('role.*', 'user.*', 'user_activity.*');
+                        $isLeadMgmt = request()->routeIs('lead.*');
+                        $isPkgMgmt = request()->routeIs('package.*', 'hotel.*', 'room-type.*', 'flight.*', 'route.*', 'travel-route.*', 'train.*', 'vehicle.*', 'training-session.*');
+                        $isOpsMgmt = request()->routeIs('haji-group.*', 'arrival-group.*', 'departure-group.*', 'transport.*', 'room-inventory.*');
+                        $isReportsMgmt = request()->routeIs('report.*');
+                        $isAccountsMgmt = request()->routeIs('expense.*', 'transaction.*');
+                    @endphp
 
-                        @can('season_view')
-                        <li class="{{ request()->routeIs('season.*') ? 'menuitem-active' : '' }}">
-                            <a href="{{ route('season.index') }}">
-                                <i data-feather="calendar"></i>
-                                <span>Seasons</span>
-                            </a>
-                        </li>
-                        @endcan
+                    {{-- ════ MAIN ════ --}}
+                    <li class="menu-title">Main</li>
 
-                        @can('hotel_sale_view')
-                        <li class="{{ request()->routeIs('hotel-sales.*') ? 'menuitem-active' : '' }}">
-                            <a href="{{ route('hotel-sales.index') }}">
-                                <i data-feather="file-text"></i>
-                                <span>Hotel Sale Invoices</span>
-                            </a>
-                        </li>
-                        @endcan
+                    <li class="{{ request()->routeIs('dashboard') ? 'menuitem-active' : '' }}">
+                        <a href="{{ route('dashboard') }}">
+                            <span class="sb-icon"><i data-feather="home"></i></span>
+                            <span class="sb-label">Dashboard</span>
+                        </a>
+                    </li>
 
-                        @can('hotel_view')
-                        <li class="{{ request()->routeIs('hotel.*') ? 'menuitem-active' : '' }}">
-                            <a href="{{ route('hotel.index') }}">
-                                <i data-feather="map-pin"></i>
-                                <span>Hotels</span>
-                            </a>
-                        </li>
-                        @endcan
+                    @can('season_view')
+                    <li class="{{ request()->routeIs('season.*') ? 'menuitem-active' : '' }}">
+                        <a href="{{ route('season.index') }}">
+                            <span class="sb-icon"><i data-feather="sun"></i></span>
+                            <span class="sb-label">Hajj Seasons</span>
+                        </a>
+                    </li>
+                    @endcan
 
-                        @can('supplier_view')
-                        <li class="{{ request()->routeIs('supplier.*') ? 'menuitem-active' : '' }}">
-                            <a href="{{ route('supplier.index') }}">
-                                <i data-feather="truck"></i>
-                                <span>Suppliers / Vendors</span>
-                            </a>
-                        </li>
-                        @endcan
+                    {{-- ════ MANAGEMENT ════ --}}
+                    <li class="menu-title">Management</li>
 
-                        <li class="{{ request()->routeIs('hotel-clients.*') ? 'menuitem-active' : '' }}">
-                            <a href="{{ route('hotel-clients.index') }}">
-                                <i data-feather="users"></i>
-                                <span>Hotel Clients</span>
-                            </a>
-                        </li>
+                    @canany(['role_view', 'user_view', 'user_activity_view'])
+                    <li class="{{ $isUserMgmt ? 'menuitem-active' : '' }}">
+                        <a href="#sidebarUserManagement" data-bs-toggle="collapse"
+                            aria-expanded="{{ $isUserMgmt ? 'true' : 'false' }}"
+                            class="{{ $isUserMgmt ? '' : 'collapsed' }}">
+                            <span class="sb-icon"><i data-feather="users"></i></span>
+                            <span class="sb-label">User Management</span>
+                            <span class="menu-arrow"></span>
+                        </a>
+                        <div class="collapse {{ $isUserMgmt ? 'show' : '' }}" id="sidebarUserManagement">
+                            <ul class="nav-second-level">
+                                @can('role_view')
+                                    <li><a class="tp-link {{ request()->routeIs('role.*') ? 'active' : '' }}" href="{{ route('role.index') }}">Roles</a></li>
+                                @endcan
+                                @can('user_view')
+                                    <li><a class="tp-link {{ request()->routeIs('user.*') ? 'active' : '' }}" href="{{ route('user.index') }}">Users</a></li>
+                                @endcan
+                                @can('user_activity_view')
+                                    <li><a class="tp-link {{ request()->routeIs('user_activity.*') ? 'active' : '' }}" href="{{ route('user_activity.index') }}">User Activity</a></li>
+                                @endcan
+                            </ul>
+                        </div>
+                    </li>
+                    @endcanany
 
-                        @can('room_inventory_view')
-                        <li class="{{ request()->routeIs('room-inventory.*') ? 'menuitem-active' : '' }}">
-                            <a href="{{ route('room-inventory.index') }}">
-                                <i data-feather="home"></i>
-                                <span>Rooming List & Stock</span>
-                            </a>
-                        </li>
-                        @endcan
-                    @else
-                        <li class="menu-title">Menu</li>
-                        <li>
-                            <a href="{{ route('dashboard') }}">
-                                <i data-feather="home"></i>
-                                <span>Dashboard</span>
-                            </a>
-                        </li>
+                    @canany(['lead_view', 'lead_create'])
+                    <li class="{{ $isLeadMgmt ? 'menuitem-active' : '' }}">
+                        <a href="#sidebarLeadManagement" data-bs-toggle="collapse"
+                            aria-expanded="{{ $isLeadMgmt ? 'true' : 'false' }}"
+                            class="{{ $isLeadMgmt ? '' : 'collapsed' }}">
+                            <span class="sb-icon"><i data-feather="user-plus"></i></span>
+                            <span class="sb-label">Lead Management</span>
+                            <span class="menu-arrow"></span>
+                        </a>
+                        <div class="collapse {{ $isLeadMgmt ? 'show' : '' }}" id="sidebarLeadManagement">
+                            <ul class="nav-second-level">
+                                @can('lead_view')
+                                    <li><a class="tp-link {{ request()->routeIs('lead.index', 'lead.show', 'lead.edit') ? 'active' : '' }}" href="{{ route('lead.index') }}">All Leads</a></li>
+                                @endcan
+                                @can('lead_create')
+                                    <li><a class="tp-link {{ request()->routeIs('lead.create') ? 'active' : '' }}" href="{{ route('lead.create') }}">Add Lead</a></li>
+                                @endcan
+                            </ul>
+                        </div>
+                    </li>
+                    @endcanany
 
-                        @can('season_view')
-                        <li class="{{ request()->routeIs('season.*') ? 'menuitem-active' : '' }}">
-                            <a href="{{ route('season.index') }}">
-                                <i data-feather="layers"></i>
-                                <span>Seasons</span>
-                            </a>
-                        </li>
-                        @endcan
+                    @can('client_view')
+                    <li class="{{ request()->routeIs('client.*') ? 'menuitem-active' : '' }}">
+                        <a href="{{ route('client.index') }}">
+                            <span class="sb-icon"><i data-feather="user-check"></i></span>
+                            <span class="sb-label">Clients</span>
+                        </a>
+                    </li>
+                    @endcan
 
-                        @canany(['role_view', 'user_view', 'user_activity_view'])
-                        <li>
-                            <a href="#sidebarUserManagement" data-bs-toggle="collapse">
-                                <i data-feather="users"></i>
-                                <span>User Management</span>
-                                <span class="menu-arrow"></span>
-                            </a>
+                    @can('company_view')
+                    <li class="{{ request()->routeIs('company.*') ? 'menuitem-active' : '' }}">
+                        <a href="{{ route('company.index') }}">
+                            <span class="sb-icon"><i data-feather="briefcase"></i></span>
+                            <span class="sb-label">Companies</span>
+                        </a>
+                    </li>
+                    @endcan
 
-                            <div class="collapse" id="sidebarUserManagement">
-                                <ul class="nav-second-level">
+                    @can('supplier_view')
+                    <li class="{{ request()->routeIs('supplier.*') ? 'menuitem-active' : '' }}">
+                        <a href="{{ route('supplier.index') }}">
+                            <span class="sb-icon"><i data-feather="truck"></i></span>
+                            <span class="sb-label">Suppliers</span>
+                        </a>
+                    </li>
+                    @endcan
 
-                                    @can('role_view')
-                                        <li>
-                                            <a class="tp-link" href="{{ route('role.index') }}">
-                                                Role
-                                            </a>
-                                        </li>
-                                    @endcan
+                    @canany(['package_view', 'hotel_view', 'room_type_view', 'flight_view', 'route_view', 'travel_route_view', 'train_view', 'vehicle_view', 'training_session_view'])
+                    <li class="{{ $isPkgMgmt ? 'menuitem-active' : '' }}">
+                        <a href="#sidebarPackageManagement" data-bs-toggle="collapse"
+                            aria-expanded="{{ $isPkgMgmt ? 'true' : 'false' }}"
+                            class="{{ $isPkgMgmt ? '' : 'collapsed' }}">
+                            <span class="sb-icon"><i data-feather="package"></i></span>
+                            <span class="sb-label">Packages &amp; Setup</span>
+                            <span class="menu-arrow"></span>
+                        </a>
+                        <div class="collapse {{ $isPkgMgmt ? 'show' : '' }}" id="sidebarPackageManagement">
+                            <ul class="nav-second-level">
+                                @can('package_view')
+                                    <li><a class="tp-link {{ request()->routeIs('package.*') ? 'active' : '' }}" href="{{ route('package.index') }}">Packages</a></li>
+                                @endcan
+                                @can('hotel_view')
+                                    <li><a class="tp-link {{ request()->routeIs('hotel.*') ? 'active' : '' }}" href="{{ route('hotel.index') }}">Hotels</a></li>
+                                @endcan
+                                @can('room_type_view')
+                                    <li><a class="tp-link {{ request()->routeIs('room-type.*') ? 'active' : '' }}" href="{{ route('room-type.index') }}">Room Types</a></li>
+                                @endcan
+                                @can('flight_view')
+                                    <li><a class="tp-link {{ request()->routeIs('flight.*') ? 'active' : '' }}" href="{{ route('flight.index') }}">Flights</a></li>
+                                @endcan
+                                @can('route_view')
+                                    <li><a class="tp-link {{ request()->routeIs('route.*') ? 'active' : '' }}" href="{{ route('route.index') }}">Routes</a></li>
+                                @endcan
+                                @can('travel_route_view')
+                                    <li><a class="tp-link {{ request()->routeIs('travel-route.*') ? 'active' : '' }}" href="{{ route('travel-route.index') }}">Travel Routes</a></li>
+                                @endcan
+                                @can('train_view')
+                                    <li><a class="tp-link {{ request()->routeIs('train.*') ? 'active' : '' }}" href="{{ route('train.index') }}">Trains</a></li>
+                                @endcan
+                                @can('vehicle_view')
+                                    <li><a class="tp-link {{ request()->routeIs('vehicle.*') ? 'active' : '' }}" href="{{ route('vehicle.index') }}">Vehicles</a></li>
+                                @endcan
+                                @can('training_session_view')
+                                    <li><a class="tp-link {{ request()->routeIs('training-session.*') ? 'active' : '' }}" href="{{ route('training-session.index') }}">Training Sessions</a></li>
+                                @endcan
+                            </ul>
+                        </div>
+                    </li>
+                    @endcanany
 
-                                    @can('user_view')
-                                        <li>
-                                            <a class="tp-link" href="{{ route('user.index') }}">
-                                                User
-                                            </a>
-                                        </li>
-                                    @endcan
-                                    @can('user_activity_view')
-                                        <li>
-                                            <a class="tp-link" href="{{ route('user_activity.index') }}">
-                                                User Activity
-                                            </a>
-                                        </li>
-                                    @endcan
+                    @can('booking_view')
+                    <li class="{{ request()->routeIs('booking.*') ? 'menuitem-active' : '' }}">
+                        <a href="{{ route('booking.index') }}">
+                            <span class="sb-icon"><i data-feather="calendar"></i></span>
+                            <span class="sb-label">Bookings</span>
+                        </a>
+                    </li>
+                    @endcan
 
-                                </ul>
-                            </div>
-                        </li>
-                        @endcanany
+                    @can('hajj_application_view')
+                    <li class="{{ request()->routeIs('hajj-application.*') ? 'menuitem-active' : '' }}">
+                        <a href="{{ route('hajj-application.index') }}">
+                            <span class="sb-icon"><i data-feather="file-text"></i></span>
+                            <span class="sb-label">Hajj Applications</span>
+                        </a>
+                    </li>
+                    @endcan
 
-                        @canany(['lead_view', 'lead_create'])
-                        <li>
-                            <a href="#sidebarLeadManagement" data-bs-toggle="collapse">
-                                <i data-feather="user-plus"></i>
-                                <span>Lead Management</span>
-                                <span class="menu-arrow"></span>
-                            </a>
-                            <div class="collapse" id="sidebarLeadManagement">
-                                <ul class="nav-second-level">
-                                    @can('lead_view')
-                                    <li>
-                                        <a class="tp-link" href="{{ route('lead.index') }}">
-                                            All Leads
-                                        </a>
-                                    </li>
-                                    @endcan
-                                    @can('lead_create')
-                                    <li>
-                                        <a class="tp-link" href="{{ route('lead.create') }}">
-                                            Add Lead
-                                        </a>
-                                    </li>
-                                    @endcan
-                                </ul>
-                            </div>
-                        </li>
-                        @endcanany
+                    {{-- ════ OPERATIONS & REPORTS ════ --}}
+                    @canany(['haji_group_view', 'arrival_group_view', 'departure_group_view', 'bus_assignment_view', 'room_inventory_view', 'care_of_report_view', 'person_report_view', 'flight_report_view', 'rooming_list_report_view', 'check_in_report_view', 'hotel_person_report_view', 'maktab_report_view'])
+                    <li class="menu-title">Operations &amp; Reports</li>
+                    @endcanany
 
-                        @can('client_view')
-                            <li>
-                                <a href="{{ route('client.index') }}">
-                                    <i data-feather="user-plus"></i>
-                                    <span>Clients</span>
-                                </a>
-                            </li>
-                        @endcan
+                    @canany(['haji_group_view', 'arrival_group_view', 'departure_group_view', 'bus_assignment_view', 'room_inventory_view'])
+                    <li class="{{ $isOpsMgmt ? 'menuitem-active' : '' }}">
+                        <a href="#sidebarGroupsTransport" data-bs-toggle="collapse"
+                            aria-expanded="{{ $isOpsMgmt ? 'true' : 'false' }}"
+                            class="{{ $isOpsMgmt ? '' : 'collapsed' }}">
+                            <span class="sb-icon"><i data-feather="compass"></i></span>
+                            <span class="sb-label">Groups &amp; Transport</span>
+                            <span class="menu-arrow"></span>
+                        </a>
+                        <div class="collapse {{ $isOpsMgmt ? 'show' : '' }}" id="sidebarGroupsTransport">
+                            <ul class="nav-second-level">
+                                @can('haji_group_view')
+                                    <li><a class="tp-link {{ request()->routeIs('haji-group.*') ? 'active' : '' }}" href="{{ route('haji-group.index') }}">Haji Pilgrim Groups</a></li>
+                                @endcan
+                                @can('arrival_group_view')
+                                    <li><a class="tp-link {{ request()->routeIs('arrival-group.*') ? 'active' : '' }}" href="{{ route('arrival-group.index') }}">Arrival Groups</a></li>
+                                @endcan
+                                @can('departure_group_view')
+                                    <li><a class="tp-link {{ request()->routeIs('departure-group.*') ? 'active' : '' }}" href="{{ route('departure-group.index') }}">Departure Groups</a></li>
+                                @endcan
+                                @can('bus_assignment_view')
+                                    <li><a class="tp-link {{ request()->routeIs('transport.bus-assignment*') ? 'active' : '' }}" href="{{ route('transport.bus-assignment') }}">Bus Assignment</a></li>
+                                @endcan
+                                @can('room_inventory_view')
+                                    <li><a class="tp-link {{ request()->routeIs('room-inventory.*') ? 'active' : '' }}" href="{{ route('room-inventory.index') }}">Rooming List &amp; Stock</a></li>
+                                @endcan
+                            </ul>
+                        </div>
+                    </li>
+                    @endcanany
 
-                        @can('company_view')
-                        <li>
-                            <a href="{{ route('company.index') }}">
-                                <i data-feather="briefcase"></i>
-                                <span>Companies</span>
-                            </a>
-                        </li>
-                        @endcan
+                    @canany(['care_of_report_view', 'person_report_view', 'flight_report_view', 'rooming_list_report_view', 'check_in_report_view', 'hotel_person_report_view', 'maktab_report_view'])
+                    <li class="{{ $isReportsMgmt ? 'menuitem-active' : '' }}">
+                        <a href="#sidebarReports" data-bs-toggle="collapse"
+                            aria-expanded="{{ $isReportsMgmt ? 'true' : 'false' }}"
+                            class="{{ $isReportsMgmt ? '' : 'collapsed' }}">
+                            <span class="sb-icon"><i data-feather="bar-chart-2"></i></span>
+                            <span class="sb-label">Reports &amp; Manifests</span>
+                            <span class="menu-arrow"></span>
+                        </a>
+                        <div class="collapse {{ $isReportsMgmt ? 'show' : '' }}" id="sidebarReports">
+                            <ul class="nav-second-level">
+                                @can('care_of_report_view')
+                                    <li><a class="tp-link {{ request()->routeIs('report.care-of-person*') ? 'active' : '' }}" href="{{ route('report.care-of-person') }}">Care of Persons</a></li>
+                                @endcan
+                                @can('person_report_view')
+                                    <li><a class="tp-link {{ request()->routeIs('report.person*') ? 'active' : '' }}" href="{{ route('report.person') }}">Person Report</a></li>
+                                @endcan
+                                @can('flight_report_view')
+                                    <li><a class="tp-link {{ request()->routeIs('report.flight*') ? 'active' : '' }}" href="{{ route('report.flight') }}">Flight Report</a></li>
+                                @endcan
+                                @can('rooming_list_report_view')
+                                    <li><a class="tp-link {{ request()->routeIs('report.rooming-list*') ? 'active' : '' }}" href="{{ route('report.rooming-list') }}">Room Allocation</a></li>
+                                @endcan
+                                @can('check_in_report_view')
+                                    <li><a class="tp-link {{ request()->routeIs('report.check-in*') ? 'active' : '' }}" href="{{ route('report.check-in') }}">Check-In Report</a></li>
+                                @endcan
+                                @can('hotel_person_report_view')
+                                    <li><a class="tp-link {{ request()->routeIs('report.hotel-person*') ? 'active' : '' }}" href="{{ route('report.hotel-person') }}">Hotel Person Report</a></li>
+                                @endcan
+                                @can('maktab_report_view')
+                                    <li><a class="tp-link {{ request()->routeIs('report.maktab*') ? 'active' : '' }}" href="{{ route('report.maktab') }}">Maktab Report</a></li>
+                                @endcan
+                            </ul>
+                        </div>
+                    </li>
+                    @endcanany
 
-                        @can('supplier_view')
-                        <li>
-                            <a href="{{ route('supplier.index') }}">
-                                <i data-feather="truck"></i>
-                                <span>Suppliers / Vendors</span>
-                            </a>
-                        </li>
-                        @endcan
+                    {{-- ════ ACCOUNTS ════ --}}
+                    @canany(['expense_view', 'expense_transaction_view', 'client_Transactions_view', 'Ledger_Filter_view', 'expense_filter_view', 'company_ledger_filter_view'])
+                    <li class="menu-title">Accounts</li>
 
-                        @canany(['package_view', 'hotel_view', 'room_type_view', 'flight_view', 'route_view', 'travel_route_view', 'train_view', 'vehicle_view', 'training_session_view'])
-                        <li>
-                            <a href="#sidebarPackageManagement" data-bs-toggle="collapse">
-                                <i data-feather="package"></i>
-                                <span>Package Management</span>
-                                <span class="menu-arrow"></span>
-                            </a>
-                            <div class="collapse" id="sidebarPackageManagement">
-                                <ul class="nav-second-level">
-                                    @can('package_view')
-                                    <li>
-                                        <a class="tp-link" href="{{ route('package.index') }}">
-                                            Packages
-                                        </a>
-                                    </li>
-                                    @endcan
-                                    @can('hotel_view')
-                                        <li>
-                                            <a class="tp-link" href="{{ route('hotel.index') }}">
-                                                Hotels
-                                            </a>
-                                        </li>
-                                    @endcan
-                                    @can('room_type_view')
-                                    <li>
-                                        <a class="tp-link" href="{{ route('room-type.index') }}">
-                                            Room Types
-                                        </a>
-                                    </li>
-                                    @endcan
-
-                                    @can('flight_view')
-                                        <li>
-                                            <a class="tp-link" href="{{ route('flight.index') }}">
-                                                Flights
-                                            </a>
-                                        </li>
-                                    @endcan
-                                    @can('route_view')
-                                        <li>
-                                            <a class="tp-link" href="{{ route('route.index') }}">
-                                                Routes
-                                            </a>
-                                        </li>
-                                    @endcan
-                                    @can('travel_route_view')
-                                        <li>
-                                            <a class="tp-link" href="{{ route('travel-route.index') }}">
-                                                Travel Routes
-                                            </a>
-                                        </li>
-                                    @endcan
-                                    @can('train_view')
-                                        <li>
-                                            <a class="tp-link" href="{{ route('train.index') }}">
-                                                Trains
-                                            </a>
-                                        </li>
-                                    @endcan
-                                    @can('vehicle_view')
-                                        <li>
-                                            <a class="tp-link" href="{{ route('vehicle.index') }}">
-                                                Vehicles
-                                            </a>
-                                        </li>
-                                    @endcan
-                                    @can('training_session_view')
-                                    <li>
-                                        <a class="tp-link" href="{{ route('training-session.index') }}">
-                                            Training Sessions
-                                        </a>
-                                    </li>
-                                    @endcan
-                                </ul>
-                            </div>
-                        </li>
-                        @endcanany
-
-                        @can('booking_view')
-                            <li class="{{ request()->routeIs('booking.*') ? 'menuitem-active' : '' }}">
-                                <a href="{{ route('booking.index') }}">
-                                    <i data-feather="calendar"></i>
-                                    <span>Booking</span>
-                                </a>
-                            </li>
-                        @endcan
-
-                        @can('care_of_report_view')
-                        <li class="{{ request()->routeIs('report.care-of-person*') ? 'menuitem-active' : '' }}">
-                            <a href="{{ route('report.care-of-person') }}">
-                                <i data-feather="users"></i>
-                                <span>Care of Persons Report</span>
-                            </a>
-                        </li>
-                        @endcan
-
-                        @can('person_report_view')
-                        <li>
-                            <a href="{{ route('report.person') }}">
-                                <i data-feather="user-check"></i>
-                                <span>Person Report</span>
-                            </a>
-                        </li>
-                        @endcan
-
-                        @can('flight_report_view')
-                        <li>
-                            <a href="{{ route('report.flight') }}">
-                                <i data-feather="navigation"></i>
-                                <span>Flight Report</span>
-                            </a>
-                        </li>
-                        @endcan
-
-                        @can('haji_group_view')
-                        <li>
-                            <a href="{{ route('haji-group.index') }}">
-                                <i data-feather="users"></i>
-                                <span>Haji Pilgrim Groups</span>
-                            </a>
-                        </li>
-                        @endcan
-
-                        @can('room_inventory_view')
-                        <li>
-                            <a href="{{ route('room-inventory.index') }}">
-                                <i data-feather="home"></i>
-                                <span>Rooming List & Stock</span>
-                            </a>
-                        </li>
-                        @endcan
-
-                        @can('rooming_list_report_view')
-                        <li>
-                            <a href="{{ route('report.rooming-list') }}">
-                                <i data-feather="grid"></i>
-                                <span>Room Allocation Report</span>
-                            </a>
-                        </li>
-                        @endcan
-
-                        @can('bus_assignment_view')
-                        <li>
-                            <a href="{{ route('transport.bus-assignment') }}">
-                                <i data-feather="truck"></i>
-                                <span>Bus Assignment & Manifest</span>
-                            </a>
-                        </li>
-                        @endcan
-
-                        @can('check_in_report_view')
-                        <li>
-                            <a href="{{ route('report.check-in') }}">
-                                <i data-feather="check-square"></i>
-                                <span>Check-In Report</span>
-                            </a>
-                        </li>
-                        @endcan
-
-                        @can('hotel_person_report_view')
-                        <li>
-                            <a href="{{ route('report.hotel-person') }}">
-                                <i data-feather="home"></i>
-                                <span>Hotel Person Report</span>
-                            </a>
-                        </li>
-                        @endcan
-
-                        @can('maktab_report_view')
-                        <li>
-                            <a href="{{ route('report.maktab') }}">
-                                <i data-feather="layers"></i>
-                                <span>Maktab - report</span>
-                            </a>
-                        </li>
-                        @endcan
-
-                        @can('arrival_group_view')
-                        <li>
-                            <a href="{{ route('arrival-group.index') }}">
-                                <i data-feather="arrow-down-left"></i>
-                                <span>Arrival Groups</span>
-                            </a>
-                        </li>
-                        @endcan
-
-                        @can('departure_group_view')
-                        <li>
-                            <a href="{{ route('departure-group.index') }}">
-                                <i data-feather="arrow-up-right"></i>
-                                <span>Departure Groups</span>
-                            </a>
-                        </li>
-                        @endcan
-
-                        @can('hajj_application_view')
-                        <li>
-                            <a href="{{ route('hajj-application.index') }}">
-                                <i data-feather="file-text"></i>
-                                <span>Hajj Applications</span>
-                            </a>
-                        </li>
-                        @endcan
-
-                        @can('expense_view')
-                            <li>
-                                <a href="{{ route('expense.index') }}">
-                                    <i data-feather="dollar-sign"></i>
-                                    <span>Add Expense</span>
-                                </a>
-                            </li>
-                        @endcan
-
-                        @can('expense_transaction_view')
-                            <li>
-                                <a href="{{ route('expense.transaction.index') }}">
-                                    <i data-feather="credit-card"></i>
-                                    <span>Expense Transactions</span>
-                                </a>
-                            </li>
-                        @endcan
-
-                        @can('client_Transactions_view')
-                            <li>
-                                <a href="{{ route('transaction.index') }}">
-                                    <i data-feather="list"></i>
-                                    <span>Transactions</span>
-                                </a>
-                            </li>
-                        @endcan
-
-                        @can('Ledger_Filter_view')
-                            <li>
-                                <a href="{{ route('transaction.ledger.filter') }}">
-                                    <i data-feather="filter"></i>
-                                    <span>Ledger Filter</span>
-                                </a>
-                            </li>
-                        @endcan
-
-                        @can('expense_filter_view')
-                        <li>
-                            <a href="{{ route('expense.transaction.report.filter') }}">
-                                <i data-feather="filter"></i>
-                                <span>Expense Filter</span>
-                            </a>
-                        </li>
-                        @endcan
-
-                        @can('company_ledger_filter_view')
-                        <li>
-                            <a href="{{ route('transaction.company-ledger.filter') }}">
-                                <i data-feather="filter"></i>
-                                <span>Company Filter</span>
-                            </a>
-                        </li>
-                        @endcan
-                    @endif
+                    <li class="{{ $isAccountsMgmt ? 'menuitem-active' : '' }}">
+                        <a href="#sidebarAccounts" data-bs-toggle="collapse"
+                            aria-expanded="{{ $isAccountsMgmt ? 'true' : 'false' }}"
+                            class="{{ $isAccountsMgmt ? '' : 'collapsed' }}">
+                            <span class="sb-icon"><i data-feather="dollar-sign"></i></span>
+                            <span class="sb-label">Expenses &amp; Ledgers</span>
+                            <span class="menu-arrow"></span>
+                        </a>
+                        <div class="collapse {{ $isAccountsMgmt ? 'show' : '' }}" id="sidebarAccounts">
+                            <ul class="nav-second-level">
+                                @can('expense_view')
+                                    <li><a class="tp-link {{ request()->routeIs('expense.index', 'expense.create', 'expense.edit', 'expense.trash') ? 'active' : '' }}" href="{{ route('expense.index') }}">Add Expense</a></li>
+                                @endcan
+                                @can('expense_transaction_view')
+                                    <li><a class="tp-link {{ request()->routeIs('expense.transaction.index', 'expense.transaction.create', 'expense.transaction.edit') ? 'active' : '' }}" href="{{ route('expense.transaction.index') }}">Expense Transactions</a></li>
+                                @endcan
+                                @can('client_Transactions_view')
+                                    <li><a class="tp-link {{ request()->routeIs('transaction.index', 'transaction.create', 'transaction.edit', 'transaction.show') ? 'active' : '' }}" href="{{ route('transaction.index') }}">Transactions</a></li>
+                                @endcan
+                                @can('Ledger_Filter_view')
+                                    <li><a class="tp-link {{ request()->routeIs('transaction.ledger.*') ? 'active' : '' }}" href="{{ route('transaction.ledger.filter') }}">Ledger Filter</a></li>
+                                @endcan
+                                @can('expense_filter_view')
+                                    <li><a class="tp-link {{ request()->routeIs('expense.transaction.report.*') ? 'active' : '' }}" href="{{ route('expense.transaction.report.filter') }}">Expense Filter</a></li>
+                                @endcan
+                                @can('company_ledger_filter_view')
+                                    <li><a class="tp-link {{ request()->routeIs('transaction.company-ledger.*') ? 'active' : '' }}" href="{{ route('transaction.company-ledger.filter') }}">Company Filter</a></li>
+                                @endcan
+                            </ul>
+                        </div>
+                    </li>
+                    @endcanany
                 </ul>
             </div>
             <div class="clearfix"></div>
