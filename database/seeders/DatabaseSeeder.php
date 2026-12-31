@@ -23,6 +23,8 @@ class DatabaseSeeder extends Seeder
             $this->call([
                 PermissionTableSeeder::class,
                 HotelSeeder::class,
+                RoomTypeSeeder::class,
+                TransportMasterSeeder::class,
                 AirlineSeeder::class,
                 TrainSeeder::class,
             ]);

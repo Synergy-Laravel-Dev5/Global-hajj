@@ -33,11 +33,15 @@ class PackageController extends Controller
         $giveaways = Giveaway::all();
         $companies = Company::all();
         $trainingSessions = TrainingSession::all();
-        $hotels = \App\Models\Hotel::all();
+        $hotels = \App\Models\Hotel::where('status', 'active')->orderBy('name')->get();
+        $roomTypes = \App\Models\RoomType::where('status', 'active')->orderBy('capacity')->get();
+        $routes = \App\Models\Route::where('status', 'active')->orderBy('id')->get();
+        $travelRoutes = \App\Models\TravelRoute::withoutSeasonScope()->with(['vehicle', 'routes'])->where('status', 'active')->orderBy('id')->get();
+        $vehicles = \App\Models\Vehicle::where('status', 'active')->orderBy('id')->get();
         $airlines = \App\Models\Airline::all();
         $trains = \App\Models\Train::all();
 
-        return view('package.create', compact('package', 'giveaways', 'companies', 'trainingSessions', 'hotels', 'airlines', 'trains'));
+        return view('package.create', compact('package', 'giveaways', 'companies', 'trainingSessions', 'hotels', 'roomTypes', 'routes', 'travelRoutes', 'vehicles', 'airlines', 'trains'));
     }
     public function store(Request $request)
     {
@@ -83,11 +87,15 @@ class PackageController extends Controller
         $giveaways = Giveaway::all();
         $companies = Company::all();
         $trainingSessions = TrainingSession::all();
-        $hotels = \App\Models\Hotel::all();
+        $hotels = \App\Models\Hotel::where('status', 'active')->orderBy('name')->get();
+        $roomTypes = \App\Models\RoomType::where('status', 'active')->orderBy('capacity')->get();
+        $routes = \App\Models\Route::where('status', 'active')->orderBy('id')->get();
+        $travelRoutes = \App\Models\TravelRoute::withoutSeasonScope()->with(['vehicle', 'routes'])->where('status', 'active')->orderBy('id')->get();
+        $vehicles = \App\Models\Vehicle::where('status', 'active')->orderBy('id')->get();
         $airlines = \App\Models\Airline::all();
         $trains = \App\Models\Train::all();
 
-        return view('package.edit', compact('package', 'giveaways', 'companies', 'trainingSessions', 'hotels', 'airlines', 'trains'));
+        return view('package.edit', compact('package', 'giveaways', 'companies', 'trainingSessions', 'hotels', 'roomTypes', 'routes', 'travelRoutes', 'vehicles', 'airlines', 'trains'));
     }
     public function show($id)
     {

@@ -288,9 +288,9 @@
                                 @can('lead_view')
                                     <li><a class="tp-link {{ request()->routeIs('lead.index', 'lead.show', 'lead.edit') ? 'active' : '' }}" href="{{ route('lead.index') }}">All Leads</a></li>
                                 @endcan
-                                @can('lead_create')
+                                {{-- @can('lead_create')
                                     <li><a class="tp-link {{ request()->routeIs('lead.create') ? 'active' : '' }}" href="{{ route('lead.create') }}">Add Lead</a></li>
-                                @endcan
+                                @endcan --}}
                             </ul>
                         </div>
                     </li>
