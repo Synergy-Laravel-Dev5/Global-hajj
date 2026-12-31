@@ -55,7 +55,7 @@ class BookingPerson extends Model
                 $person->hb_number = self::formatHbNumber($person->hb_number);
             }
 
-            // Auto-generate Hajj ID (PW27001, PW27002, ...) if empty
+            // Auto-generate Hajj ID (GH27001, GH27002, ...) if empty
             if (empty($person->hajj_id)) {
                 $person->hajj_id = self::generateNextHajjId();
             } else {
@@ -81,7 +81,7 @@ class BookingPerson extends Model
     }
 
     /**
-     * Standardize Hajj ID to strict format: PW27001, PW27002, ...
+     * Standardize Hajj ID to strict format: GH27001, GH27002, ...
      */
     public static function formatHajjId(?string $value): ?string
     {
@@ -89,9 +89,9 @@ class BookingPerson extends Model
             return null;
         }
         $trimmed = strtoupper(trim($value));
-        if (preg_match('/^(?:PW)?(?:27)?(\d+)$/i', $trimmed, $matches)) {
+        if (preg_match('/^(?:GH|PW)?(?:27)?(\d+)$/i', $trimmed, $matches)) {
             $num = (int) $matches[1];
-            return 'PW27' . str_pad($num, 3, '0', STR_PAD_LEFT);
+            return 'GH27' . str_pad($num, 3, '0', STR_PAD_LEFT);
         }
         return $trimmed;
     }
@@ -105,7 +105,7 @@ class BookingPerson extends Model
     }
 
     /**
-     * Auto-generate sequential Hajj ID (PW27001, PW27002, ...)
+     * Auto-generate sequential Hajj ID (GH27001, GH27002, ...)
      */
     public static function generateNextHajjId(): string
     {
@@ -116,7 +116,7 @@ class BookingPerson extends Model
             ->pluck('hajj_id');
 
         foreach ($all as $hid) {
-            if (preg_match('/PW27(\d+)/i', $hid, $matches)) {
+            if (preg_match('/(?:GH|PW)27(\d+)/i', $hid, $matches)) {
                 $val = (int) $matches[1];
                 if ($val > $maxNum) {
                     $maxNum = $val;
@@ -126,7 +126,7 @@ class BookingPerson extends Model
 
         $next = $maxNum > 0 ? ($maxNum + 1) : 1;
 
-        return 'PW27' . str_pad($next, 3, '0', STR_PAD_LEFT);
+        return 'GH27' . str_pad($next, 3, '0', STR_PAD_LEFT);
     }
 
     /**

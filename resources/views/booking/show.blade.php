@@ -1009,7 +1009,7 @@
                         <tbody>
                             @foreach ($booking->persons as $person)
                                 @php
-                                    $hajjId = \App\Models\BookingPerson::formatHajjId($person->hajj_id) ?? ('PW27' . str_pad($person->id, 3, '0', STR_PAD_LEFT));
+                                    $hajjId = \App\Models\BookingPerson::formatHajjId($person->hajj_id) ?? ('GH27' . str_pad($person->id, 3, '0', STR_PAD_LEFT));
                                     $hbNumber = \App\Models\BookingPerson::formatHbNumber($person->hb_number) ?? 'HB0001';
                                     
                                     $pilgrimPhoto = null;

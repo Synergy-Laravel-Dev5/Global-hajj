@@ -254,7 +254,7 @@
                                 <div class="col-md-9">
                                     <label class="form-label fw-semibold">Package Name / Title</label>
                                     <input type="text" name="package_name" id="package_name" class="form-control"
-                                        placeholder="e.g. Hajj Long Stay 29-30 Days (Maktab C / A)" value="{{ old('package_name') }}">
+                                        placeholder="e.g. Hajj Long Stay 29-30 Days (Maktab A)" value="{{ old('package_name') }}">
                                 </div>
 
                                 {{-- Selected Package Preview Card --}}
@@ -319,8 +319,6 @@
                                             <select name="camp" id="campSelect" class="form-select">
                                                 <option value="">-- Select Camp / Maktab --</option>
                                                 <option value="Maktab A (Zone 1/2)" {{ old('camp') == 'Maktab A (Zone 1/2)' ? 'selected' : '' }}>Maktab A (Zone 1 or 2 - VIP Close to Jamarat)</option>
-                                                <option value="Maktab C (Zone 5)" {{ old('camp') == 'Maktab C (Zone 5)' ? 'selected' : '' }}>Maktab C (Zone 5 - Standard)</option>
-                                                <option value="Maktab A & C (Combo)" {{ old('camp') == 'Maktab A & C (Combo)' ? 'selected' : '' }}>Maktab A & C (Combo)</option>
                                                 <option value="VIP Mina Camp" {{ old('camp') == 'VIP Mina Camp' ? 'selected' : '' }}>VIP Mina Camp</option>
                                                 <option value="Standard Camp" {{ old('camp') == 'Standard Camp' ? 'selected' : '' }}>Standard Camp</option>
                                             </select>
@@ -343,65 +341,8 @@
                                 <div class="col-12">
                                     <div class="row g-3">
 
-                                        {{-- Maktab C Card --}}
-                                        <div class="col-lg-6" id="maktabCCard">
-                                            <div class="pkg-pricing-card h-100">
-                                                <div class="pkg-pricing-header d-flex">
-                                                    <div class="pkg-maktab-badge d-flex flex-column align-items-center justify-content-center">
-                                                        <span class="maktab-letter">C</span>
-                                                        <span class="maktab-text">MAKTAB</span>
-                                                        <span class="maktab-zone" id="lbl_maktab_c_zone">ZONE —</span>
-                                                    </div>
-                                                    <div class="pkg-pricing-cols d-flex flex-grow-1">
-                                                        {{-- Quad --}}
-                                                        <div class="pkg-col flex-1 text-center p-2 border-end">
-                                                            <div class="pkg-col-title">QUAD / SHARING</div>
-                                                            <div class="pkg-col-pkr" id="disp_c_quad_pkr">0.00</div>
-                                                            <div class="pkg-col-usd" id="disp_c_quad_usd">$ 0.00</div>
-                                                            <div class="pax-stepper mt-2">
-                                                                <label class="small text-muted d-block" style="font-size:11px;">Pax in Quad</label>
-                                                                <div class="input-group input-group-sm">
-                                                                    <button class="btn btn-outline-secondary btn-step-minus" type="button" data-target="c_quad_pax">-</button>
-                                                                    <input type="number" name="room_breakdown[c_quad_pax]" id="c_quad_pax" class="form-control text-center room-pax-input" value="0" min="0">
-                                                                    <button class="btn btn-outline-secondary btn-step-plus" type="button" data-target="c_quad_pax">+</button>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        {{-- Triple --}}
-                                                        <div class="pkg-col flex-1 text-center p-2 border-end">
-                                                            <div class="pkg-col-title">TRIPLE</div>
-                                                            <div class="pkg-col-pkr" id="disp_c_triple_pkr">0.00</div>
-                                                            <div class="pkg-col-usd" id="disp_c_triple_usd">$ 0.00</div>
-                                                            <div class="pax-stepper mt-2">
-                                                                <label class="small text-muted d-block" style="font-size:11px;">Pax in Triple</label>
-                                                                <div class="input-group input-group-sm">
-                                                                    <button class="btn btn-outline-secondary btn-step-minus" type="button" data-target="c_triple_pax">-</button>
-                                                                    <input type="number" name="room_breakdown[c_triple_pax]" id="c_triple_pax" class="form-control text-center room-pax-input" value="0" min="0">
-                                                                    <button class="btn btn-outline-secondary btn-step-plus" type="button" data-target="c_triple_pax">+</button>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        {{-- Double --}}
-                                                        <div class="pkg-col flex-1 text-center p-2">
-                                                            <div class="pkg-col-title">DOUBLE</div>
-                                                            <div class="pkg-col-pkr" id="disp_c_double_pkr">0.00</div>
-                                                            <div class="pkg-col-usd" id="disp_c_double_usd">$ 0.00</div>
-                                                            <div class="pax-stepper mt-2">
-                                                                <label class="small text-muted d-block" style="font-size:11px;">Pax in Double</label>
-                                                                <div class="input-group input-group-sm">
-                                                                    <button class="btn btn-outline-secondary btn-step-minus" type="button" data-target="c_double_pax">-</button>
-                                                                    <input type="number" name="room_breakdown[c_double_pax]" id="c_double_pax" class="form-control text-center room-pax-input" value="0" min="0">
-                                                                    <button class="btn btn-outline-secondary btn-step-plus" type="button" data-target="c_double_pax">+</button>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
                                         {{-- Maktab A Card --}}
-                                        <div class="col-lg-6" id="maktabACard">
+                                        <div class="col-12" id="maktabACard">
                                             <div class="pkg-pricing-card h-100">
                                                 <div class="pkg-pricing-header d-flex">
                                                     <div class="pkg-maktab-badge d-flex flex-column align-items-center justify-content-center">
@@ -1313,13 +1254,105 @@
         let pkgQurbaniPerHeadRate = 0;
 
         let currentPkgRates = {
-            c_quad: 0, c_triple: 0, c_double: 0,
             a_quad: 0, a_triple: 0, a_double: 0,
             az_quad: 0, az_triple: 0, az_double: 0
         };
+        let lastSelectedMainRoomType = '';
+        let lastSelectedAziziaRoomType = '';
 
         function formatPkr(num) {
             return Number(num || 0).toLocaleString('en-US');
+        }
+
+        function trackRoomTypeFromInputId(inputId) {
+            if (!inputId) return;
+            if (inputId === 'a_quad_pax') lastSelectedMainRoomType = 'quad';
+            else if (inputId === 'a_triple_pax') lastSelectedMainRoomType = 'triple';
+            else if (inputId === 'a_double_pax') lastSelectedMainRoomType = 'double';
+            else if (inputId === 'az_quad_pax') lastSelectedAziziaRoomType = 'quad';
+            else if (inputId === 'az_triple_pax') lastSelectedAziziaRoomType = 'triple';
+            else if (inputId === 'az_double_pax') lastSelectedAziziaRoomType = 'double';
+        }
+
+        function getSelectedMainRoomType() {
+            const counts = {
+                quad: parseInt(document.getElementById('a_quad_pax')?.value) || 0,
+                triple: parseInt(document.getElementById('a_triple_pax')?.value) || 0,
+                double: parseInt(document.getElementById('a_double_pax')?.value) || 0,
+            };
+            if (lastSelectedMainRoomType && counts[lastSelectedMainRoomType] > 0) {
+                return lastSelectedMainRoomType;
+            }
+            if (counts.double > 0) return 'double';
+            if (counts.triple > 0) return 'triple';
+            if (counts.quad > 0) return 'quad';
+            return '';
+        }
+
+        function getSelectedAziziaRoomType() {
+            const counts = {
+                quad: parseInt(document.getElementById('az_quad_pax')?.value) || 0,
+                triple: parseInt(document.getElementById('az_triple_pax')?.value) || 0,
+                double: parseInt(document.getElementById('az_double_pax')?.value) || 0,
+            };
+            if (lastSelectedAziziaRoomType && counts[lastSelectedAziziaRoomType] > 0) {
+                return lastSelectedAziziaRoomType;
+            }
+            if (counts.double > 0) return 'double';
+            if (counts.triple > 0) return 'triple';
+            if (counts.quad > 0) return 'quad';
+            return '';
+        }
+
+        function applyRoomTypeToSelect(selectEl, baseType, isAzizia = false) {
+            if (!selectEl || !baseType) return;
+            const target = baseType.toLowerCase();
+            const opts = Array.from(selectEl.options);
+            let match = null;
+            if (isAzizia) {
+                match = opts.find(o => {
+                    const v = (o.value || '').toLowerCase();
+                    const t = (o.text || '').toLowerCase();
+                    return (v.includes('azizia') || t.includes('azizia')) && (v.includes(target) || t.includes(target));
+                });
+            }
+            if (!match) {
+                match = opts.find(o => {
+                    const v = (o.value || '').toLowerCase();
+                    const t = (o.text || '').toLowerCase();
+                    return v === target || t.trim() === target;
+                });
+            }
+            if (!match) {
+                match = opts.find(o => {
+                    const v = (o.value || '').toLowerCase();
+                    const t = (o.text || '').toLowerCase();
+                    return v.includes(target) || t.includes(target);
+                });
+            }
+            if (match && selectEl.value !== match.value) {
+                selectEl.value = match.value;
+                if (typeof $ !== 'undefined' && $(selectEl).hasClass('select2-hidden-accessible')) {
+                    $(selectEl).trigger('change.select2');
+                }
+            }
+        }
+
+        function syncHotelRoomTypesFromSelection() {
+            const mainType = getSelectedMainRoomType();
+            const azType = getSelectedAziziaRoomType() || mainType;
+            if (!mainType && !azType) return;
+
+            document.querySelectorAll('#hotelsList .hotel-block').forEach(block => {
+                const loc = (block.querySelector('.hotel-loc-select')?.value || '').toLowerCase();
+                const rtSel = block.querySelector('select[name*="[room_type]"]');
+                if (!rtSel) return;
+                if (loc === 'azizia') {
+                    applyRoomTypeToSelect(rtSel, azType, true);
+                } else if (loc !== 'mina') {
+                    applyRoomTypeToSelect(rtSel, mainType || azType, false);
+                }
+            });
         }
 
         function updateBrochureRates(pkg) {
@@ -1327,18 +1360,9 @@
             if (!pkg) {
                 if (noPkgAlert) noPkgAlert.classList.remove('d-none');
                 currentPkgRates = {
-                    c_quad: 0, c_triple: 0, c_double: 0,
                     a_quad: 0, a_triple: 0, a_double: 0,
                     az_quad: 0, az_triple: 0, az_double: 0
                 };
-
-                document.getElementById('lbl_maktab_c_zone').textContent = 'ZONE —';
-                document.getElementById('disp_c_quad_pkr').textContent = '0.00';
-                document.getElementById('disp_c_triple_pkr').textContent = '0.00';
-                document.getElementById('disp_c_double_pkr').textContent = '0.00';
-                document.getElementById('disp_c_quad_usd').textContent = '$ 0.00';
-                document.getElementById('disp_c_triple_usd').textContent = '$ 0.00';
-                document.getElementById('disp_c_double_usd').textContent = '$ 0.00';
 
                 document.getElementById('disp_a_quad_pkr').textContent = '0.00';
                 document.getElementById('disp_a_triple_pkr').textContent = '0.00';
@@ -1360,22 +1384,13 @@
 
             if (noPkgAlert) noPkgAlert.classList.add('d-none');
 
-            // Maktab C rates
-            let cQuad = Number(pkg.maktab_c_quad_pkr || 0);
-            if (cQuad === 0 && Number(pkg.adult_pkr || 0) > 0) cQuad = Number(pkg.adult_pkr);
-            let cTriple = Number(pkg.maktab_c_triple_pkr || 0);
-            let cDouble = Number(pkg.maktab_c_double_pkr || 0);
-
-            let cQuadUsd = Number(pkg.maktab_c_quad_usd || 0);
-            if (cQuadUsd === 0 && Number(pkg.adult_usd || 0) > 0) cQuadUsd = Number(pkg.adult_usd);
-            let cTripleUsd = Number(pkg.maktab_c_triple_usd || 0);
-            let cDoubleUsd = Number(pkg.maktab_c_double_usd || 0);
-
             // Maktab A rates
             let aQuad = Number(pkg.maktab_a_quad_pkr || 0);
+            if (aQuad === 0 && Number(pkg.adult_pkr || 0) > 0) aQuad = Number(pkg.adult_pkr);
             let aTriple = Number(pkg.maktab_a_triple_pkr || 0);
             let aDouble = Number(pkg.maktab_a_double_pkr || 0);
             let aQuadUsd = Number(pkg.maktab_a_quad_usd || 0);
+            if (aQuadUsd === 0 && Number(pkg.adult_usd || 0) > 0) aQuadUsd = Number(pkg.adult_usd);
             let aTripleUsd = Number(pkg.maktab_a_triple_usd || 0);
             let aDoubleUsd = Number(pkg.maktab_a_double_usd || 0);
 
@@ -1388,9 +1403,6 @@
             let azDoubleUsd = Number(pkg.azizia_double_usd || 0);
 
             currentPkgRates = {
-                c_quad: cQuad,
-                c_triple: cTriple,
-                c_double: cDouble,
                 a_quad: aQuad,
                 a_triple: aTriple,
                 a_double: aDouble,
@@ -1399,17 +1411,10 @@
                 az_double: azDouble
             };
 
-            // Update Maktab C Zone label
-            const zoneLabel = pkg.camp_zone || pkg.zone || 'ZONE 5';
-            document.getElementById('lbl_maktab_c_zone').textContent = zoneLabel;
-
-            // Update Maktab C displays
-            document.getElementById('disp_c_quad_pkr').textContent = cQuad > 0 ? (formatPkr(cQuad) + '.') : '0.00';
-            document.getElementById('disp_c_triple_pkr').textContent = cTriple > 0 ? (formatPkr(cTriple) + '.') : '0.00';
-            document.getElementById('disp_c_double_pkr').textContent = cDouble > 0 ? (formatPkr(cDouble) + '.') : '0.00';
-            document.getElementById('disp_c_quad_usd').textContent = cQuadUsd > 0 ? ('$ ' + formatPkr(cQuadUsd) + '.') : '$ 0.00';
-            document.getElementById('disp_c_triple_usd').textContent = cTripleUsd > 0 ? ('$ ' + formatPkr(cTripleUsd) + '.') : '$ 0.00';
-            document.getElementById('disp_c_double_usd').textContent = cDoubleUsd > 0 ? ('$ ' + formatPkr(cDoubleUsd) + '.') : '$ 0.00';
+            // Update Maktab A Zone label
+            const zoneLabel = pkg.camp_zone || pkg.zone || 'ZONE 1 OR 2';
+            const zoneEl = document.getElementById('lbl_maktab_a_zone');
+            if (zoneEl) zoneEl.textContent = zoneLabel;
 
             // Update Maktab A displays
             document.getElementById('disp_a_quad_pkr').textContent = aQuad > 0 ? (formatPkr(aQuad) + '.') : '0.00';
@@ -1431,33 +1436,23 @@
         }
 
         function getTotalAssignedPax() {
-            return (parseInt(document.getElementById('c_quad_pax').value) || 0)
-                + (parseInt(document.getElementById('c_triple_pax').value) || 0)
-                + (parseInt(document.getElementById('c_double_pax').value) || 0)
-                + (parseInt(document.getElementById('a_quad_pax').value) || 0)
-                + (parseInt(document.getElementById('a_triple_pax').value) || 0)
-                + (parseInt(document.getElementById('a_double_pax').value) || 0);
+            return (parseInt(document.getElementById('a_quad_pax')?.value) || 0)
+                + (parseInt(document.getElementById('a_triple_pax')?.value) || 0)
+                + (parseInt(document.getElementById('a_double_pax')?.value) || 0);
         }
 
         function calculateMultiRoomCost() {
-            const cq = parseInt(document.getElementById('c_quad_pax').value) || 0;
-            const ct = parseInt(document.getElementById('c_triple_pax').value) || 0;
-            const cd = parseInt(document.getElementById('c_double_pax').value) || 0;
+            const aq = parseInt(document.getElementById('a_quad_pax')?.value) || 0;
+            const at = parseInt(document.getElementById('a_triple_pax')?.value) || 0;
+            const ad = parseInt(document.getElementById('a_double_pax')?.value) || 0;
 
-            const aq = parseInt(document.getElementById('a_quad_pax').value) || 0;
-            const at = parseInt(document.getElementById('a_triple_pax').value) || 0;
-            const ad = parseInt(document.getElementById('a_double_pax').value) || 0;
+            const azq = parseInt(document.getElementById('az_quad_pax')?.value) || 0;
+            const azt = parseInt(document.getElementById('az_triple_pax')?.value) || 0;
+            const azd = parseInt(document.getElementById('az_double_pax')?.value) || 0;
 
-            const azq = parseInt(document.getElementById('az_quad_pax').value) || 0;
-            const azt = parseInt(document.getElementById('az_triple_pax').value) || 0;
-            const azd = parseInt(document.getElementById('az_double_pax').value) || 0;
+            const totalMainPax = aq + at + ad;
 
-            const totalMainPax = cq + ct + cd + aq + at + ad;
-
-            const totalCost = (cq * currentPkgRates.c_quad)
-                + (ct * currentPkgRates.c_triple)
-                + (cd * currentPkgRates.c_double)
-                + (aq * currentPkgRates.a_quad)
+            const totalCost = (aq * currentPkgRates.a_quad)
                 + (at * currentPkgRates.a_triple)
                 + (ad * currentPkgRates.a_double)
                 + (azq * currentPkgRates.az_quad)
@@ -1466,9 +1461,6 @@
 
             // Build breakdown text
             let parts = [];
-            if (cq > 0) parts.push(`Maktab C Quad (${cq} × PKR ${formatPkr(currentPkgRates.c_quad)})`);
-            if (ct > 0) parts.push(`Maktab C Triple (${ct} × PKR ${formatPkr(currentPkgRates.c_triple)})`);
-            if (cd > 0) parts.push(`Maktab C Double (${cd} × PKR ${formatPkr(currentPkgRates.c_double)})`);
             if (aq > 0) parts.push(`Maktab A Quad (${aq} × PKR ${formatPkr(currentPkgRates.a_quad)})`);
             if (at > 0) parts.push(`Maktab A Triple (${at} × PKR ${formatPkr(currentPkgRates.a_triple)})`);
             if (ad > 0) parts.push(`Maktab A Double (${ad} × PKR ${formatPkr(currentPkgRates.a_double)})`);
@@ -1482,6 +1474,9 @@
             document.getElementById('room_total_cost_display').textContent = 'PKR ' + formatPkr(totalCost);
             document.getElementById('room_total_pax_display').textContent = totalMainPax + ' Pax';
 
+            // Sync selected Room / Bed Type into Hotel & Accommodation Schedule
+            syncHotelRoomTypesFromSelection();
+
             // Auto sync No of Pax input
             if (totalMainPax > 0) {
                 document.getElementById('no_of_pax').value = totalMainPax;
@@ -1490,15 +1485,7 @@
                 packageCostInput.value = avgPerPax.toFixed(2);
 
                 // Auto select camp
-                const hasC = (cq + ct + cd) > 0;
-                const hasA = (aq + at + ad) > 0;
-                if (hasC && hasA) {
-                    campSelect.value = 'Maktab A & C (Combo)';
-                } else if (hasA) {
-                    campSelect.value = 'Maktab A (Zone 1/2)';
-                } else if (hasC) {
-                    campSelect.value = 'Maktab C (Zone 5)';
-                }
+                campSelect.value = 'Maktab A (Zone 1/2)';
                 $(campSelect).trigger('change.select2');
                 syncCampCategoryPreview();
 
@@ -1524,32 +1511,19 @@
 
             const selectedCampVal = (campSelect ? campSelect.value : '').trim();
 
-            const cq = parseInt(document.getElementById('c_quad_pax')?.value) || 0;
-            const ct = parseInt(document.getElementById('c_triple_pax')?.value) || 0;
-            const cd = parseInt(document.getElementById('c_double_pax')?.value) || 0;
             const aq = parseInt(document.getElementById('a_quad_pax')?.value) || 0;
             const at = parseInt(document.getElementById('a_triple_pax')?.value) || 0;
             const ad = parseInt(document.getElementById('a_double_pax')?.value) || 0;
-
-            const hasC = (cq + ct + cd) > 0;
             const hasA = (aq + at + ad) > 0;
 
             if (selectedCampVal) {
-                if (selectedCampVal.toLowerCase().includes('combo') || (hasC && hasA)) {
-                    previewCampEl.textContent = 'Maktab A & C (Combo)';
-                } else if (selectedCampVal.toLowerCase().includes('maktab a') || selectedCampVal.toLowerCase().includes('zone 1') || (hasA && !hasC)) {
+                if (selectedCampVal.toLowerCase().includes('maktab a') || selectedCampVal.toLowerCase().includes('zone 1') || hasA) {
                     previewCampEl.textContent = 'Maktab A (Zone 1/2)';
-                } else if (selectedCampVal.toLowerCase().includes('maktab c') || selectedCampVal.toLowerCase().includes('zone 5') || (hasC && !hasA)) {
-                    previewCampEl.textContent = 'Maktab C (Zone 5)';
                 } else {
                     previewCampEl.textContent = selectedCampVal;
                 }
-            } else if (hasC && hasA) {
-                previewCampEl.textContent = 'Maktab A & C (Combo)';
             } else if (hasA) {
                 previewCampEl.textContent = 'Maktab A (Zone 1/2)';
-            } else if (hasC) {
-                previewCampEl.textContent = 'Maktab C (Zone 5)';
             } else {
                 const pkgId = parseInt(packageSelect?.value);
                 const pkg = (typeof packagesData !== 'undefined') ? packagesData.find(p => p.id === pkgId) : null;
@@ -1574,6 +1548,7 @@
                 const input = document.getElementById(targetId);
                 if (input) {
                     input.value = (parseInt(input.value) || 0) + 1;
+                    trackRoomTypeFromInputId(targetId);
                     calculateMultiRoomCost();
                 }
             } else if (minusBtn) {
@@ -1581,13 +1556,17 @@
                 const input = document.getElementById(targetId);
                 if (input && (parseInt(input.value) || 0) > 0) {
                     input.value = parseInt(input.value) - 1;
+                    trackRoomTypeFromInputId(targetId);
                     calculateMultiRoomCost();
                 }
             }
         });
 
         document.querySelectorAll('.room-pax-input').forEach(input => {
-            input.addEventListener('input', calculateMultiRoomCost);
+            input.addEventListener('input', function() {
+                trackRoomTypeFromInputId(this.id);
+                calculateMultiRoomCost();
+            });
         });
 
         // Qurbani Option & Qty Interactions
@@ -1653,6 +1632,124 @@
                 selectEl.add(newOpt);
             }
             $(selectEl).trigger('change.select2');
+        }
+
+        // ═══════════════════════════════════════
+        // HIJRI DATE CONVERSION & MEAL PLAN SYNC
+        // ═══════════════════════════════════════
+        const HIJRI_MONTH_NAMES = {
+            1: 'Muharram', 2: 'Safar', 3: 'Rabi-I', 4: 'Rabi-II',
+            5: 'Jamadi-I', 6: 'Jamadi-II', 7: 'Rajab', 8: 'Shaban',
+            9: 'Ramadan', 10: 'Shawwal', 11: 'Zilqaida', 12: 'Zilhajj'
+        };
+
+        const UMM_AL_QURA_MONTH_STARTS = {
+            '1447-09': '2026-02-18', '1447-10': '2026-03-20', '1447-11': '2026-04-18', '1447-12': '2026-05-18',
+            '1448-01': '2026-06-16', '1448-02': '2026-07-16', '1448-03': '2026-08-14', '1448-04': '2026-09-13',
+            '1448-05': '2026-10-12', '1448-06': '2026-11-11', '1448-07': '2026-12-10', '1448-08': '2027-01-09',
+            '1448-09': '2027-02-08', '1448-10': '2027-03-10',
+            '1448-11': '2027-04-08', '1448-12': '2027-05-07',
+            '1449-01': '2027-06-06', '1449-11': '2028-03-28', '1449-12': '2028-04-26',
+            '1450-01': '2028-05-26', '1450-11': '2029-04-16', '1450-12': '2029-05-15'
+        };
+
+        function kuwaitiHijri(year, month, day) {
+            let jd;
+            const y = year, m = month, d = day;
+            if ((y > 1582) || ((y === 1582) && (m > 10)) || ((y === 1582) && (m === 10) && (d > 14))) {
+                jd = Math.trunc((1461 * (y + 4800 + Math.trunc((m - 14) / 12))) / 4) +
+                     Math.trunc((367 * (m - 2 - 12 * Math.trunc((m - 14) / 12))) / 12) -
+                     Math.trunc((3 * Math.trunc((y + 4900 + Math.trunc((m - 14) / 12)) / 100)) / 4) +
+                     d - 32075;
+            } else {
+                jd = 367 * y - Math.trunc((7 * (y + 5001 + Math.trunc((m - 9) / 7))) / 4) +
+                     Math.trunc((275 * m) / 9) + d + 1729777;
+            }
+            let l = jd - 1948440 + 10632;
+            const n = Math.trunc((l - 1) / 10631);
+            l = l - 10631 * n + 354;
+            const j = Math.trunc((10985 - l) / 5316) * Math.trunc((50 * l) / 17719) +
+                      Math.trunc(l / 5670) * Math.trunc((43 * l) / 15238);
+            l = l - Math.trunc((30 - j) / 15) * Math.trunc((17719 * j) / 50) -
+                Math.trunc(j / 16) * Math.trunc((15238 * j) / 43) + 29;
+            const hm = Math.trunc((24 * l) / 709);
+            const hd = l - Math.trunc((709 * hm) / 24);
+            const hy = 30 * n + j - 30;
+            return `${String(hd).padStart(2, '0')} ${HIJRI_MONTH_NAMES[hm] || ('M' + hm)} ${hy}`;
+        }
+
+        function gregorianToHijri(dateStr) {
+            if (!dateStr) return '';
+            try {
+                const parts = dateStr.trim().split('-');
+                if (parts.length !== 3) return '';
+                const y = parseInt(parts[0], 10);
+                const m = parseInt(parts[1], 10);
+                const d = parseInt(parts[2], 10);
+                if (isNaN(y) || isNaN(m) || isNaN(d)) return '';
+
+                const targetDate = `${String(y).padStart(4, '0')}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                const keys = Object.keys(UMM_AL_QURA_MONTH_STARTS).sort();
+                for (let i = 0; i < keys.length; i++) {
+                    const currKey = keys[i];
+                    const currDate = UMM_AL_QURA_MONTH_STARTS[currKey];
+                    const nextDate = keys[i + 1] ? UMM_AL_QURA_MONTH_STARTS[keys[i + 1]] : null;
+                    if (targetDate >= currDate && (!nextDate || targetDate < nextDate)) {
+                        const d1 = new Date(currDate + 'T00:00:00Z');
+                        const d2 = new Date(targetDate + 'T00:00:00Z');
+                        const hDay = Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
+                        if (hDay >= 1 && hDay <= 30) {
+                            const [hYear, hMonthStr] = currKey.split('-');
+                            return `${String(hDay).padStart(2, '0')} ${HIJRI_MONTH_NAMES[parseInt(hMonthStr, 10)]} ${hYear}`;
+                        }
+                        break;
+                    }
+                }
+                if (typeof Intl !== 'undefined' && Intl.DateTimeFormat) {
+                    try {
+                        const dateObj = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+                        const formatter = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', {
+                            day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC'
+                        });
+                        const fParts = formatter.formatToParts(dateObj);
+                        let hDay = null, hMonth = null, hYear = null;
+                        for (const p of fParts) {
+                            if (p.type === 'day') hDay = parseInt(p.value, 10);
+                            if (p.type === 'month') hMonth = parseInt(p.value, 10);
+                            if (p.type === 'year') hYear = parseInt(p.value, 10);
+                        }
+                        if (hDay && hMonth && hYear && HIJRI_MONTH_NAMES[hMonth]) {
+                            return `${String(hDay).padStart(2, '0')} ${HIJRI_MONTH_NAMES[hMonth]} ${hYear}`;
+                        }
+                    } catch (err) {}
+                }
+                return kuwaitiHijri(y, m, d);
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function resolveMealPlanValue(rawMeal) {
+            const m = String(rawMeal || '').toLowerCase();
+            if (m.includes('full')) return 'Full Board';
+            if (m.includes('half')) return 'Half Board';
+            if (m.includes('bed') && m.includes('breakfast')) return 'Bed & Breakfast';
+            if (m.includes('room only') || m === 'ro') return 'Room Only';
+            return 'Half Board';
+        }
+
+        function syncBlockHijriDates(block, forceOverwrite = false) {
+            if (!block) return;
+            const ci = block.querySelector('input[name*="[check_in]"]');
+            const hci = block.querySelector('input[name*="[hijri_check_in]"]');
+            const co = block.querySelector('input[name*="[check_out]"]');
+            const hco = block.querySelector('input[name*="[hijri_check_out]"]');
+            if (ci && hci && (forceOverwrite || !hci.value)) {
+                hci.value = ci.value ? gregorianToHijri(ci.value) : '';
+            }
+            if (co && hco && (forceOverwrite || !hco.value)) {
+                hco.value = co.value ? gregorianToHijri(co.value) : '';
+            }
         }
 
         // ═══════════════════════════════════════
@@ -1839,7 +1936,10 @@
                     }
 
                     const segmentTitle = place || (loc === 'makkah' ? 'Makkah Hotel' : (loc === 'madinah' ? 'Madinah Hotel' : 'Hotel / Stay'));
-                    const extraNotes = [acc.note, acc.sharing, acc.food_package, acc.sharing_type].filter(Boolean).join(' · ');
+                    const hijriIn = acc.note ? String(acc.note).trim() : (checkIn ? gregorianToHijri(checkIn) : '');
+                    const hijriOut = acc.sharing ? String(acc.sharing).trim() : (checkOut ? gregorianToHijri(checkOut) : '');
+                    const mealVal = resolveMealPlanValue(acc.food_package || acc.package_a_food_package || '');
+                    const extraNotes = [acc.note || hijriIn, acc.sharing || hijriOut, acc.food_package || acc.package_a_food_package, acc.sharing_type].filter(Boolean).join(' · ');
 
                     const html = `
                     <div class="hotel-block border rounded p-3 mb-3 bg-light-subtle">
@@ -1892,10 +1992,10 @@
                             <div class="col-md-2">
                                 <label class="form-label fw-semibold" style="font-size:12px;">Meal Plan</label>
                                 <select name="hotels[${idx}][meal_plan]" class="form-select form-select-sm">
-                                    <option value="Room Only">Room Only (RO)</option>
-                                    <option value="Bed & Breakfast">Bed & Breakfast (BB)</option>
-                                    <option value="Half Board" selected>Half Board (HB)</option>
-                                    <option value="Full Board">Full Board (FB)</option>
+                                    <option value="Room Only" ${mealVal === 'Room Only' ? 'selected' : ''}>Room Only (RO)</option>
+                                    <option value="Bed & Breakfast" ${mealVal === 'Bed & Breakfast' ? 'selected' : ''}>Bed & Breakfast (BB)</option>
+                                    <option value="Half Board" ${mealVal === 'Half Board' ? 'selected' : ''}>Half Board (HB)</option>
+                                    <option value="Full Board" ${mealVal === 'Full Board' ? 'selected' : ''}>Full Board (FB)</option>
                                 </select>
                             </div>
                             <div class="col-md-2">
@@ -1920,13 +2020,13 @@
                             </div>
                             <div class="col-md-2">
                                 <label class="form-label fw-semibold" style="font-size:12px;">Check In (Gregorian & Hijri)</label>
-                                <input type="text" name="hotels[${idx}][hijri_check_in]" class="form-control form-control-sm mb-1 text-primary fw-semibold" placeholder="Hijri e.g. 22-ZILQAIDA">
+                                <input type="text" name="hotels[${idx}][hijri_check_in]" class="form-control form-control-sm mb-1 text-primary fw-semibold" value="${escapeHtml(hijriIn)}" placeholder="Hijri e.g. 22-ZILQAIDA">
                                 <input type="date" name="hotels[${idx}][check_in]" class="form-control form-control-sm"
                                        value="${checkIn}">
                             </div>
                             <div class="col-md-2">
                                 <label class="form-label fw-semibold" style="font-size:12px;">Check Out (Gregorian & Hijri)</label>
-                                <input type="text" name="hotels[${idx}][hijri_check_out]" class="form-control form-control-sm mb-1 text-primary fw-semibold" placeholder="Hijri e.g. 01-ZILHAJJ">
+                                <input type="text" name="hotels[${idx}][hijri_check_out]" class="form-control form-control-sm mb-1 text-primary fw-semibold" value="${escapeHtml(hijriOut)}" placeholder="Hijri e.g. 01-ZILHAJJ">
                                 <input type="date" name="hotels[${idx}][check_out]" class="form-control form-control-sm"
                                        value="${checkOut}">
                             </div>
@@ -1936,6 +2036,7 @@
                 });
                 hotelIdx = pkg.accommodations.length;
                 initSearchableSelects('#hotelsList');
+                syncHotelRoomTypesFromSelection();
             }
         }
 
@@ -2215,7 +2316,7 @@
                     <div class="col-md-2">
                         <label class="form-label" style="font-size:12px;">Hajj ID</label>
                         <input type="text" name="persons[${idx}][hajj_id]" id="person_hajj_id_${idx}"
-                               class="form-control form-control-sm" placeholder="e.g. PW27001"
+                               class="form-control form-control-sm" placeholder="e.g. GH27001"
                                value="${idx === 0 ? (currentNextHajjId || '') : ''}">
                     </div>
                     <div class="col-md-2">
@@ -2925,10 +3026,13 @@
 
                 if (e.target.name?.includes('[check_in]')) {
                     recalculateHotelNights(block, 'check_in');
+                    syncBlockHijriDates(block, true);
                 } else if (e.target.name?.includes('[check_out]')) {
                     recalculateHotelNights(block, 'check_out');
+                    syncBlockHijriDates(block, true);
                 } else if (e.target.name?.includes('[no_of_nights]')) {
                     recalculateHotelNights(block, 'nights');
+                    syncBlockHijriDates(block, true);
                 }
 
                 if (e.target.classList.contains('hotel-room-number-input') || 
@@ -2946,10 +3050,13 @@
 
                 if (e.target.name?.includes('[check_in]')) {
                     recalculateHotelNights(block, 'check_in');
+                    syncBlockHijriDates(block, true);
                 } else if (e.target.name?.includes('[check_out]')) {
                     recalculateHotelNights(block, 'check_out');
+                    syncBlockHijriDates(block, true);
                 } else if (e.target.name?.includes('[no_of_nights]')) {
                     recalculateHotelNights(block, 'nights');
+                    syncBlockHijriDates(block, true);
                 }
 
                 if (e.target.classList.contains('hotel-crud-select') || 
@@ -2965,6 +3072,7 @@
         // Initialize and check initial rooms and nights on page load
         document.querySelectorAll('#hotelsList .hotel-block').forEach(b => {
             recalculateHotelNights(b, 'check_in');
+            syncBlockHijriDates(b, false);
             checkHotelRoomCapacity(b);
         });
 

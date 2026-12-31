@@ -1542,13 +1542,13 @@
                         <div class="input-group">
                             <span class="input-group-text bg-white fw-bold text-primary"><i class="mdi mdi-magnify"></i></span>
                             <input type="text" name="haji_ids" id="assignModalHajiIds" class="form-control" 
-                                   placeholder="Type Haji ID (e.g. PW27001 or 27001), HB# (HB0005), or multiple comma-separated...">
+                                   placeholder="Type Haji ID (e.g. GH27001 or 27001), HB# (HB0005), or multiple comma-separated...">
                             <button type="button" class="btn btn-primary btn-sm px-3" id="btnTriggerHajiLookup">
                                 <i class="mdi mdi-account-search me-1"></i> Find
                             </button>
                         </div>
                         <small class="text-muted d-block mt-1">
-                            Supports formats like <code>PW27001</code>, <code>27001</code>, <code>HB0005</code>, <code>27001-27004</code>, or multiple comma/space separated IDs.
+                            Supports formats like <code>GH27001</code>, <code>27001</code>, <code>HB0005</code>, <code>27001-27004</code>, or multiple comma/space separated IDs.
                         </small>
                         <div id="liveLookupResults" class="mt-2 d-none"></div>
                     </div>
@@ -2088,7 +2088,7 @@
                 const totalSelected = seenPids.size || (fallbackBtn ? 1 : 0);
                 if (modalCount) modalCount.innerText = totalSelected;
 
-                // Populate Haji IDs in text box (e.g. PW27001, PW27002)
+                // Populate Haji IDs in text box (e.g. GH27001, GH27002)
                 if (hInp) hInp.value = hajiIds.join(', ');
 
                 // Types summary

@@ -13,11 +13,11 @@
 
     @php
         $pkgType = strtolower($booking->package_type ?? 'hajj');
-        $appName = 'GLOBAL HAJJ & UMRAH SERVICES';
+        $appName = strtoupper($booking->company?->company_name ?? 'GLOBAL HAJJ & UMRAH SERVICES');
         $agencyPhone = $booking->emergency_phone ?? ($booking->phone ?? '+92 300 0000000');
         $saudiHelpline = '911 / 1966';
         $packageYear = $booking->package_year ?? date('Y');
-        $hajjId = \App\Models\BookingPerson::formatHajjId($person->hajj_id) ?? ('PW27' . str_pad($person->id, 3, '0', STR_PAD_LEFT));
+        $hajjId = \App\Models\BookingPerson::formatHajjId($person->hajj_id) ?? ('GH27' . str_pad($person->id, 3, '0', STR_PAD_LEFT));
         $hbNumber = \App\Models\BookingPerson::formatHbNumber($person->hb_number) ?? 'HB0001';
         $epassUrl = url('/pilgrim/e-pass/' . $person->id);
         $qrCodeUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' . urlencode($epassUrl);
@@ -40,7 +40,7 @@
         }
 
         body {
-            background-color: #0b1320;
+            background: linear-gradient(135deg, #021a08 0%, #042d0f 55%, #063b14 100%);
             font-family: 'Plus Jakarta Sans', sans-serif;
             display: flex;
             flex-direction: column;
@@ -48,7 +48,7 @@
             justify-content: center;
             min-height: 100vh;
             padding: 24px 16px;
-            color: #0f172a;
+            color: #042d0f;
         }
 
         /* ── Top Bar (Screen Only) ── */
@@ -61,14 +61,14 @@
             background: #ffffff;
             padding: 12px 20px;
             border-radius: 12px;
-            border: 1px solid #d4af37;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            border: 1.5px solid #d4a017;
+            box-shadow: 0 10px 30px rgba(2, 26, 8, 0.45);
         }
 
         .btn-action {
-            background: linear-gradient(135deg, #d4af37 0%, #aa8010 100%);
-            color: #091322;
-            border: 1px solid #fef08a;
+            background: linear-gradient(135deg, #d4a017 0%, #b8860b 100%);
+            color: #042d0f;
+            border: 1px solid #f7e1a3;
             padding: 9px 18px;
             border-radius: 8px;
             font-size: 13px;
@@ -78,7 +78,7 @@
             align-items: center;
             gap: 7px;
             text-decoration: none;
-            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.35);
+            box-shadow: 0 4px 12px rgba(212, 160, 23, 0.35);
             transition: all 0.2s;
         }
 
@@ -124,7 +124,7 @@
             }
             .badge-card {
                 box-shadow: none !important;
-                border: 1.5px solid #b8860b;
+                border: 1.5px solid #063b14;
                 page-break-inside: avoid;
                 margin: auto;
             }

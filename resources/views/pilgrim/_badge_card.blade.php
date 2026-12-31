@@ -1,5 +1,5 @@
 @php
-    $hajjId = \App\Models\BookingPerson::formatHajjId($person->hajj_id) ?? ('PW27' . str_pad($person->id, 3, '0', STR_PAD_LEFT));
+    $hajjId = \App\Models\BookingPerson::formatHajjId($person->hajj_id) ?? ('GH27' . str_pad($person->id, 3, '0', STR_PAD_LEFT));
     $hbNumber = \App\Models\BookingPerson::formatHbNumber($person->hb_number) ?? 'HB0001';
     $epassUrl = url('/pilgrim/e-pass/' . $person->id);
     $qrCodeUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' . urlencode($epassUrl);
@@ -42,161 +42,183 @@
     $madinahInfo = $madinahHotel ? $resolveStageRoom('madinah', $madinahHotel) : null;
 
     $voucherNo = $booking->voucher_number ?? $booking->id;
+
+    $brandCompany = $booking->company ?? null;
+    $brandLogo = asset('assets/images/Global Hajj.png');
+    if ($brandCompany && !empty($brandCompany->company_logo)) {
+        if (file_exists(public_path($brandCompany->company_logo))) {
+            $brandLogo = asset($brandCompany->company_logo);
+        } elseif (file_exists(public_path('storage/' . $brandCompany->company_logo))) {
+            $brandLogo = asset('storage/' . $brandCompany->company_logo);
+        }
+    }
+
+    $regParts = [];
+    if (!empty($brandCompany?->mohra_enrollment_no)) {
+        $regParts[] = 'MOHRA #' . $brandCompany->mohra_enrollment_no;
+    }
+    if (!empty($brandCompany?->dts_no)) {
+        $regParts[] = 'DTS #' . $brandCompany->dts_no;
+    }
+    if (!empty($brandCompany?->munazzam_no)) {
+        $regParts[] = 'MUNAZZAM #' . $brandCompany->munazzam_no;
+    }
+    if (!empty($brandCompany?->iata_no)) {
+        $regParts[] = 'IATA #' . $brandCompany->iata_no;
+    }
+    $brandRegLine = !empty($regParts)
+        ? implode(' · ', $regParts)
+        : 'OFFICIAL PILGRIM IDENTITY PASS';
 @endphp
 
 <div class="badge-card" @if(!empty($cardId)) id="{{ $cardId }}" @endif>
+    <div class="badge-inner-frame"></div>
     <div class="badge-watermark"></div>
 
-    <!-- Top Lanyard Punch Bar + Ministry Strip -->
-    <div class="badge-top-header">
-        <div class="lanyard-hole-guide"></div>
-        <div class="badge-top-strip-text">
-            PAKISTAN HAJJ MISSION · MINISTRY OF RELIGIOUS AFFAIRS
+    <!-- ══ Executive Curved Emerald & Gold Hero ══ -->
+    <div class="badge-hero">
+        <div class="hero-geo-overlay"></div>
+        <div class="lanyard-hole-collar">
+            <div class="lanyard-hole-guide"></div>
         </div>
-    </div>
 
-    <!-- Pirwani Header + Gold Hajj ID Ribbon -->
-    <div class="badge-header-wrapper">
-        <div class="badge-brand-plate">
-            <div class="badge-brand-left">
-                <img src="{{ asset('assets/images/Global Hajj.png') }}" alt="Global Hajj & Umrah Services" class="badge-logo-img" onerror="this.src='{{ asset('assets/images/logo.png') }}'">
-                <div class="badge-brand-text">
-                    <div class="badge-brand-title">{{ $appName }}</div>
-                    <div class="badge-brand-reg">G.L. #2990 · REG. #4171 · MUNAZZAM #3109</div>
-                </div>
+        <div class="hero-mission">
+            <span class="mission-line"></span>
+            <span>◆ PAKISTAN HAJJ MISSION · {{ $packageYear }} ◆</span>
+            <span class="mission-line"></span>
+        </div>
+
+        <div class="hero-brand-stack">
+            <div class="hero-logo-crest">
+                <img src="{{ $brandLogo }}" alt="{{ $appName }}" class="hero-logo-img" onerror="this.onerror=null;this.src='{{ asset('assets/images/Global Hajj.png') }}';">
             </div>
-            <span class="vip-ribbon-badge">OFFICIAL</span>
+            <div class="hero-brand-title">{{ $appName }}</div>
+            <div class="hero-brand-sub">{{ $brandRegLine }}</div>
         </div>
-        <div class="badge-vip-ribbon">
-            <span class="vip-ribbon-title">
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <rect x="4" y="4" width="16" height="16" rx="2" fill="#141518" stroke="#f3dc9b" stroke-width="2"/>
-                    <rect x="4" y="8" width="16" height="2.5" fill="#f3dc9b"/>
-                    <rect x="10.5" y="13" width="3" height="7" fill="#d4af37"/>
-                </svg>
-                HAJJ ID CARD · {{ $packageYear }}
-            </span>
-            <span class="vip-ribbon-year">VOUCHER #{{ $voucherNo }}</span>
+
+        <svg class="hero-arch-svg" viewBox="0 0 320 26" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,26 L0,6 Q160,34 320,6 L320,26 Z" fill="#d4a017"/>
+            <path d="M0,26 L0,10 Q160,38 320,10 L320,26 Z" fill="#fcfaf3"/>
+        </svg>
+    </div>
+
+    <!-- ══ Arched Mihrab Portrait Frame ══ -->
+    <div class="portrait-stage">
+        <div class="portrait-arch-wrap">
+            @if($pilgrimPhoto)
+                <img src="{{ $pilgrimPhoto }}" alt="{{ $person->full_name }}" class="portrait-arch-img">
+            @else
+                <div class="portrait-arch-img portrait-initial">
+                    {{ strtoupper(substr($person->full_name, 0, 1) ?: 'P') }}
+                </div>
+            @endif
+            <div class="portrait-verified" title="Verified Pilgrim">
+                <i class="mdi mdi-check"></i>
+            </div>
         </div>
     </div>
 
-    <!-- Body -->
+    <!-- ══ Card Body ══ -->
     <div class="badge-body">
-        <!-- Pilgrim Identity Card -->
-        <div class="profile-card">
-            <div class="photo-container">
-                @if($pilgrimPhoto)
-                    <img src="{{ $pilgrimPhoto }}" alt="{{ $person->full_name }}" class="photo-box">
+        <!-- Pilgrim Identity -->
+        <div class="identity-block">
+            <div class="pax-name" title="{{ $person->full_name }}">{{ $person->full_name }}</div>
+            @if($person->father_name)
+                <div class="pax-parent" title="{{ $person->father_name }}">
+                    {{ $isFemale ? 'D/O · W/O' : 'S/O' }} {{ $person->father_name }}
+                </div>
+            @endif
+            <div class="gold-ornament">
+                <span></span><i class="mdi mdi-rhombus"></i><span></span>
+            </div>
+            <div class="id-strip">
+                <span class="id-chip id-chip-primary">{{ $hajjId }}</span>
+                <span class="id-chip id-chip-gold">{{ $hbNumber }}</span>
+                <span class="id-chip id-chip-soft">{{ $packageYear }}</span>
+            </div>
+        </div>
+
+        <!-- Scannable Credential Grid -->
+        <div class="info-grid {{ $bloodGroup ? 'info-grid-4' : 'info-grid-3' }}">
+            <div class="info-cell">
+                <span class="info-label">Passport</span>
+                <span class="info-value info-mono">{{ $person->passport_number ?? ($booking->passport_number ?? '—') }}</span>
+            </div>
+            <div class="info-cell">
+                <span class="info-label">Gender</span>
+                <span class="info-value">{{ $genderRaw }}</span>
+            </div>
+            <div class="info-cell">
+                <span class="info-label">Origin</span>
+                <span class="info-value">{{ $person->city ?? 'Pakistan' }}</span>
+            </div>
+            @if($bloodGroup)
+                <div class="info-cell info-cell-blood">
+                    <span class="info-label">Blood</span>
+                    <span class="info-value">{{ $bloodGroup }}</span>
+                </div>
+            @endif
+        </div>
+
+        <!-- Accommodation Timeline Card -->
+        <div class="stay-card">
+            <div class="stay-card-head">
+                <span class="stay-head-title"><i class="mdi mdi-mosque"></i> Accommodation</span>
+                <span class="stay-head-camp">{{ $booking->camp ? strtoupper($booking->camp) : 'KSA STAY' }}</span>
+            </div>
+            <div class="stay-list">
+                @php
+                    $stays = [];
+                    if ($makkahInfo) $stays[] = ['label' => 'MAKKAH', 'class' => 'stay-loc-makkah', 'dot' => 'dot-makkah', 'info' => $makkahInfo];
+                    if ($aziziaInfo) $stays[] = ['label' => 'AZIZIA', 'class' => 'stay-loc-azizia', 'dot' => 'dot-azizia', 'info' => $aziziaInfo];
+                    if ($madinahInfo) $stays[] = ['label' => 'MADINAH', 'class' => 'stay-loc-madinah', 'dot' => 'dot-madinah', 'info' => $madinahInfo];
+                @endphp
+
+                @if(count($stays) > 0)
+                    @foreach($stays as $st)
+                        <div class="stay-item">
+                            <span class="stay-dot {{ $st['dot'] }}"></span>
+                            <span class="stay-loc {{ $st['class'] }}">{{ $st['label'] }}</span>
+                            <span class="stay-hotel" title="{{ $st['info']['hotel'] }}">{{ $st['info']['hotel'] ?? 'Designated Hotel' }}</span>
+                            <span class="{{ $st['info']['is_pending'] ? 'stay-rm-pending' : 'stay-rm' }}">
+                                {{ $st['info']['is_pending'] ? 'PENDING' : 'Rm ' . $st['info']['room'] }}
+                            </span>
+                        </div>
+                    @endforeach
                 @else
-                    <div class="photo-box">
-                        {{ strtoupper(substr($person->full_name, 0, 1) ?: 'P') }}
-                    </div>
-                @endif
-                <div class="verified-stamp" title="Verified Pilgrim">
-                    <i class="mdi mdi-check"></i>
-                </div>
-            </div>
-
-            <div class="profile-meta">
-                <div class="id-tags-row">
-                    <span class="haji-pill">{{ $hajjId }}</span>
-                    <span class="hb-pill">{{ $hbNumber }}</span>
-                </div>
-
-                <div class="pax-name" title="{{ $person->full_name }}">{{ $person->full_name }}</div>
-
-                <div class="pax-details-grid">
-                    @if($person->father_name)
-                        <div class="pax-kv" title="{{ $person->father_name }}">
-                            <span>{{ $isFemale ? 'D/O / W/O:' : 'S/O:' }}</span>
-                            <strong>{{ $person->father_name }}</strong>
-                        </div>
-                    @endif
-                    <div class="pax-kv">
-                        <span>Passport:</span>
-                        <strong>{{ $person->passport_number ?? ($booking->passport_number ?? '—') }}</strong>
-                    </div>
-                    <div class="pax-kv-split">
-                        <span>
-                            Gender:
-                            <span class="gender-chip">{{ $genderRaw }}</span>
-                        </span>
-                        <span style="white-space: nowrap;">
-                            Origin: <strong>{{ $person->city ?? 'Pakistan' }}</strong>
-                        </span>
-                    </div>
-                    @if($bloodGroup)
-                        <div class="pax-kv">
-                            <span>Blood Group:</span>
-                            <strong style="color:#991b1b;">{{ $bloodGroup }}</strong>
-                        </div>
-                    @endif
-                </div>
-            </div>
-        </div>
-
-        <!-- Accommodation & Rooming Card -->
-        <div class="hotel-summary-box">
-            <div class="hotel-box-header">
-                <span><i class="mdi mdi-office-building-outline"></i> Accommodation &amp; Rooming</span>
-                <span class="hotel-box-header-tag">{{ $booking->camp ? strtoupper($booking->camp) : 'KSA STAY' }}</span>
-            </div>
-            <div class="hotel-rows-wrap">
-                @if($makkahInfo)
-                    <div class="hotel-row">
-                        <span class="hotel-loc-tag">MAKKAH</span>
-                        <span class="hotel-name-trunc" title="{{ $makkahInfo['hotel'] }}">{{ $makkahInfo['hotel'] ?? 'Designated Hotel' }}</span>
-                        <span class="{{ $makkahInfo['is_pending'] ? 'room-badge-pending' : 'room-badge' }}">
-                            {{ $makkahInfo['is_pending'] ? 'PENDING' : 'Rm: ' . $makkahInfo['room'] }}
-                        </span>
-                    </div>
-                @endif
-
-                @if($aziziaInfo)
-                    <div class="hotel-row">
-                        <span class="hotel-loc-tag loc-azizia">AZIZIA</span>
-                        <span class="hotel-name-trunc" title="{{ $aziziaInfo['hotel'] }}">{{ $aziziaInfo['hotel'] ?? 'Azizia Stay' }}</span>
-                        <span class="{{ $aziziaInfo['is_pending'] ? 'room-badge-pending' : 'room-badge' }}">
-                            {{ $aziziaInfo['is_pending'] ? 'PENDING' : 'Rm: ' . $aziziaInfo['room'] }}
-                        </span>
-                    </div>
-                @endif
-
-                @if($madinahInfo)
-                    <div class="hotel-row">
-                        <span class="hotel-loc-tag loc-madinah">MADINAH</span>
-                        <span class="hotel-name-trunc" title="{{ $madinahInfo['hotel'] }}">{{ $madinahInfo['hotel'] ?? 'Designated Hotel' }}</span>
-                        <span class="{{ $madinahInfo['is_pending'] ? 'room-badge-pending' : 'room-badge' }}">
-                            {{ $madinahInfo['is_pending'] ? 'PENDING' : 'Rm: ' . $madinahInfo['room'] }}
-                        </span>
-                    </div>
-                @endif
-
-                @if(!$makkahInfo && !$aziziaInfo && !$madinahInfo)
-                    <div class="hotel-row">
-                        <span class="hotel-name-trunc" style="color:#6b7280; text-align:center;">
-                            Hotel &amp; room allocation details available on Live E-Pass
-                        </span>
+                    <div class="stay-item stay-item-empty">
+                        Accommodation &amp; room details available via Live E-Pass
                     </div>
                 @endif
             </div>
         </div>
 
-        <!-- QR Verification & Live E-Pass -->
-        <div class="qr-emergency-row">
-            <img src="{{ $qrCodeUrl }}" alt="Scan Live Pass" class="qr-img">
-            <div class="qr-text-col">
-                <strong>Scan for Live E-Pass</strong>
-                <div>Live Flight · Hotel Maps · Support</div>
-                <div class="verified-pill">
-                    <i class="mdi mdi-shield-check"></i> Official Hajj E-Pass
-                </div>
+        <!-- Foil QR + Emergency Dock -->
+        <div class="qr-strip">
+            <div class="qr-corners">
+                <span class="qr-c tl"></span><span class="qr-c tr"></span>
+                <span class="qr-c bl"></span><span class="qr-c br"></span>
+                <img src="{{ $qrCodeUrl }}" alt="Scan Live Pass" class="qr-img">
+            </div>
+            <div class="qr-info">
+                <div class="qr-title">Scan Live E-Pass</div>
+                <div class="qr-desc">Flights · Hotel Maps · Support</div>
+                <span class="qr-verified">
+                    <i class="mdi mdi-shield-check"></i> Verified Pilgrim
+                </span>
+            </div>
+            <div class="qr-helpline">
+                <span class="help-badge">SOS</span>
+                <span class="help-num">{{ $saudiHelpline }}</span>
+                <span class="help-sub">KSA 24/7</span>
             </div>
         </div>
     </div>
 
-    <!-- Footer -->
+    <!-- ══ Footer Ribbon ══ -->
     <div class="badge-footer">
-        VOUCHER <strong>#{{ $voucherNo }}</strong> · KSA EMERGENCY: <strong>{{ $saudiHelpline }}</strong>
+        <span>VOUCHER <strong>#{{ $voucherNo }}</strong></span>
+        <span class="footer-dot">◆</span>
+        <span>HAJJ ID <strong>{{ $hajjId }}</strong></span>
     </div>
 </div>

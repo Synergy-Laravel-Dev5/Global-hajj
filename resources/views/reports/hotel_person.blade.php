@@ -598,7 +598,7 @@
                                 <div class="input-group input-group-sm">
                                     <span class="input-group-text bg-light"><i class="mdi mdi-magnify text-muted"></i></span>
                                     <input type="text" name="search" class="form-control form-control-sm" 
-                                           placeholder="Search Pilgrim Name, Passport #, CNIC, Phone, Haji ID (PW27...), HB #, Voucher (UB...)..." 
+                                           placeholder="Search Pilgrim Name, Passport #, CNIC, Phone, Haji ID (GH27...), HB #, Voucher (UB...)..." 
                                            value="{{ $search }}">
                                 </div>
                             </div>

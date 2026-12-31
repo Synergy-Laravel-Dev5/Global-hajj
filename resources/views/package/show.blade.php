@@ -501,7 +501,7 @@
         $madinahStars = $madinahAcc?->package_a_saudi_star_rating ?: '5';
         $madinahSub = $madinahAcc?->distance ? "(Distance {$madinahAcc->distance} Meter)" : '(Distance 0 Meter)';
 
-        // Determine pricing row (Maktab A > Maktab C > Azizia)
+        // Determine pricing row (Maktab A > Azizia)
         $priceSets = [];
         if (($package->maktab_a_quad_pkr ?? 0) > 0 || ($package->maktab_a_triple_pkr ?? 0) > 0 || ($package->maktab_a_double_pkr ?? 0) > 0) {
             $priceSets[] = [
@@ -509,14 +509,6 @@
                 'q_pkr' => $package->maktab_a_quad_pkr, 'q_usd' => $package->maktab_a_quad_usd,
                 't_pkr' => $package->maktab_a_triple_pkr, 't_usd' => $package->maktab_a_triple_usd,
                 'd_pkr' => $package->maktab_a_double_pkr, 'd_usd' => $package->maktab_a_double_usd,
-            ];
-        }
-        if (($package->maktab_c_quad_pkr ?? 0) > 0 || ($package->maktab_c_triple_pkr ?? 0) > 0 || ($package->maktab_c_double_pkr ?? 0) > 0) {
-            $priceSets[] = [
-                'label' => count($priceSets) ? 'Maktab C Package' : 'Without Air Ticket',
-                'q_pkr' => $package->maktab_c_quad_pkr, 'q_usd' => $package->maktab_c_quad_usd,
-                't_pkr' => $package->maktab_c_triple_pkr, 't_usd' => $package->maktab_c_triple_usd,
-                'd_pkr' => $package->maktab_c_double_pkr, 'd_usd' => $package->maktab_c_double_usd,
             ];
         }
         if (($package->azizia_quad_pkr ?? 0) > 0 || ($package->azizia_triple_pkr ?? 0) > 0 || ($package->azizia_double_pkr ?? 0) > 0) {

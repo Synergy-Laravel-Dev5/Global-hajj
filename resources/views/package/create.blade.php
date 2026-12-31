@@ -179,56 +179,19 @@
                             <div class="row g-3 mb-4">
                                 <div class="col-md-6">
                                     <label class="form-label fw-bold">Maktab Category</label>
-                                    <input type="text" name="camp_category" class="form-control" placeholder="e.g. C, A, A & C" value="{{ old('camp_category') }}">
+                                    <input type="text" name="camp_category" class="form-control" placeholder="e.g. A" value="{{ old('camp_category') }}">
                                 </div>
                                 <div class="col-md-6">
                                     <label class="form-label fw-bold">Camp Zone</label>
-                                    <input type="text" name="camp_zone" class="form-control" placeholder="e.g. ZONE 5 or ZONE 1 OR 2" value="{{ old('camp_zone') }}">
+                                    <input type="text" name="camp_zone" class="form-control" placeholder="e.g. ZONE 1 OR 2" value="{{ old('camp_zone') }}">
                                 </div>
                             </div>
 
                             <div class="row g-4 mb-4">
-                                {{-- Maktab C Rates --}}
-                                <div class="col-md-6">
+                                {{-- Maktab A Rates --}}
+                                <div class="col-md-12">
                                     <div class="p-3 border rounded bg-light">
-                                        <h6 class="fw-bold text-dark border-bottom pb-2 mb-3">📍 MAKTAB C RATES</h6>
-                                        <div class="row g-2 mb-2">
-                                            <div class="col-6">
-                                                <label class="form-label small fw-bold">Quad / Sharing (PKR)</label>
-                                                <input type="number" name="maktab_c_quad_pkr" class="form-control" placeholder="0" value="{{ old('maktab_c_quad_pkr') }}">
-                                            </div>
-                                            <div class="col-6">
-                                                <label class="form-label small fw-bold">Quad / Sharing (USD $)</label>
-                                                <input type="number" name="maktab_c_quad_usd" class="form-control" placeholder="0" value="{{ old('maktab_c_quad_usd') }}">
-                                            </div>
-                                        </div>
-                                        <div class="row g-2 mb-2">
-                                            <div class="col-6">
-                                                <label class="form-label small fw-bold">Triple (PKR)</label>
-                                                <input type="number" name="maktab_c_triple_pkr" class="form-control" placeholder="0" value="{{ old('maktab_c_triple_pkr') }}">
-                                            </div>
-                                            <div class="col-6">
-                                                <label class="form-label small fw-bold">Triple (USD $)</label>
-                                                <input type="number" name="maktab_c_triple_usd" class="form-control" placeholder="0" value="{{ old('maktab_c_triple_usd') }}">
-                                            </div>
-                                        </div>
-                                        <div class="row g-2">
-                                            <div class="col-6">
-                                                <label class="form-label small fw-bold">Double (PKR)</label>
-                                                <input type="number" name="maktab_c_double_pkr" class="form-control" placeholder="0" value="{{ old('maktab_c_double_pkr') }}">
-                                            </div>
-                                            <div class="col-6">
-                                                <label class="form-label small fw-bold">Double (USD $)</label>
-                                                <input type="number" name="maktab_c_double_usd" class="form-control" placeholder="0" value="{{ old('maktab_c_double_usd') }}">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                {{-- Maktab A Rates (Optional Comparison) --}}
-                                <div class="col-md-6">
-                                    <div class="p-3 border rounded bg-light">
-                                        <h6 class="fw-bold text-dark border-bottom pb-2 mb-3">📍 MAKTAB A RATES (Optional)</h6>
+                                        <h6 class="fw-bold text-dark border-bottom pb-2 mb-3">📍 MAKTAB A RATES</h6>
                                         <div class="row g-2 mb-2">
                                             <div class="col-6">
                                                 <label class="form-label small fw-bold">Quad / Sharing (PKR)</label>

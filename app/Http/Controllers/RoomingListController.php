@@ -1070,8 +1070,8 @@ class RoomingListController extends Controller
             $rt = trim($rt);
             if (empty($rt)) continue;
 
-            // Check if token is a range: e.g. 27001-27003 or PW27001-PW27003
-            if (preg_match('/^(?:PW)?(?:27)?(\d+)\s*[-–—to]+\s*(?:PW)?(?:27)?(\d+)$/i', $rt, $rm)) {
+            // Check if token is a range: e.g. 27001-27003 or GH27001-GH27003
+            if (preg_match('/^(?:GH|PW)?(?:27)?(\d+)\s*[-–—to]+\s*(?:GH|PW)?(?:27)?(\d+)$/i', $rt, $rm)) {
                 $start = min((int)$rm[1], (int)$rm[2]);
                 $end = max((int)$rm[1], (int)$rm[2]);
                 if (($end - $start) <= 50) {
@@ -1082,9 +1082,9 @@ class RoomingListController extends Controller
                 }
             }
 
-            // Handle space separated "PW 27001" or "HB 0005"
+            // Handle space separated "GH 27001" or "HB 0005"
             $spaceParts = preg_split('/\s+/', $rt, -1, PREG_SPLIT_NO_EMPTY);
-            if (count($spaceParts) === 2 && (preg_match('/^(?:PW|HB|BK)$/i', $spaceParts[0]) && preg_match('/^\d+$/', $spaceParts[1]))) {
+            if (count($spaceParts) === 2 && (preg_match('/^(?:GH|PW|HB|BK)$/i', $spaceParts[0]) && preg_match('/^\d+$/', $spaceParts[1]))) {
                 $allTokens[] = $spaceParts[0] . $spaceParts[1];
             } elseif (count($spaceParts) > 1 && !preg_match('/[a-z]{3,}/i', $rt)) {
                 foreach ($spaceParts as $sp) {
@@ -1122,9 +1122,12 @@ class RoomingListController extends Controller
                 continue;
             }
 
-            // 3. Hajj ID format: e.g. PW27001, PW-27001, 27001, or 001
-            if (preg_match('/^(?:PW)?\s*[-_]?\s*(?:27)?\s*[-_]?\s*(\d{1,5})$/i', $cleanToken, $m)) {
+            // 3. Hajj ID format: e.g. GH27001, GH-27001, PW27001, 27001, or 001
+            if (preg_match('/^(?:GH|PW)?\s*[-_]?\s*(?:27)?\s*[-_]?\s*(\d{1,5})$/i', $cleanToken, $m)) {
                 $num = (int)$m[1];
+                $candidateHajjIds[] = 'GH27' . str_pad($num, 3, '0', STR_PAD_LEFT);
+                $candidateHajjIds[] = 'GH' . $num;
+                $candidateHajjIds[] = 'GH27' . $num;
                 $candidateHajjIds[] = 'PW27' . str_pad($num, 3, '0', STR_PAD_LEFT);
                 $candidateHajjIds[] = 'PW' . $num;
                 $candidateHajjIds[] = 'PW27' . $num;
