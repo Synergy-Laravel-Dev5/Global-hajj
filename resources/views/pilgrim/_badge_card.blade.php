@@ -69,40 +69,44 @@
     $brandRegLine = !empty($regParts)
         ? implode(' · ', $regParts)
         : 'OFFICIAL PILGRIM IDENTITY PASS';
+
+    $hijriYear = $booking->package?->hijri_year ?: '1448';
+
+    $stays = [];
+    if ($makkahInfo) $stays[] = ['label' => 'MAKKAH', 'class' => 'stay-loc-makkah', 'dot' => 'dot-makkah', 'info' => $makkahInfo];
+    if ($aziziaInfo) $stays[] = ['label' => 'AZIZIA', 'class' => 'stay-loc-azizia', 'dot' => 'dot-azizia', 'info' => $aziziaInfo];
+    if ($madinahInfo) $stays[] = ['label' => 'MADINAH', 'class' => 'stay-loc-madinah', 'dot' => 'dot-madinah', 'info' => $madinahInfo];
 @endphp
 
 <div class="badge-card" @if(!empty($cardId)) id="{{ $cardId }}" @endif>
-    <div class="badge-inner-frame"></div>
-    <div class="badge-watermark"></div>
+    <!-- Print- & PDF-safe full-bleed background artwork layer -->
+    <img src="{{ asset('assets/images/hajj_card_bg.jpg') }}" alt="" aria-hidden="true" class="card-bg-art">
 
-    <!-- ══ Executive Curved Emerald & Gold Hero ══ -->
-    <div class="badge-hero">
-        <div class="hero-geo-overlay"></div>
-        <div class="lanyard-hole-collar">
-            <div class="lanyard-hole-guide"></div>
-        </div>
+    <!-- Subtle inner hairline gold foil trim -->
+    <div class="card-foil-trim"></div>
 
-        <div class="hero-mission">
-            <span class="mission-line"></span>
-            <span>◆ PAKISTAN HAJJ MISSION · {{ $packageYear }} ◆</span>
-            <span class="mission-line"></span>
-        </div>
-
-        <div class="hero-brand-stack">
-            <div class="hero-logo-crest">
-                <img src="{{ $brandLogo }}" alt="{{ $appName }}" class="hero-logo-img" onerror="this.onerror=null;this.src='{{ asset('assets/images/Global Hajj.png') }}';">
-            </div>
-            <div class="hero-brand-title">{{ $appName }}</div>
-            <div class="hero-brand-sub">{{ $brandRegLine }}</div>
-        </div>
-
-        <svg class="hero-arch-svg" viewBox="0 0 320 26" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0,26 L0,6 Q160,34 320,6 L320,26 Z" fill="#d4a017"/>
-            <path d="M0,26 L0,10 Q160,38 320,10 L320,26 Z" fill="#fcfaf3"/>
-        </svg>
+    <!-- Top Lanyard Hole -->
+    <div class="lanyard-hole-collar">
+        <div class="lanyard-hole-guide"></div>
     </div>
 
-    <!-- ══ Arched Mihrab Portrait Frame ══ -->
+    <!-- ══ Transparent Hero Header Over Real Emerald Arabesque Art ══ -->
+    <header class="art-hero">
+        <div class="hero-mission">
+            <span class="mission-line"></span>
+            <span>◆ PAKISTAN HAJJ MISSION ◆</span>
+            <span class="mission-line"></span>
+        </div>
+
+        <div class="hero-logo-crest">
+            <img src="{{ $brandLogo }}" alt="{{ $appName }}" class="hero-logo-img" onerror="this.onerror=null;this.src='{{ asset('assets/images/Global Hajj.png') }}';">
+        </div>
+
+        <div class="hero-brand-title">{{ $appName }}</div>
+        <div class="hero-card-pill">HAJJ ID CARD · {{ $packageYear }} / {{ $hijriYear }}H</div>
+    </header>
+
+    <!-- ══ Arched Mihrab Portrait Frame Sitting on Gold Foil Wave ══ -->
     <div class="portrait-stage">
         <div class="portrait-arch-wrap">
             @if($pilgrimPhoto)
@@ -118,7 +122,7 @@
         </div>
     </div>
 
-    <!-- ══ Card Body ══ -->
+    <!-- ══ Card Body Floating Over Pearl Marble & Kaaba / Nabawi Watercolor ══ -->
     <div class="badge-body">
         <!-- Pilgrim Identity -->
         <div class="identity-block">
@@ -138,11 +142,11 @@
             </div>
         </div>
 
-        <!-- Scannable Credential Grid -->
+        <!-- Frosted Credential Grid -->
         <div class="info-grid {{ $bloodGroup ? 'info-grid-4' : 'info-grid-3' }}">
             <div class="info-cell">
                 <span class="info-label">Passport</span>
-                <span class="info-value info-mono">{{ $person->passport_number ?? ($booking->passport_number ?? '—') }}</span>
+                <span class="info-value">{{ $person->passport_number ?? ($booking->passport_number ?? '—') }}</span>
             </div>
             <div class="info-cell">
                 <span class="info-label">Gender</span>
@@ -160,20 +164,13 @@
             @endif
         </div>
 
-        <!-- Accommodation Timeline Card -->
+        <!-- Translucent Accommodation Card -->
         <div class="stay-card">
             <div class="stay-card-head">
                 <span class="stay-head-title"><i class="mdi mdi-mosque"></i> Accommodation</span>
                 <span class="stay-head-camp">{{ $booking->camp ? strtoupper($booking->camp) : 'KSA STAY' }}</span>
             </div>
             <div class="stay-list">
-                @php
-                    $stays = [];
-                    if ($makkahInfo) $stays[] = ['label' => 'MAKKAH', 'class' => 'stay-loc-makkah', 'dot' => 'dot-makkah', 'info' => $makkahInfo];
-                    if ($aziziaInfo) $stays[] = ['label' => 'AZIZIA', 'class' => 'stay-loc-azizia', 'dot' => 'dot-azizia', 'info' => $aziziaInfo];
-                    if ($madinahInfo) $stays[] = ['label' => 'MADINAH', 'class' => 'stay-loc-madinah', 'dot' => 'dot-madinah', 'info' => $madinahInfo];
-                @endphp
-
                 @if(count($stays) > 0)
                     @foreach($stays as $st)
                         <div class="stay-item">
@@ -193,7 +190,7 @@
             </div>
         </div>
 
-        <!-- Foil QR + Emergency Dock -->
+        <!-- Frosted QR + Emergency Dock -->
         <div class="qr-strip">
             <div class="qr-corners">
                 <span class="qr-c tl"></span><span class="qr-c tr"></span>
@@ -215,10 +212,10 @@
         </div>
     </div>
 
-    <!-- ══ Footer Ribbon ══ -->
-    <div class="badge-footer">
+    <!-- Footer Text Aligned Over Artwork Bottom Emerald Bar -->
+    <div class="art-footer">
         <span>VOUCHER <strong>#{{ $voucherNo }}</strong></span>
         <span class="footer-dot">◆</span>
-        <span>HAJJ ID <strong>{{ $hajjId }}</strong></span>
+        <span>{{ $brandRegLine }}</span>
     </div>
 </div>

@@ -1,12 +1,12 @@
     <style>
-        /* ── VIP Executive Arched Hajj Lanyard ID Card (86mm x 126mm) — Global Hajj Emerald & Royal Gold ── */
+        /* ── VIP Executive Hajj ID Card (86mm x 126mm) — Custom Emerald, Gold Foil & Haramain Watercolor Art ── */
         .badge-card {
             width: 86mm;
             height: 126mm;
-            background: #fcfaf3;
+            background-color: #faf8f2;
             border-radius: 12px;
-            border: 2px solid #042d0f;
-            box-shadow: 0 22px 48px rgba(1, 21, 7, 0.55), 0 0 0 1px rgba(212, 160, 23, 0.6);
+            border: 1.5px solid #063b14;
+            box-shadow: 0 24px 54px rgba(1, 21, 7, 0.3), 0 0 0 1px rgba(212, 160, 23, 0.7);
             position: relative;
             overflow: hidden;
             display: flex;
@@ -14,169 +14,151 @@
             page-break-inside: avoid;
         }
 
-        /* Fine embossed inner gold border over ivory area */
-        .badge-inner-frame {
+        /* Print- & html2pdf-safe full-bleed background image */
+        .card-bg-art {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: fill;
+            display: block;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Ultra-fine inner metallic gold foil trim */
+        .card-foil-trim {
             position: absolute;
             inset: 1.4mm;
-            border: 0.6px solid rgba(212, 160, 23, 0.45);
-            border-radius: 9px;
+            border: 0.65px solid rgba(212, 160, 23, 0.5);
+            border-radius: 9.5px;
             pointer-events: none;
             z-index: 2;
         }
 
-        /* Subtle warm Islamic lattice watermark */
-        .badge-watermark {
-            position: absolute;
-            inset: 0;
-            background-image:
-                radial-gradient(circle at 50% 56%, rgba(11, 93, 34, 0.045) 0%, transparent 58%),
-                radial-gradient(circle at 85% 92%, rgba(212, 160, 23, 0.08) 0%, transparent 40%),
-                repeating-linear-gradient(45deg, rgba(6, 59, 20, 0.015) 0px, rgba(6, 59, 20, 0.015) 1px, transparent 1px, transparent 10px),
-                repeating-linear-gradient(-45deg, rgba(212, 160, 23, 0.02) 0px, rgba(212, 160, 23, 0.02) 1px, transparent 1px, transparent 10px);
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        /* ══ Executive Curved Emerald Hero ══ */
-        .badge-hero {
-            background: linear-gradient(160deg, #011507 0%, #053311 46%, #0b5d22 100%);
-            padding: 6.2mm 3.5mm 9.5mm;
-            position: relative;
-            z-index: 3;
-            text-align: center;
-        }
-
-        /* Geometric star overlay encoded as lightweight inline SVG data URI */
-        .hero-geo-overlay {
-            position: absolute;
-            inset: 0;
-            opacity: 0.14;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath d='M18 1 L22 14 L35 18 L22 22 L18 35 L14 22 L1 18 L14 14 Z' fill='none' stroke='%23f7e1a3' stroke-width='0.9'/%3E%3Ccircle cx='18' cy='18' r='2.2' fill='%23d4a017'/%3E%3C/svg%3E");
-            background-size: 24px 24px;
-            pointer-events: none;
-        }
-
+        /* Lanyard Slot */
         .lanyard-hole-collar {
             position: absolute;
-            top: 1.5mm;
+            top: 1.6mm;
             left: 50%;
             transform: translateX(-50%);
             width: 15mm;
-            height: 3.4mm;
+            height: 3.3mm;
             border-radius: 999px;
-            background: rgba(212, 160, 23, 0.18);
+            background: rgba(212, 160, 23, 0.22);
             display: flex;
             align-items: center;
             justify-content: center;
-            z-index: 5;
+            z-index: 6;
         }
 
         .lanyard-hole-guide {
             width: 12.6mm;
-            height: 2.3mm;
-            border: 1px dashed rgba(247, 225, 163, 0.85);
+            height: 2.2mm;
+            border: 1px dashed rgba(247, 225, 163, 0.9);
             border-radius: 999px;
-            background: #011105;
+            background: rgba(1, 17, 5, 0.88);
+        }
+
+        /* ══ Transparent Hero Over Artwork Arabesque Top (0–33%) ══ */
+        .art-hero {
+            padding: 6.4mm 3.5mm 1.5mm;
+            position: relative;
+            z-index: 4;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 39.5mm;
         }
 
         .hero-mission {
-            position: relative;
-            z-index: 4;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 4px;
+            width: 100%;
             font-size: 5px;
             font-weight: 800;
-            letter-spacing: 0.75px;
+            letter-spacing: 0.8px;
             text-transform: uppercase;
             color: #f7e1a3;
-            margin-bottom: 1.7mm;
+            margin-bottom: 1.6mm;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
         }
 
         .mission-line {
             flex: 1;
-            max-width: 11mm;
+            max-width: 12mm;
             height: 0.7px;
-            background: linear-gradient(90deg, transparent, #d4a017, transparent);
-        }
-
-        .hero-brand-stack {
-            position: relative;
-            z-index: 4;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            background: linear-gradient(90deg, transparent, #f0ca59, transparent);
         }
 
         .hero-logo-crest {
-            width: 11.2mm;
-            height: 11.2mm;
+            width: 16.8mm;
+            height: 16.8mm;
             border-radius: 50%;
-            background: #ffffff;
-            border: 1.8px solid #d4a017;
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4), 0 0 0 2px rgba(247, 225, 163, 0.28);
+            background: radial-gradient(circle at 50% 45%, #ffffff 72%, #f7f3e8 100%);
+            border: 2px solid #d4a017;
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.44), 0 0 0 2.5px rgba(247, 225, 163, 0.38), 0 0 18px rgba(240, 202, 89, 0.25);
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 1.2mm;
-            margin-bottom: 1.3mm;
+            padding: 0.85mm;
+            margin-bottom: 1.4mm;
+            overflow: hidden;
         }
 
         .hero-logo-img {
             width: 100%;
             height: 100%;
             object-fit: contain;
+            display: block;
         }
 
         .hero-brand-title {
             font-family: 'Cinzel', serif;
-            font-size: 8.6px;
+            font-size: 8.9px;
             font-weight: 900;
             color: #ffffff;
             letter-spacing: 0.45px;
-            line-height: 1.12;
+            line-height: 1.15;
             text-transform: uppercase;
-            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.58);
         }
 
-        .hero-brand-sub {
-            font-size: 4.9px;
-            font-weight: 700;
-            color: #f7e1a3;
-            letter-spacing: 0.65px;
+        .hero-card-pill {
+            display: inline-block;
+            margin-top: 1.4mm;
+            background: linear-gradient(90deg, #b8860b 0%, #f3d26f 50%, #b8860b 100%);
+            color: #031c0a;
+            font-size: 5.8px;
+            font-weight: 900;
+            letter-spacing: 0.85px;
+            padding: 1px 8px;
+            border-radius: 999px;
+            border: 0.8px solid #fff0b8;
             text-transform: uppercase;
-            margin-top: 1px;
-            opacity: 0.94;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
         }
 
-        .hero-arch-svg {
-            position: absolute;
-            bottom: -1px;
-            left: 0;
-            width: 100%;
-            height: 6.5mm;
-            display: block;
-            z-index: 4;
-        }
-
-        /* ══ Arched Mihrab Portrait Frame ══ */
+        /* ══ Arched Mihrab Portrait Frame Sitting on Real Gold Wave ══ */
         .portrait-stage {
             display: flex;
             justify-content: center;
-            margin-top: -7.8mm;
+            margin-top: -5.2mm;
             position: relative;
             z-index: 6;
         }
 
         .portrait-arch-wrap {
             position: relative;
-            width: 23.5mm;
-            height: 26.8mm;
-            padding: 2.2px;
-            background: linear-gradient(180deg, #fae8ad 0%, #d4a017 48%, #063b14 100%);
+            width: 23mm;
+            height: 26.2mm;
+            padding: 2.3px;
+            background: linear-gradient(180deg, #fff1be 0%, #d4a017 45%, #063b14 100%);
             border-radius: 999px 999px 9px 9px;
-            box-shadow: 0 6px 15px rgba(4, 45, 15, 0.3), 0 0 0 2px #fcfaf3;
+            box-shadow: 0 8px 20px rgba(4, 45, 15, 0.32), 0 0 0 2.2px rgba(255, 255, 255, 0.95), 0 0 14px rgba(212, 160, 23, 0.22);
         }
 
         .portrait-arch-img {
@@ -194,10 +176,10 @@
             align-items: center;
             justify-content: center;
             font-family: 'Cinzel', serif;
-            font-size: 26px;
+            font-size: 27px;
             font-weight: 900;
             color: #063b14;
-            background: radial-gradient(circle at 50% 35%, #ffffff 0%, #e4f0e8 100%);
+            background: radial-gradient(circle at 50% 35%, #ffffff 0%, #e7f2ea 100%);
         }
 
         .portrait-verified {
@@ -217,14 +199,14 @@
             font-size: 9px;
         }
 
-        /* ══ Main Body ══ */
+        /* ══ Main Body Over Pearl Marble & Haramain Watercolor ══ */
         .badge-body {
-            padding: 1.5mm 3.4mm 2mm;
+            padding: 1.6mm 3.6mm 2mm;
             flex: 1;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 1.6mm;
+            gap: 1.5mm;
             position: relative;
             z-index: 5;
         }
@@ -235,19 +217,20 @@
         }
 
         .pax-name {
-            font-size: 11.8px;
+            font-size: 12.2px;
             font-weight: 900;
-            color: #042d0f;
-            letter-spacing: 0.4px;
+            color: #03260c;
+            letter-spacing: 0.5px;
             text-transform: uppercase;
             line-height: 1.12;
             word-break: break-word;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
         }
 
         .pax-parent {
-            font-size: 6.4px;
+            font-size: 6.3px;
             font-weight: 700;
-            color: #637569;
+            color: #54665a;
             margin-top: 1px;
             text-transform: uppercase;
             white-space: nowrap;
@@ -260,23 +243,23 @@
             align-items: center;
             justify-content: center;
             gap: 4px;
-            margin: 1mm auto 1.2mm;
+            margin: 0.9mm auto 1.1mm;
             width: 34mm;
         }
 
         .gold-ornament span {
             flex: 1;
             height: 0.8px;
-            background: linear-gradient(90deg, transparent, #d4a017);
+            background: linear-gradient(90deg, transparent, #c99714);
         }
 
         .gold-ornament span:last-child {
-            background: linear-gradient(90deg, #d4a017, transparent);
+            background: linear-gradient(90deg, #c99714, transparent);
         }
 
         .gold-ornament i {
             font-size: 6px;
-            color: #d4a017;
+            color: #c99714;
         }
 
         .id-strip {
@@ -300,7 +283,7 @@
             background: linear-gradient(135deg, #042d0f 0%, #0b5d22 100%);
             color: #f7e1a3;
             border: 1px solid #d4a017;
-            box-shadow: 0 1px 3px rgba(4, 45, 15, 0.22);
+            box-shadow: 0 2px 5px rgba(4, 45, 15, 0.2);
         }
 
         .id-chip-gold {
@@ -310,12 +293,12 @@
         }
 
         .id-chip-soft {
-            background: #eef5f0;
+            background: rgba(255, 255, 255, 0.82);
             color: #063b14;
-            border: 1px solid #b5d1bd;
+            border: 1px solid #9fc0a8;
         }
 
-        /* Mini Credential Grid */
+        /* Frosted Mini Credential Grid */
         .info-grid {
             display: grid;
             gap: 1.4mm;
@@ -325,28 +308,29 @@
         .info-grid-4 { grid-template-columns: repeat(4, 1fr); }
 
         .info-cell {
-            background: #ffffff;
-            border: 1px solid #d8e4db;
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(2.5px);
+            border: 1px solid rgba(201, 151, 20, 0.45);
             border-bottom: 2px solid #0b5d22;
             border-radius: 6px;
-            padding: 1.2mm 1.3mm;
+            padding: 1.15mm 1.3mm;
             text-align: center;
             min-width: 0;
-            box-shadow: 0 1px 3px rgba(4, 45, 15, 0.04);
+            box-shadow: 0 2px 6px rgba(4, 45, 15, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.95);
         }
 
         .info-cell-blood {
             border-bottom-color: #b91c1c;
-            background: #fef6f6;
+            background: rgba(254, 244, 244, 0.86);
         }
 
         .info-label {
             display: block;
-            font-size: 4.9px;
+            font-size: 4.8px;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.45px;
-            color: #7c8d81;
+            color: #6b7d70;
             line-height: 1.1;
             margin-bottom: 1px;
         }
@@ -362,26 +346,23 @@
             text-overflow: ellipsis;
         }
 
-        .info-mono {
-            letter-spacing: 0.2px;
-        }
-
         .info-cell-blood .info-value {
             color: #991b1b;
         }
 
-        /* Accommodation Timeline Card */
+        /* Frosted Accommodation Card */
         .stay-card {
-            background: #ffffff;
-            border: 1px solid #cce0d2;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(2.5px);
+            border: 1px solid rgba(201, 151, 20, 0.45);
             border-radius: 8px;
             overflow: hidden;
-            box-shadow: 0 2px 6px rgba(4, 45, 15, 0.05);
+            box-shadow: 0 3px 10px rgba(4, 45, 15, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9);
         }
 
         .stay-card-head {
-            background: linear-gradient(90deg, #042d0f 0%, #0b5d22 100%);
-            padding: 1.25mm 2.3mm;
+            background: linear-gradient(90deg, rgba(4, 45, 15, 0.94) 0%, rgba(11, 93, 34, 0.92) 100%);
+            padding: 1.2mm 2.3mm;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -389,7 +370,7 @@
         }
 
         .stay-head-title {
-            font-size: 6.2px;
+            font-size: 6.1px;
             font-weight: 900;
             color: #ffffff;
             text-transform: uppercase;
@@ -404,18 +385,18 @@
         }
 
         .stay-head-camp {
-            font-size: 5.5px;
+            font-size: 5.4px;
             font-weight: 800;
             color: #f7e1a3;
-            background: rgba(1, 21, 7, 0.5);
+            background: rgba(1, 21, 7, 0.45);
             border: 1px solid rgba(247, 225, 163, 0.38);
-            padding: 0.8px 5px;
+            padding: 0.7px 5px;
             border-radius: 999px;
             letter-spacing: 0.25px;
         }
 
         .stay-list {
-            padding: 1.2mm 2mm;
+            padding: 1.15mm 2mm;
         }
 
         .stay-item {
@@ -423,8 +404,7 @@
             align-items: center;
             gap: 4px;
             padding: 2px 0;
-            border-bottom: 1px dashed #dde7e0;
-            position: relative;
+            border-bottom: 1px dashed rgba(6, 59, 20, 0.16);
         }
 
         .stay-item:last-child {
@@ -438,20 +418,20 @@
             flex-shrink: 0;
         }
 
-        .dot-makkah { background: #042d0f; box-shadow: 0 0 0 1.5px #d4a017; }
-        .dot-azizia { background: #d4a017; box-shadow: 0 0 0 1.5px #f7e1a3; }
-        .dot-madinah { background: #118032; box-shadow: 0 0 0 1.5px #cce0d2; }
+        .dot-makkah { background: #042d0f; box-shadow: 0 0 0 1.4px #d4a017; }
+        .dot-azizia { background: #d4a017; box-shadow: 0 0 0 1.4px #f7e1a3; }
+        .dot-madinah { background: #118032; box-shadow: 0 0 0 1.4px #b8d8c2; }
 
         .stay-item-empty {
             justify-content: center;
-            color: #6f7f74;
-            font-size: 6.5px;
+            color: #55665a;
+            font-size: 6.4px;
             font-weight: 600;
             padding: 3px 0;
         }
 
         .stay-loc {
-            font-size: 5.4px;
+            font-size: 5.3px;
             font-weight: 900;
             text-transform: uppercase;
             letter-spacing: 0.2px;
@@ -480,7 +460,7 @@
             background: #063b14;
             color: #f7e1a3;
             border: 1px solid #d4a017;
-            font-size: 6px;
+            font-size: 5.9px;
             font-weight: 900;
             padding: 1px 4.5px;
             border-radius: 3.5px;
@@ -489,10 +469,10 @@
         }
 
         .stay-rm-pending {
-            background: #fbf8ee;
-            color: #9a7008;
-            border: 1px solid #dec16a;
-            font-size: 5.7px;
+            background: rgba(251, 248, 238, 0.92);
+            color: #8f6706;
+            border: 1px solid #d8b85b;
+            font-size: 5.6px;
             font-weight: 800;
             padding: 1px 4px;
             border-radius: 3.5px;
@@ -500,32 +480,33 @@
             flex-shrink: 0;
         }
 
-        /* Foil QR + Emergency Dock */
+        /* Frosted QR + Emergency Dock */
         .qr-strip {
             display: flex;
             align-items: center;
             gap: 2.2mm;
-            background: linear-gradient(135deg, #edf5ef 0%, #fcf6e4 100%);
-            border: 1px solid #cde0d3;
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(3px);
+            border: 1px solid rgba(201, 151, 20, 0.52);
             border-radius: 8px;
-            padding: 1.6mm 2mm;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            padding: 1.5mm 2mm;
+            box-shadow: 0 3px 9px rgba(4, 45, 15, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
         }
 
         .qr-corners {
             position: relative;
-            padding: 1.3mm;
+            padding: 1.2mm;
             background: #ffffff;
             border-radius: 5px;
             flex-shrink: 0;
-            box-shadow: 0 2px 5px rgba(4, 45, 15, 0.12);
+            box-shadow: 0 2px 5px rgba(4, 45, 15, 0.14);
         }
 
         .qr-c {
             position: absolute;
             width: 5px;
             height: 5px;
-            border-color: #d4a017;
+            border-color: #c99714;
             border-style: solid;
         }
 
@@ -535,8 +516,8 @@
         .qr-c.br { bottom: 0; right: 0; border-width: 0 1.8px 1.8px 0; border-bottom-right-radius: 3px; }
 
         .qr-img {
-            width: 13.5mm;
-            height: 13.5mm;
+            width: 13mm;
+            height: 13mm;
             display: block;
             border-radius: 2px;
         }
@@ -556,9 +537,9 @@
         }
 
         .qr-desc {
-            font-size: 5.9px;
-            font-weight: 600;
-            color: #55675b;
+            font-size: 5.8px;
+            font-weight: 700;
+            color: #46584c;
             margin-top: 1px;
         }
 
@@ -570,7 +551,7 @@
             background: linear-gradient(135deg, #042d0f 0%, #0b5d22 100%);
             color: #f7e1a3;
             border: 1px solid #d4a017;
-            font-size: 5.5px;
+            font-size: 5.4px;
             font-weight: 800;
             padding: 1px 5px;
             border-radius: 999px;
@@ -579,10 +560,10 @@
         }
 
         .qr-helpline {
-            background: #fff7f7;
-            border: 1px solid #f0c9c9;
+            background: rgba(255, 245, 245, 0.9);
+            border: 1px solid #efc2c2;
             border-radius: 6px;
-            padding: 1.2mm 1.6mm;
+            padding: 1.1mm 1.5mm;
             text-align: center;
             flex-shrink: 0;
             line-height: 1.15;
@@ -592,16 +573,16 @@
             display: inline-block;
             background: #b91c1c;
             color: #ffffff;
-            font-size: 4.9px;
+            font-size: 4.8px;
             font-weight: 900;
             letter-spacing: 0.5px;
-            padding: 0.8px 4px;
+            padding: 0.7px 4px;
             border-radius: 999px;
         }
 
         .help-num {
             display: block;
-            font-size: 6.7px;
+            font-size: 6.6px;
             font-weight: 900;
             color: #7f1d1d;
             margin-top: 1.5px;
@@ -610,36 +591,36 @@
 
         .help-sub {
             display: block;
-            font-size: 4.6px;
+            font-size: 4.5px;
             font-weight: 700;
             color: #9b5151;
             letter-spacing: 0.2px;
         }
 
-        /* ══ Footer Ribbon ══ */
-        .badge-footer {
-            background: linear-gradient(135deg, #011507 0%, #053311 55%, #0b5d22 100%);
-            border-top: 2px solid #d4a017;
-            color: #e6f0e9;
-            padding: 1.6mm 3.2mm;
-            font-size: 6.2px;
-            font-weight: 700;
-            letter-spacing: 0.45px;
+        /* ══ Footer Aligned Over Artwork Bottom Emerald Strip ══ */
+        .art-footer {
+            height: 4.7mm;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
+            padding: 0 3mm;
+            font-size: 5.6px;
+            font-weight: 700;
+            letter-spacing: 0.45px;
+            color: #e6f0e9;
             position: relative;
             z-index: 5;
+            flex-shrink: 0;
         }
 
-        .badge-footer strong {
+        .art-footer strong {
             color: #f7e1a3;
             font-weight: 900;
         }
 
         .footer-dot {
             color: #d4a017;
-            font-size: 5.5px;
+            font-size: 5px;
         }
     </style>

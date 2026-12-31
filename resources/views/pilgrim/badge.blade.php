@@ -40,7 +40,7 @@
         }
 
         body {
-            background: linear-gradient(135deg, #021a08 0%, #042d0f 55%, #063b14 100%);
+            background: radial-gradient(circle at 50% 18%, #ffffff 0%, #eef2ee 58%, #dce4dd 100%);
             font-family: 'Plus Jakarta Sans', sans-serif;
             display: flex;
             flex-direction: column;
