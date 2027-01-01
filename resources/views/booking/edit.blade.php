@@ -414,45 +414,50 @@
                                             </div>
                                         </div>
 
-                                        {{-- Azizia Separate Room Addon Card --}}
+                                        {{-- Azizia Room Upgrade Addon Card (Quad included in package; Triple/Double charged separately in booking) --}}
                                         <div class="col-12" id="aziziaAddonCard">
                                             <div class="pkg-azizia-card p-3 rounded">
                                                 <div class="d-flex flex-wrap align-items-center justify-content-between px-3 py-2 mb-2 rounded" style="background:#f1bf66;">
-                                                    <strong class="text-dark fs-14" style="letter-spacing:1px;"><i class="mdi mdi-home-city me-1"></i>AZIZIA SEPARATE ROOM (OPTIONAL ADD-ON)</strong>
-                                                    <small class="text-dark fw-bold">Separate Room Supplement</small>
+                                                    <strong class="text-dark fs-14" style="letter-spacing:0.6px;"><i class="mdi mdi-home-city me-1"></i>AZIZIA ROOM UPGRADE (OPTIONAL ADD-ON)</strong>
+                                                    <small class="text-dark fw-bold">Quad Included · Separate Charge for Triple / Double</small>
                                                 </div>
                                                 <div class="row g-2 text-center">
                                                     <div class="col-md-4">
-                                                        <div class="p-2 border rounded bg-white">
-                                                            <span class="badge bg-warning text-dark px-2 py-1 mb-1">QUAD / SHARING</span>
-                                                            <div class="fw-bold fs-16 text-dark" id="disp_az_quad_pkr">0.00 PKR</div>
-                                                            <small class="text-muted d-block">Per Person <span id="disp_az_quad_usd">$ 0.00</span></small>
-                                                            <div class="input-group input-group-sm mt-2">
-                                                                <span class="input-group-text">Pax</span>
-                                                                <input type="number" name="room_breakdown[az_quad_pax]" id="az_quad_pax" class="form-control text-center room-pax-input" value="{{ $rb['az_quad_pax'] ?? 0 }}" min="0">
-                                                            </div>
+                                                        <div class="p-2 border rounded bg-white h-100 d-flex flex-column justify-content-center">
+                                                            <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 mb-2 mx-auto">QUAD / SHARING</span>
+                                                            <div class="fw-bold fs-14 text-success">INCLUDED IN PACKAGE</div>
+                                                            <small class="text-muted mt-1">4–5 Persons per Room · PKR 0 Extra</small>
+                                                            <input type="hidden" name="room_breakdown[az_quad_pax]" id="az_quad_pax" value="{{ $rb['az_quad_pax'] ?? 0 }}">
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4">
-                                                        <div class="p-2 border rounded bg-white">
-                                                            <span class="badge bg-warning text-dark px-2 py-1 mb-1">TRIPLE</span>
-                                                            <div class="fw-bold fs-16 text-dark" id="disp_az_triple_pkr">0.00 PKR</div>
-                                                            <small class="text-muted d-block">Per Person <span id="disp_az_triple_usd">$ 0.00</span></small>
+                                                        <div class="p-2 border rounded bg-white h-100">
+                                                            <span class="badge bg-warning text-dark px-2 py-1 mb-1">TRIPLE BED UPGRADE</span>
+                                                            <div class="input-group input-group-sm mt-1">
+                                                                <span class="input-group-text">PKR</span>
+                                                                <input type="number" name="room_breakdown[az_triple_rate]" id="az_triple_rate" class="form-control text-center az-rate-input" value="{{ $rb['az_triple_rate'] ?? 0 }}" min="0" step="any" placeholder="Rate / Pax">
+                                                            </div>
+                                                            <small class="text-muted d-block mt-1" style="font-size:10.5px;">Extra / person (e.g. SAR 2,000 eq.)</small>
                                                             <div class="input-group input-group-sm mt-2">
                                                                 <span class="input-group-text">Pax</span>
                                                                 <input type="number" name="room_breakdown[az_triple_pax]" id="az_triple_pax" class="form-control text-center room-pax-input" value="{{ $rb['az_triple_pax'] ?? 0 }}" min="0">
                                                             </div>
+                                                            <small class="fw-bold text-primary d-block mt-1" id="disp_az_triple_sub">Subtotal: PKR 0</small>
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4">
-                                                        <div class="p-2 border rounded bg-white">
-                                                            <span class="badge bg-warning text-dark px-2 py-1 mb-1">DOUBLE</span>
-                                                            <div class="fw-bold fs-16 text-dark" id="disp_az_double_pkr">0.00 PKR</div>
-                                                            <small class="text-muted d-block">Per Person <span id="disp_az_double_usd">$ 0.00</span></small>
+                                                        <div class="p-2 border rounded bg-white h-100">
+                                                            <span class="badge bg-warning text-dark px-2 py-1 mb-1">DOUBLE BED UPGRADE</span>
+                                                            <div class="input-group input-group-sm mt-1">
+                                                                <span class="input-group-text">PKR</span>
+                                                                <input type="number" name="room_breakdown[az_double_rate]" id="az_double_rate" class="form-control text-center az-rate-input" value="{{ $rb['az_double_rate'] ?? 0 }}" min="0" step="any" placeholder="Rate / Pax">
+                                                            </div>
+                                                            <small class="text-muted d-block mt-1" style="font-size:10.5px;">Extra / person (e.g. SAR 3,500 eq.)</small>
                                                             <div class="input-group input-group-sm mt-2">
                                                                 <span class="input-group-text">Pax</span>
                                                                 <input type="number" name="room_breakdown[az_double_pax]" id="az_double_pax" class="form-control text-center room-pax-input" value="{{ $rb['az_double_pax'] ?? 0 }}" min="0">
                                                             </div>
+                                                            <small class="fw-bold text-primary d-block mt-1" id="disp_az_double_sub">Subtotal: PKR 0</small>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -1904,13 +1909,6 @@
                 document.getElementById('disp_a_triple_usd').textContent = '$ 0.00';
                 document.getElementById('disp_a_double_usd').textContent = '$ 0.00';
 
-                document.getElementById('disp_az_quad_pkr').textContent = '0.00 PKR';
-                document.getElementById('disp_az_triple_pkr').textContent = '0.00 PKR';
-                document.getElementById('disp_az_double_pkr').textContent = '0.00 PKR';
-                document.getElementById('disp_az_quad_usd').textContent = '$ 0.00';
-                document.getElementById('disp_az_triple_usd').textContent = '$ 0.00';
-                document.getElementById('disp_az_double_usd').textContent = '$ 0.00';
-
                 calculateMultiRoomCost();
                 return;
             }
@@ -1955,13 +1953,15 @@
             document.getElementById('disp_a_triple_usd').textContent = aTripleUsd > 0 ? ('$ ' + formatPkr(aTripleUsd) + '.') : '$ 0.00';
             document.getElementById('disp_a_double_usd').textContent = aDoubleUsd > 0 ? ('$ ' + formatPkr(aDoubleUsd) + '.') : '$ 0.00';
 
-            // Update Azizia displays
-            document.getElementById('disp_az_quad_pkr').textContent = azQuad > 0 ? (formatPkr(azQuad) + '. PKR') : '0.00 PKR';
-            document.getElementById('disp_az_triple_pkr').textContent = azTriple > 0 ? (formatPkr(azTriple) + '. PKR') : '0.00 PKR';
-            document.getElementById('disp_az_double_pkr').textContent = azDouble > 0 ? (formatPkr(azDouble) + '. PKR') : '0.00 PKR';
-            document.getElementById('disp_az_quad_usd').textContent = azQuadUsd > 0 ? ('Per Person $ ' + formatPkr(azQuadUsd)) : '$ 0.00';
-            document.getElementById('disp_az_triple_usd').textContent = azTripleUsd > 0 ? ('Per Person $ ' + formatPkr(azTripleUsd)) : '$ 0.00';
-            document.getElementById('disp_az_double_usd').textContent = azDoubleUsd > 0 ? ('Per Person $ ' + formatPkr(azDoubleUsd)) : '$ 0.00';
+            // Azizia Triple/Double upgrade rates are managed directly in Booking (prefill only if input is 0 and package has legacy value)
+            const azTripleRateEl = document.getElementById('az_triple_rate');
+            const azDoubleRateEl = document.getElementById('az_double_rate');
+            if (azTripleRateEl && !(parseFloat(azTripleRateEl.value) > 0) && azTriple > 0) {
+                azTripleRateEl.value = azTriple;
+            }
+            if (azDoubleRateEl && !(parseFloat(azDoubleRateEl.value) > 0) && azDouble > 0) {
+                azDoubleRateEl.value = azDouble;
+            }
 
             calculateMultiRoomCost();
         }
@@ -1975,22 +1975,33 @@
             const azt = parseInt(document.getElementById('az_triple_pax')?.value) || 0;
             const azd = parseInt(document.getElementById('az_double_pax')?.value) || 0;
 
+            const azTripleRate = parseFloat(document.getElementById('az_triple_rate')?.value) || 0;
+            const azDoubleRate = parseFloat(document.getElementById('az_double_rate')?.value) || 0;
+            const azTripleSub = azt * azTripleRate;
+            const azDoubleSub = azd * azDoubleRate;
+
+            const azTripleSubEl = document.getElementById('disp_az_triple_sub');
+            if (azTripleSubEl) azTripleSubEl.textContent = 'Subtotal: PKR ' + formatPkr(azTripleSub);
+            const azDoubleSubEl = document.getElementById('disp_az_double_sub');
+            if (azDoubleSubEl) azDoubleSubEl.textContent = 'Subtotal: PKR ' + formatPkr(azDoubleSub);
+
             const totalMainPax = aq + at + ad;
 
             const totalCost = (aq * currentPkgRates.a_quad)
                 + (at * currentPkgRates.a_triple)
                 + (ad * currentPkgRates.a_double)
-                + (azq * currentPkgRates.az_quad)
-                + (azt * currentPkgRates.az_triple)
-                + (azd * currentPkgRates.az_double);
+                + azTripleSub
+                + azDoubleSub;
 
             let parts = [];
             if (aq > 0) parts.push(`Maktab A Quad (${aq} × PKR ${formatPkr(currentPkgRates.a_quad)})`);
             if (at > 0) parts.push(`Maktab A Triple (${at} × PKR ${formatPkr(currentPkgRates.a_triple)})`);
             if (ad > 0) parts.push(`Maktab A Double (${ad} × PKR ${formatPkr(currentPkgRates.a_double)})`);
-            if (azq > 0 || azt > 0 || azd > 0) {
-                const azTotal = (azq * currentPkgRates.az_quad) + (azt * currentPkgRates.az_triple) + (azd * currentPkgRates.az_double);
-                parts.push(`Azizia Room Addon (PKR ${formatPkr(azTotal)})`);
+            if (azt > 0 && azTripleSub > 0) {
+                parts.push(`Azizia Triple Upgrade (${azt} × PKR ${formatPkr(azTripleRate)})`);
+            }
+            if (azd > 0 && azDoubleSub > 0) {
+                parts.push(`Azizia Double Upgrade (${azd} × PKR ${formatPkr(azDoubleRate)})`);
             }
 
             const breakdownText = parts.length > 0 ? parts.join(' + ') : 'No room sharing pax selected.';
@@ -2085,6 +2096,12 @@
         document.querySelectorAll('.room-pax-input').forEach(input => {
             input.addEventListener('input', function() {
                 trackRoomTypeFromInputId(this.id);
+                calculateMultiRoomCost();
+            });
+        });
+
+        document.querySelectorAll('.az-rate-input').forEach(input => {
+            input.addEventListener('input', function() {
                 calculateMultiRoomCost();
             });
         });

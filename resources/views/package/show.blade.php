@@ -322,14 +322,61 @@
             font-size: 15px;
             font-weight: 800;
             color: #1A1D1F;
-            margin-bottom: 3px;
+            margin: 0;
         }
 
         .price-usd {
             display: block;
-            font-size: 14px;
+            font-size: 14.5px;
             font-weight: 800;
-            color: #1A1D1F;
+            color: var(--maroon);
+            margin: 0;
+        }
+
+        .pricing-matrix td {
+            padding: 9.5px 10px;
+        }
+
+        .price-row-pkr td {
+            background: #FFFFFF;
+        }
+
+        .price-row-usd td {
+            background: #F6EFE2;
+        }
+
+        .pkg-label-cell {
+            text-align: center;
+        }
+
+        .pkg-main-label {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--ink);
+            line-height: 1.25;
+        }
+
+        .price-cur-tag {
+            display: inline-block;
+            margin-top: 3px;
+            padding: 1.5px 8px;
+            border-radius: 999px;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
+        .tag-pkr {
+            background: #EFEAE0;
+            color: var(--charcoal);
+            border: 1px solid rgba(197, 154, 63, 0.55);
+        }
+
+        .tag-usd {
+            background: var(--maroon);
+            color: #FFFFFF;
+            border: 1px solid var(--gold);
         }
 
         .air-ticket-note {
@@ -511,9 +558,21 @@
                 'd_pkr' => $package->maktab_a_double_pkr, 'd_usd' => $package->maktab_a_double_usd,
             ];
         }
+        // Extra Azizia Package row commented out as requested (code preserved safely)
+        /*
         if (($package->azizia_quad_pkr ?? 0) > 0 || ($package->azizia_triple_pkr ?? 0) > 0 || ($package->azizia_double_pkr ?? 0) > 0) {
             $priceSets[] = [
                 'label' => count($priceSets) ? 'Azizia Package' : 'Without Air Ticket',
+                'q_pkr' => $package->azizia_quad_pkr, 'q_usd' => $package->azizia_quad_usd,
+                't_pkr' => $package->azizia_triple_pkr, 't_usd' => $package->azizia_triple_usd,
+                'd_pkr' => $package->azizia_double_pkr, 'd_usd' => $package->azizia_double_usd,
+            ];
+        }
+        */
+        // Fallback: if Maktab A prices are empty, use Azizia prices in the main row (same pricing format)
+        if (empty($priceSets) && (($package->azizia_quad_pkr ?? 0) > 0 || ($package->azizia_triple_pkr ?? 0) > 0 || ($package->azizia_double_pkr ?? 0) > 0)) {
+            $priceSets[] = [
+                'label' => 'Without Air Ticket',
                 'q_pkr' => $package->azizia_quad_pkr, 'q_usd' => $package->azizia_quad_usd,
                 't_pkr' => $package->azizia_triple_pkr, 't_usd' => $package->azizia_triple_usd,
                 'd_pkr' => $package->azizia_double_pkr, 'd_usd' => $package->azizia_double_usd,
@@ -643,8 +702,8 @@
                 <span>{{ strtoupper($maktabCategory) }}</span>
             </div>
 
-            <!-- 5. Pricing Matrix Table -->
-            <table class="brochure-table">
+            <!-- 5. Pricing Matrix Table (Separate PKR & USD Rows) -->
+            <table class="brochure-table pricing-matrix">
                 <thead>
                     <tr>
                         <th style="width:28%;">Package</th>
@@ -655,21 +714,43 @@
                 </thead>
                 <tbody>
                     @foreach ($priceSets as $ps)
-                        <tr>
-                            <td style="font-size:13px;">{{ $ps['label'] }}</td>
+                        @php
+                            $hasUsd = ($ps['q_usd'] ?? 0) > 0 || ($ps['t_usd'] ?? 0) > 0 || ($ps['d_usd'] ?? 0) > 0;
+                        @endphp
+                        <!-- Prices in PKR Row -->
+                        <tr class="price-row-pkr">
+                            <td class="pkg-label-cell">
+                                <div class="pkg-main-label">{{ $ps['label'] }}</div>
+                                <span class="price-cur-tag tag-pkr">Prices in PKR</span>
+                            </td>
                             <td>
                                 <span class="price-pkr">{{ $ps['q_pkr'] ? 'Rs. ' . number_format($ps['q_pkr']) . '/-' : '—' }}</span>
-                                @if ($ps['q_usd'])<span class="price-usd">${{ number_format($ps['q_usd']) }}/-</span>@endif
                             </td>
                             <td>
                                 <span class="price-pkr">{{ $ps['t_pkr'] ? 'Rs. ' . number_format($ps['t_pkr']) . '/-' : '—' }}</span>
-                                @if ($ps['t_usd'])<span class="price-usd">${{ number_format($ps['t_usd']) }}/-</span>@endif
                             </td>
                             <td>
                                 <span class="price-pkr">{{ $ps['d_pkr'] ? 'Rs. ' . number_format($ps['d_pkr']) . '/-' : '—' }}</span>
-                                @if ($ps['d_usd'])<span class="price-usd">${{ number_format($ps['d_usd']) }}/-</span>@endif
                             </td>
                         </tr>
+                        <!-- Prices in USD Row (Separate Row & Boxes) -->
+                        @if ($hasUsd)
+                        <tr class="price-row-usd">
+                            <td class="pkg-label-cell">
+                                <div class="pkg-main-label">{{ $ps['label'] }}</div>
+                                <span class="price-cur-tag tag-usd">Prices in USD</span>
+                            </td>
+                            <td>
+                                <span class="price-usd">{{ ($ps['q_usd'] ?? 0) > 0 ? '$' . number_format($ps['q_usd']) . '/-' : '—' }}</span>
+                            </td>
+                            <td>
+                                <span class="price-usd">{{ ($ps['t_usd'] ?? 0) > 0 ? '$' . number_format($ps['t_usd']) . '/-' : '—' }}</span>
+                            </td>
+                            <td>
+                                <span class="price-usd">{{ ($ps['d_usd'] ?? 0) > 0 ? '$' . number_format($ps['d_usd']) . '/-' : '—' }}</span>
+                            </td>
+                        </tr>
+                        @endif
                     @endforeach
                 </tbody>
             </table>
@@ -698,7 +779,21 @@
                             $stayText = $acc->package_a_hotel ?: ($acc->package_b_hotel ?: ($acc->camp ?: 'TBA'));
                             $starsNum = is_numeric($acc->package_a_saudi_star_rating) ? (int) $acc->package_a_saudi_star_rating : 0;
                             $boardText = $acc->package_a_food_package ?: ($acc->food_package ?: 'Half Board');
-                            $durDays = $acc->days ? $acc->days . ' Days' : ($acc->nights ? $acc->nights . ' Nights' : '—');
+                            $durDays = '—';
+                            if (!empty($acc->days)) {
+                                $durDays = $acc->days . ' ' . ((int) $acc->days === 1 ? 'Day' : 'Days');
+                            } elseif (!empty($acc->nights)) {
+                                $durDays = $acc->nights . ' ' . ((int) $acc->nights === 1 ? 'Night' : 'Nights');
+                            } elseif ($acc->check_in && $acc->check_out) {
+                                $diff = (int) round(abs(\Carbon\Carbon::parse($acc->check_in)->startOfDay()->diffInDays(\Carbon\Carbon::parse($acc->check_out)->startOfDay())));
+                                $placeLow = strtolower($acc->place ?? '');
+                                if (str_contains($placeLow, 'hajj') || str_contains($placeLow, 'mina') || str_contains($placeLow, 'arafat')) {
+                                    $diff += 1;
+                                }
+                                if ($diff > 0) {
+                                    $durDays = $diff . ' ' . ($diff === 1 ? 'Day' : 'Days');
+                                }
+                            }
                         @endphp
                         <tr>
                             <td>{{ $dateRange }}</td>

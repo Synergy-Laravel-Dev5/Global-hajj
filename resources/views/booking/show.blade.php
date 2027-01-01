@@ -5,12 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Booking — {{ $booking->client->name ?? 'N/A' }} | Global Hajj & Umrah Services</title>
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Cinzel:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Cinzel:wght@600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/MaterialDesign-Webfont/7.2.96/css/materialdesignicons.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
     <style>
         *,
@@ -22,30 +23,63 @@
         }
 
         :root {
-            --navy-dark: #070e19;
-            --navy: #0f1e36;
-            --navy-light: #1e3a5f;
-            --gold: #c9a84c;
-            --gold-light: #fef08a;
-            --gold-dark: #8c6819;
-            --green: #10b981;
-            --green-dark: #059669;
-            --red: #ef4444;
-            --red-dark: #dc2626;
-            --bg-page: #f8fafc;
+            --emerald-deep: #021a08;
+            --emerald-dark: #042d0f;
+            --emerald: #063b14;
+            --emerald-mid: #0b5d22;
+            --emerald-light: #138034;
+            --emerald-soft: #eef5f0;
+            --gold-deep: #8c6306;
+            --gold: #c99714;
+            --gold-bright: #e5b83b;
+            --gold-light: #f9e8b3;
+            --gold-soft: #fcf6e1;
+            --red: #dc2626;
+            --red-dark: #991b1b;
+            --bg-page: #f2f5f2;
+            --pearl: #faf8f2;
             --card-bg: #ffffff;
-            --border-color: #e2e8f0;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
+            --border-color: #dce4de;
+            --border-gold: rgba(201, 151, 20, 0.35);
+            --text-main: #06210e;
+            --text-muted: #526658;
+            --shadow-sm: 0 2px 8px rgba(4, 45, 15, 0.05);
+            --shadow-md: 0 8px 24px rgba(4, 45, 15, 0.08);
+            --shadow-lg: 0 16px 38px rgba(2, 26, 8, 0.14);
         }
 
         body {
-            background-color: var(--bg-page);
+            background:
+                radial-gradient(circle at 12% 0%, rgba(201, 151, 20, 0.06) 0%, transparent 32%),
+                radial-gradient(circle at 90% 10%, rgba(11, 93, 34, 0.06) 0%, transparent 36%),
+                var(--bg-page);
             color: var(--text-main);
             font-family: 'Plus Jakarta Sans', sans-serif;
             font-size: 13.5px;
             line-height: 1.5;
             min-height: 100vh;
+        }
+
+        /* Lightweight utility classes (standalone view without Bootstrap) */
+        .d-flex { display: flex; }
+        .d-inline { display: inline; }
+        .align-items-center { align-items: center; }
+        .flex-column { flex-direction: column; }
+        .gap-1 { gap: 4px; }
+        .gap-2 { gap: 8px; }
+        .me-1 { margin-right: 4px; }
+        .ms-1 { margin-left: 4px; }
+        .small { font-size: 11px; }
+        .text-muted { color: var(--text-muted); }
+        .text-danger { color: var(--red); }
+        .text-success { color: var(--emerald-light); }
+        .text-emerald { color: var(--emerald-mid); }
+        .text-gold { color: var(--gold-deep); }
+
+        @keyframes subtleShimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
 
         /* ══════════════════════════════════════
@@ -56,165 +90,289 @@
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
             }
-
-            .no-print {
-                display: none !important;
-            }
-
-            .costing-section.costing-hidden {
-                display: none !important;
-            }
-
-            body {
-                background: #ffffff !important;
-                padding: 0 !important;
-            }
-
-            .main-body {
-                padding: 10px 15px !important;
-                max-width: 100% !important;
-            }
-
-            @page {
-                size: A4 portrait;
-                margin: 8mm 8mm;
-            }
+            .no-print { display: none !important; }
+            .costing-section.costing-hidden { display: none !important; }
+            body { background: #ffffff !important; padding: 0 !important; }
+            .main-body { padding: 10px 14px !important; max-width: 100% !important; }
+            .stats-wrapper { margin-top: 12px !important; }
+            @page { size: A4 portrait; margin: 8mm 8mm; }
         }
 
         /* ══════════════════════════════════════
            TOP NAVIGATION & ACTION BAR
         ══════════════════════════════════════ */
         .top-action-bar {
-            background: #ffffff;
-            border-bottom: 1px solid var(--border-color);
-            padding: 12px 32px;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            border-bottom: 1.5px solid var(--border-gold);
+            padding: 10px 28px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
+            gap: 14px;
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            box-shadow: 0 4px 20px rgba(4, 45, 15, 0.07);
         }
 
         .bar-brand {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .bar-logo-wrap {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            padding: 3px;
+            background: radial-gradient(circle at 50% 40%, #ffffff 70%, #f5eed9 100%);
+            border: 1.5px solid var(--gold);
+            box-shadow: 0 3px 10px rgba(4, 45, 15, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
 
         .bar-logo-img {
-            height: 44px;
-            width: auto;
+            width: 100%;
+            height: 100%;
             object-fit: contain;
+            display: block;
         }
 
         .bar-brand-text h2 {
             font-family: 'Cinzel', serif;
-            font-size: 16px;
+            font-size: 14.5px;
             font-weight: 800;
-            color: var(--navy);
-            letter-spacing: 0.5px;
-            line-height: 1.1;
+            color: var(--emerald-dark);
+            letter-spacing: 0.4px;
+            line-height: 1.15;
+            white-space: nowrap;
         }
 
         .bar-brand-text p {
-            font-size: 11px;
-            color: var(--text-muted);
-            font-weight: 600;
+            font-size: 10.5px;
+            color: var(--gold-deep);
+            font-weight: 700;
+            letter-spacing: 0.35px;
+            text-transform: uppercase;
+            white-space: nowrap;
         }
 
         .bar-btn-group {
             display: flex;
             align-items: center;
-            gap: 8px;
+            justify-content: flex-end;
+            gap: 7px;
             flex-wrap: wrap;
         }
 
         .action-btn {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 8.5px 16px;
-            border-radius: 8px;
-            font-size: 12px;
+            gap: 5.5px;
+            padding: 7.5px 12.5px;
+            border-radius: 9px;
+            font-size: 11.5px;
             font-weight: 800;
             text-decoration: none;
             cursor: pointer;
             border: 1px solid transparent;
-            transition: all 0.18s ease;
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
             white-space: nowrap;
+            font-family: inherit;
+        }
+
+        .action-btn i {
+            font-size: 14.5px;
+            line-height: 1;
         }
 
         .btn-gold-luxury {
-            background: linear-gradient(135deg, #c9a84c 0%, #a67c1e 100%);
-            color: #091322;
-            border: 1px solid #fef08a;
-            box-shadow: 0 3px 12px rgba(201, 168, 76, 0.35);
+            background: linear-gradient(120deg, #b8840a 0%, #e9be45 50%, #b8840a 100%);
+            background-size: 200% 100%;
+            color: #031c0a;
+            border: 1px solid #fff2be;
+            box-shadow: 0 4px 14px rgba(201, 151, 20, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.65);
         }
 
         .btn-gold-luxury:hover {
-            filter: brightness(1.1);
-            transform: translateY(-1px);
-            color: #091322;
+            animation: subtleShimmer 2s ease infinite;
+            transform: translateY(-1.5px);
+            box-shadow: 0 6px 18px rgba(201, 151, 20, 0.48);
+            color: #021406;
         }
 
-        .btn-navy-outline {
+        .btn-emerald-outline {
             background: #ffffff;
-            color: var(--navy);
-            border-color: #cbd5e1;
+            color: var(--emerald-dark);
+            border-color: #c7d9cc;
+            box-shadow: 0 1px 3px rgba(4, 45, 15, 0.04);
         }
 
-        .btn-navy-outline:hover {
-            background: #f1f5f9;
-            border-color: var(--navy);
-            color: var(--navy);
+        .btn-emerald-outline:hover {
+            background: var(--emerald-soft);
+            border-color: var(--emerald-mid);
+            color: var(--emerald-dark);
+            transform: translateY(-1px);
         }
 
         .btn-secondary-outline {
-            background: #ffffff;
+            background: var(--pearl);
             color: var(--text-muted);
-            border-color: #e2e8f0;
+            border-color: #dde3de;
         }
 
         .btn-secondary-outline:hover {
-            background: #f8fafc;
-            color: var(--text-main);
-            border-color: #cbd5e1;
+            background: #ffffff;
+            color: var(--emerald-dark);
+            border-color: var(--gold);
+            transform: translateY(-1px);
+        }
+
+        .btn-pdf-export {
+            background: linear-gradient(135deg, #042d0f 0%, #0b5d22 100%);
+            color: var(--gold-light);
+            border-color: var(--gold);
+            box-shadow: 0 3px 10px rgba(4, 45, 15, 0.22);
+        }
+
+        .btn-pdf-export:hover:not(:disabled) {
+            filter: brightness(1.12);
+            transform: translateY(-1px);
+            color: #ffffff;
+        }
+
+        .btn-pdf-export:disabled {
+            opacity: 0.72;
+            cursor: wait;
+        }
+
+        /* Export Toast */
+        .export-toast {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            z-index: 99999;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        }
+        .export-toast.show { display: inline-flex; }
+        .export-toast.ok { background: #042d0f; color: #f9e8b3; border: 1.5px solid #c99714; }
+        .export-toast.err { background: #991b1b; color: #ffffff; border: 1.5px solid #fca5a5; }
+
+        /* Safe PDF Export Overrides */
+        .pdf-export-stage {
+            position: fixed;
+            left: -9999px;
+            top: 0;
+            width: 1160px;
+            background: #f2f5f2;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .pdf-export-stage .hero-banner::before,
+        .pdf-export-stage .hero-banner::after {
+            display: none !important;
+        }
+        .pdf-export-stage .hero-banner {
+            background: linear-gradient(135deg, #021a08 0%, #063b14 55%, #0b5d22 100%) !important;
+        }
+        .pdf-export-stage .section-header-title::after {
+            height: 1.5px !important;
+            background: #d4b04a !important;
+            background-image: none !important;
+            opacity: 0.55 !important;
+        }
+        .pdf-export-stage .connector-line {
+            height: 2px !important;
+            background: #c99714 !important;
+            background-image: none !important;
+        }
+        .pdf-export-stage .progress-fill {
+            background: #0b5d22 !important;
+            background-image: none !important;
+        }
+        .pdf-export-stage .hero-voucher-seal {
+            backdrop-filter: none !important;
+            background: #053011 !important;
+        }
+        .pdf-export-stage .stats-panel,
+        .pdf-export-stage .content-card,
+        .pdf-export-stage .hotel-stay-card {
+            box-shadow: 0 2px 8px rgba(4, 45, 15, 0.08) !important;
+        }
+        .pdf-export-stage .card-top {
+            background: linear-gradient(90deg, #042d0f 0%, #0b5d22 100%) !important;
+        }
+        .pdf-export-stage .client-avatar-ring {
+            background: #c99714 !important;
         }
 
         /* ══════════════════════════════════════
-           HERO BANNER
+           ROYAL EMERALD HERO BANNER
         ══════════════════════════════════════ */
         .hero-banner {
-            background: linear-gradient(135deg, #070e19 0%, #0f1e36 60%, #172b4d 100%);
+            background:
+                radial-gradient(ellipse at 18% 0%, rgba(229, 184, 59, 0.2) 0%, transparent 45%),
+                radial-gradient(ellipse at 85% 20%, rgba(19, 128, 52, 0.42) 0%, transparent 50%),
+                linear-gradient(135deg, #021a08 0%, #063b14 52%, #0b5d22 100%);
             color: #ffffff;
-            padding: 28px 32px 30px;
+            padding: 26px 28px 54px;
             position: relative;
             overflow: hidden;
-            border-bottom: 3.5px solid var(--gold);
+            border-bottom: 3px solid var(--gold-bright);
+        }
+
+        /* Subtle Islamic diamond lattice overlay */
+        .hero-banner::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(45deg, rgba(249, 232, 179, 0.04) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(249, 232, 179, 0.04) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, rgba(249, 232, 179, 0.04) 75%),
+                linear-gradient(-45deg, transparent 75%, rgba(249, 232, 179, 0.04) 75%);
+            background-size: 36px 36px;
+            background-position: 0 0, 0 18px, 18px -18px, -18px 0;
+            pointer-events: none;
+            opacity: 0.7;
         }
 
         .hero-banner::after {
             content: "";
             position: absolute;
-            right: -30px;
-            top: -40px;
-            width: 260px;
-            height: 260px;
-            background: radial-gradient(circle, rgba(201, 168, 76, 0.18) 0%, transparent 70%);
+            right: -60px;
+            bottom: -70px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(229, 184, 59, 0.2) 0%, transparent 68%);
             border-radius: 50%;
             pointer-events: none;
+        }
+
+        .hero-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
         }
 
         .hero-flex {
             display: flex;
             justify-content: space-between;
-            align-items: flex-end;
-            position: relative;
-            z-index: 2;
+            align-items: center;
             flex-wrap: wrap;
             gap: 20px;
         }
@@ -222,134 +380,275 @@
         .hero-client {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 18px;
+        }
+
+        .client-avatar-ring {
+            width: 72px;
+            height: 72px;
+            padding: 3px;
+            border-radius: 20px;
+            background: linear-gradient(150deg, #fff3c4 0%, #c99714 48%, #0e6f2a 100%);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36), 0 0 20px rgba(229, 184, 59, 0.22);
+            flex-shrink: 0;
         }
 
         .client-avatar {
-            width: 66px;
-            height: 66px;
-            border-radius: 16px;
-            background: linear-gradient(135deg, var(--gold), #7a5c18);
-            color: #ffffff;
+            width: 100%;
+            height: 100%;
+            border-radius: 17px;
+            background: linear-gradient(145deg, #063b14 0%, #03210b 100%);
+            color: var(--gold-light);
             display: flex;
             align-items: center;
             justify-content: center;
             font-family: 'Cinzel', serif;
-            font-size: 30px;
+            font-size: 31px;
+            font-weight: 900;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(249, 232, 179, 0.3);
+        }
+
+        .client-kicker {
+            font-size: 9.5px;
             font-weight: 800;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-            flex-shrink: 0;
-            border: 2px solid rgba(255, 255, 255, 0.25);
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            opacity: 0.9;
+            margin-bottom: 3px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .client-info h1 {
-            font-size: 24px;
-            font-weight: 800;
+            font-family: 'Cinzel', serif;
+            font-size: 25px;
+            font-weight: 900;
             line-height: 1.15;
-            margin-bottom: 4px;
-            letter-spacing: -0.2px;
+            margin-bottom: 5px;
+            letter-spacing: 0.3px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
         }
 
         .client-subtitle {
             font-size: 12px;
-            color: #94a3b8;
-            margin-bottom: 8px;
+            color: #d7e6dc;
+            margin-bottom: 10px;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 9px;
             flex-wrap: wrap;
+        }
+
+        .client-subtitle i {
+            color: var(--gold-bright);
+        }
+
+        .client-subtitle .sub-dot {
+            color: rgba(249, 232, 179, 0.45);
         }
 
         .pill-badge {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
-            padding: 3px 10px;
-            border-radius: 20px;
-            font-size: 10.5px;
-            font-weight: 700;
+            gap: 4.5px;
+            padding: 3.5px 10.5px;
+            border-radius: 999px;
+            font-size: 10.2px;
+            font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.3px;
+            letter-spacing: 0.35px;
+            white-space: nowrap;
         }
 
         .badge-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px;
+            gap: 7px;
+        }
+
+        /* Hero Right Quick Voucher Seal */
+        .hero-voucher-seal {
+            background: rgba(2, 26, 8, 0.45);
+            border: 1px solid rgba(249, 232, 179, 0.38);
+            border-radius: 14px;
+            padding: 12px 18px;
+            text-align: center;
+            min-width: 142px;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+        }
+
+        .hero-voucher-label {
+            font-size: 9px;
+            font-weight: 800;
+            color: #c7ddce;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+        }
+
+        .hero-voucher-num {
+            font-family: 'Cinzel', serif;
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--gold-light);
+            line-height: 1.2;
+            margin: 2px 0;
+        }
+
+        .hero-voucher-sub {
+            font-size: 10px;
+            font-weight: 700;
+            color: #a7f3d0;
+            letter-spacing: 0.4px;
         }
 
         /* ══════════════════════════════════════
-           QUICK KPI STATS STRIP
+           FLOATING KPI STATS STRIP
         ══════════════════════════════════════ */
-        .stats-grid {
+        .stats-wrapper {
+            max-width: 1400px;
+            margin: -34px auto 0;
+            padding: 0 28px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .stats-panel {
             background: #ffffff;
-            border-bottom: 1px solid var(--border-color);
+            border-radius: 16px;
+            border: 1px solid var(--border-gold);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+
+        .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+            grid-template-columns: repeat(5, 1fr);
+        }
+
+        @media (max-width: 1050px) {
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            }
         }
 
         .stat-card {
-            padding: 16px 22px;
-            border-right: 1px solid var(--border-color);
+            padding: 15px 16px 13px;
+            border-right: 1px solid #e9efe9;
             display: flex;
-            flex-direction: column;
-            justify-content: center;
+            align-items: center;
+            gap: 11px;
+            min-width: 0;
+            position: relative;
+            transition: background 0.2s ease;
+        }
+
+        .stat-card:hover {
+            background: var(--pearl);
         }
 
         .stat-card:last-child {
             border-right: none;
         }
 
+        .stat-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .si-emerald { background: linear-gradient(135deg, #e7f4eb 0%, #d2ebd9 100%); color: var(--emerald); border: 1px solid #b8d8c2; }
+        .si-success { background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); color: #15803d; border: 1px solid #86efac; }
+        .si-danger  { background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%); color: #b91c1c; border: 1px solid #fecaca; }
+        .si-gold    { background: linear-gradient(135deg, #fcf4d9 0%, #f5e2a3 100%); color: #8c6306; border: 1px solid #e3c25e; }
+
+        .stat-body {
+            min-width: 0;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
         .stat-title {
-            font-size: 10px;
-            font-weight: 700;
+            display: block;
+            font-size: 9.5px;
+            font-weight: 800;
             color: var(--text-muted);
             text-transform: uppercase;
-            letter-spacing: 0.8px;
+            letter-spacing: 0.7px;
             margin-bottom: 2px;
+            white-space: nowrap;
         }
 
         .stat-num {
-            font-size: 21px;
-            font-weight: 800;
-            line-height: 1.15;
+            display: block;
+            font-size: 16.8px;
+            font-weight: 900;
+            line-height: 1.18;
+            letter-spacing: -0.2px;
+            white-space: nowrap;
         }
 
         .stat-sub {
+            display: block;
             font-size: 10.5px;
             color: var(--text-muted);
+            font-weight: 600;
             margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         /* Progress Bar */
         .progress-container {
-            background: #ffffff;
-            border-bottom: 1px solid var(--border-color);
-            padding: 10px 32px;
+            background: linear-gradient(180deg, #fafbf9 0%, #f2f6f3 100%);
+            border-top: 1px solid #e6ede8;
+            padding: 10px 22px 12px;
         }
 
         .progress-header {
             display: flex;
             justify-content: space-between;
+            align-items: center;
             font-size: 11px;
-            font-weight: 700;
+            font-weight: 800;
             color: var(--text-muted);
-            margin-bottom: 5px;
+            margin-bottom: 6px;
+        }
+
+        .progress-pct-pill {
+            background: var(--emerald-dark);
+            color: var(--gold-light);
+            border: 1px solid var(--gold);
+            font-size: 10px;
+            font-weight: 800;
+            padding: 1.5px 9px;
+            border-radius: 999px;
         }
 
         .progress-track {
-            height: 7px;
-            background: #e2e8f0;
-            border-radius: 10px;
+            height: 8px;
+            background: #dde6df;
+            border-radius: 999px;
             overflow: hidden;
+            box-shadow: inset 0 1px 2px rgba(4, 45, 15, 0.12);
         }
 
         .progress-fill {
             height: 100%;
-            border-radius: 10px;
-            background: linear-gradient(90deg, var(--gold) 0%, var(--green) 100%);
-            transition: width 0.4s ease;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--gold) 0%, var(--emerald-mid) 65%, var(--emerald-light) 100%);
+            transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 0 8px rgba(19, 128, 52, 0.35);
         }
 
         /* ══════════════════════════════════════
@@ -358,26 +657,31 @@
         .main-body {
             max-width: 1400px;
             margin: 0 auto;
-            padding: 24px 32px 60px;
+            padding: 20px 28px 60px;
         }
 
         .section-header-title {
             font-size: 11px;
-            font-weight: 800;
-            color: var(--navy);
+            font-weight: 900;
+            color: var(--emerald-dark);
             text-transform: uppercase;
-            letter-spacing: 1.2px;
-            margin: 22px 0 12px;
+            letter-spacing: 1.25px;
+            margin: 24px 0 12px;
             display: flex;
             align-items: center;
             gap: 10px;
+        }
+
+        .section-header-title i {
+            font-size: 16px;
+            color: var(--gold-deep);
         }
 
         .section-header-title::after {
             content: "";
             flex: 1;
             height: 1px;
-            background: #e2e8f0;
+            background: linear-gradient(90deg, rgba(201, 151, 20, 0.45), rgba(6, 59, 20, 0.08));
         }
 
         .grid-2col {
@@ -388,35 +692,35 @@
         }
 
         @media (max-width: 900px) {
-            .grid-2col {
-                grid-template-columns: 1fr;
-            }
+            .grid-2col { grid-template-columns: 1fr; }
         }
 
         /* ══════════════════════════════════════
-           CARD STYLES
+           CONTENT CARDS
         ══════════════════════════════════════ */
         .content-card {
-            background: #ffffff;
+            background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 14px;
+            border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+            box-shadow: var(--shadow-md);
             margin-bottom: 18px;
         }
 
         .card-top {
-            padding: 12px 20px;
-            background: #f8fafc;
-            border-bottom: 1px solid var(--border-color);
+            padding: 13px 20px;
+            background: linear-gradient(90deg, #042d0f 0%, #0b5d22 72%, #074418 100%);
+            border-bottom: 2px solid var(--gold);
             font-size: 11.5px;
             font-weight: 800;
-            color: var(--navy);
+            color: #ffffff;
             text-transform: uppercase;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.65px;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
         }
 
         .card-top .title-flex {
@@ -425,13 +729,20 @@
             gap: 8px;
         }
 
+        .card-top .title-flex i {
+            color: var(--gold-light);
+            font-size: 17px;
+        }
+
         .count-pill {
-            background: #e2e8f0;
-            color: var(--navy);
+            background: rgba(2, 26, 8, 0.5);
+            color: var(--gold-light);
+            border: 1px solid rgba(249, 232, 179, 0.4);
             font-size: 10.5px;
             font-weight: 800;
-            padding: 2px 8px;
-            border-radius: 12px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
         }
 
         /* Key-Value Tables */
@@ -441,7 +752,12 @@
         }
 
         .table-kv tr {
-            border-bottom: 1px solid #f1f5f9;
+            border-bottom: 1px solid #eff3ef;
+            transition: background 0.15s ease;
+        }
+
+        .table-kv tr:hover {
+            background: #fafbf9;
         }
 
         .table-kv tr:last-child {
@@ -449,14 +765,14 @@
         }
 
         .table-kv td {
-            padding: 9.5px 20px;
+            padding: 10px 20px;
             font-size: 12.5px;
         }
 
         .table-kv td:first-child {
-            width: 38%;
+            width: 39%;
             color: var(--text-muted);
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .table-kv td:last-child {
@@ -466,9 +782,9 @@
 
         /* Visual Flight Route */
         .flight-route-box {
-            background: #f8fafc;
+            background: linear-gradient(135deg, #f8faf6 0%, #eef5ef 100%);
             border-bottom: 1px solid var(--border-color);
-            padding: 16px 20px;
+            padding: 18px 22px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -484,17 +800,18 @@
         }
 
         .flight-code {
-            font-size: 18px;
+            font-family: 'Cinzel', serif;
+            font-size: 19px;
             font-weight: 900;
-            color: var(--navy);
+            color: var(--emerald-dark);
             line-height: 1.1;
         }
 
         .flight-datetime {
             font-size: 11px;
             color: var(--text-muted);
-            font-weight: 600;
-            margin-top: 2px;
+            font-weight: 700;
+            margin-top: 3px;
         }
 
         .flight-connector {
@@ -502,15 +819,16 @@
             flex-direction: column;
             align-items: center;
             flex: 1;
-            padding: 0 16px;
+            padding: 0 18px;
         }
 
         .connector-line {
             width: 100%;
             height: 2px;
-            background: linear-gradient(90deg, #cbd5e1, var(--gold), #cbd5e1);
+            background: linear-gradient(90deg, rgba(6, 59, 20, 0.25), var(--gold), rgba(6, 59, 20, 0.25));
             position: relative;
-            margin: 6px 0;
+            margin: 5px 0;
+            border-radius: 2px;
         }
 
         /* ══════════════════════════════════════
@@ -526,24 +844,31 @@
         .hotel-stay-card {
             background: #ffffff;
             border: 1px solid var(--border-color);
-            border-radius: 14px;
+            border-radius: 16px;
             padding: 18px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            box-shadow: var(--shadow-md);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             position: relative;
-            border-top: 4px solid var(--navy);
+            border-top: 4px solid var(--emerald);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
         }
 
-        .hotel-stay-card.card-makkah { border-top-color: #d97706; }
-        .hotel-stay-card.card-azizia { border-top-color: #0284c7; }
-        .hotel-stay-card.card-madinah { border-top-color: #16a34a; }
+        .hotel-stay-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 30px rgba(4, 45, 15, 0.12);
+        }
+
+        .hotel-stay-card.card-makkah { border-top-color: #c99714; }
+        .hotel-stay-card.card-azizia { border-top-color: #8c6306; }
+        .hotel-stay-card.card-madinah { border-top-color: #0b5d22; }
 
         .hotel-card-header {
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
+            align-items: center;
+            gap: 8px;
             margin-bottom: 12px;
         }
 
@@ -551,21 +876,33 @@
             font-size: 10px;
             font-weight: 800;
             text-transform: uppercase;
-            padding: 2.5px 8px;
-            border-radius: 6px;
+            padding: 3.5px 10px;
+            border-radius: 999px;
             display: inline-flex;
             align-items: center;
-            gap: 4px;
+            gap: 5px;
+            letter-spacing: 0.3px;
         }
 
-        .pill-makkah { background: #fef3c7; color: #92400e; }
-        .pill-azizia { background: #e0f2fe; color: #0284c7; }
-        .pill-madinah { background: #dcfce7; color: #166534; }
+        .pill-makkah { background: #fdf3cf; color: #755302; border: 1px solid #e0be59; }
+        .pill-azizia { background: #f5f0e1; color: #5c4308; border: 1px solid #d4be80; }
+        .pill-madinah { background: #e3f4e8; color: #063b14; border: 1px solid #9fd0ad; }
+
+        .hotel-room-chip {
+            background: linear-gradient(135deg, #042d0f 0%, #0b5d22 100%);
+            color: var(--gold-light);
+            border: 1px solid var(--gold);
+            font-weight: 800;
+            padding: 2.5px 9px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            white-space: nowrap;
+        }
 
         .hotel-card-title {
-            font-size: 15px;
+            font-size: 15.5px;
             font-weight: 800;
-            color: var(--navy);
+            color: var(--emerald-dark);
             margin-bottom: 6px;
             line-height: 1.25;
         }
@@ -573,12 +910,12 @@
         .hotel-specs-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 8px 12px;
+            gap: 10px 12px;
             margin: 12px 0 14px;
-            background: #f8fafc;
-            padding: 10px 12px;
-            border-radius: 8px;
-            border: 1px solid #f1f5f9;
+            background: var(--pearl);
+            padding: 11px 13px;
+            border-radius: 10px;
+            border: 1px solid #e6e3d8;
         }
 
         .hotel-spec-item {
@@ -590,14 +927,15 @@
             font-size: 9.5px;
             color: var(--text-muted);
             text-transform: uppercase;
-            font-weight: 700;
+            font-weight: 800;
+            letter-spacing: 0.35px;
             margin-bottom: 1px;
         }
 
         .hotel-spec-val {
             font-size: 12px;
             font-weight: 800;
-            color: var(--navy);
+            color: var(--emerald-dark);
         }
 
         .btn-maps-link {
@@ -605,21 +943,21 @@
             align-items: center;
             justify-content: center;
             gap: 6px;
-            background: #ffffff;
-            color: #0284c7;
-            border: 1px solid #bae6fd;
-            padding: 7px 12px;
-            border-radius: 8px;
+            background: var(--emerald-soft);
+            color: var(--emerald-dark);
+            border: 1px solid #bdd6c5;
+            padding: 8px 12px;
+            border-radius: 9px;
             font-size: 11.5px;
-            font-weight: 700;
+            font-weight: 800;
             text-decoration: none;
-            transition: all 0.15s;
+            transition: all 0.18s ease;
         }
 
         .btn-maps-link:hover {
-            background: #0284c7;
-            color: #ffffff;
-            border-color: #0284c7;
+            background: linear-gradient(135deg, #042d0f 0%, #0b5d22 100%);
+            color: var(--gold-light);
+            border-color: var(--gold);
         }
 
         /* ══════════════════════════════════════
@@ -631,22 +969,22 @@
         }
 
         .table-modern thead th {
-            background: #f8fafc;
-            color: var(--text-muted);
-            font-size: 10.5px;
+            background: #f3f6f3;
+            color: var(--emerald-dark);
+            font-size: 10.2px;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.6px;
-            padding: 11px 14px;
-            border-bottom: 1px solid var(--border-color);
+            letter-spacing: 0.65px;
+            padding: 11.5px 14px;
+            border-bottom: 1.5px solid #d9e4dc;
             text-align: left;
             white-space: nowrap;
         }
 
         .table-modern tbody td {
-            padding: 12px 14px;
+            padding: 13px 14px;
             font-size: 12.5px;
-            border-bottom: 1px solid #f1f5f9;
+            border-bottom: 1px solid #eff3ef;
             vertical-align: middle;
         }
 
@@ -654,75 +992,182 @@
             border-bottom: none;
         }
 
+        .table-modern tbody tr {
+            transition: background 0.15s ease;
+        }
+
         .table-modern tbody tr:hover {
-            background: #fafbfc;
+            background: #f9fbf8;
         }
 
         /* Photo Avatars */
         .person-photo-circle {
-            width: 38px;
-            height: 38px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             object-fit: cover;
             border: 2px solid var(--gold);
             display: block;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            box-shadow: 0 3px 8px rgba(4, 45, 15, 0.16);
         }
 
         .person-initial-circle {
-            width: 38px;
-            height: 38px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
-            background: #e2e8f0;
-            color: var(--navy);
+            background: linear-gradient(145deg, #063b14 0%, #0d6627 100%);
+            color: var(--gold-light);
             display: flex;
             align-items: center;
             justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-weight: 900;
+            font-size: 15px;
+            border: 2px solid var(--gold);
+            box-shadow: 0 3px 8px rgba(4, 45, 15, 0.18);
+        }
+
+        /* Matching ID chips */
+        .chip-hajj {
+            background: linear-gradient(135deg, #042d0f 0%, #0d6627 100%);
+            color: var(--gold-light);
+            border: 1px solid var(--gold);
+            font-size: 10px;
             font-weight: 800;
-            font-size: 14px;
-            border: 1.5px solid #cbd5e1;
+            padding: 2px 8px;
+            border-radius: 999px;
+            display: inline-block;
+            white-space: nowrap;
+            letter-spacing: 0.35px;
+        }
+
+        .chip-hb {
+            background: linear-gradient(135deg, #fff5d0 0%, #edd074 100%);
+            color: #634601;
+            border: 1px solid #c99612;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 999px;
+            display: inline-block;
+            white-space: nowrap;
+            letter-spacing: 0.35px;
+        }
+
+        .status-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .status-chip-ok {
+            background: #e3f4e8;
+            color: #0b5d22;
+            border: 1px solid #a6d6b5;
+        }
+
+        .status-chip-warn {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+
+        .doc-view-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3.5px 9px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--emerald-dark);
+            background: var(--emerald-soft);
+            border: 1px solid #b8d5c2;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: all 0.15s;
+        }
+
+        .doc-view-btn:hover {
+            background: var(--emerald-mid);
+            color: #ffffff;
+            border-color: var(--emerald-dark);
+        }
+
+        .pnr-chip {
+            display: inline-block;
+            background: var(--gold-soft);
+            color: var(--gold-deep);
+            border: 1px solid #e5c668;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 1.5px 7px;
+            border-radius: 6px;
+            margin-left: 5px;
         }
 
         .table-action-btns {
             display: flex;
-            gap: 5px;
+            gap: 6px;
             align-items: center;
             justify-content: center;
+            flex-wrap: nowrap;
         }
 
         .btn-table-icon {
-            padding: 5px 9px;
-            border-radius: 6px;
+            padding: 6px 11px;
+            border-radius: 8px;
             font-size: 11px;
             font-weight: 800;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
-            gap: 4px;
+            gap: 4.5px;
             border: 1px solid transparent;
-            transition: all 0.15s;
+            transition: all 0.18s ease;
+            white-space: nowrap;
         }
 
         .btn-table-badge {
-            background: linear-gradient(135deg, #091322 0%, #172b4d 100%);
-            color: #fde047;
-            border-color: #d4af37;
+            background: linear-gradient(135deg, #042d0f 0%, #0d6627 100%);
+            color: var(--gold-light);
+            border-color: var(--gold);
+            box-shadow: 0 2px 7px rgba(4, 45, 15, 0.2);
         }
 
         .btn-table-badge:hover {
-            filter: brightness(1.2);
+            filter: brightness(1.14);
+            transform: translateY(-1px);
             color: #ffffff;
         }
 
+        .btn-table-gold {
+            background: linear-gradient(135deg, #d4a017 0%, #f1d16d 50%, #c99714 100%);
+            color: #031c0a;
+            border-color: #fff2c2;
+            box-shadow: 0 2px 8px rgba(201, 151, 20, 0.35);
+        }
+
+        .btn-table-gold:hover {
+            filter: brightness(1.06);
+            transform: translateY(-1px);
+            color: #031c0a;
+        }
+
         .btn-table-epass {
-            background: #e0f2fe;
-            color: #0369a1;
-            border-color: #bae6fd;
+            background: var(--emerald-soft);
+            color: var(--emerald-dark);
+            border-color: #b7d6c1;
         }
 
         .btn-table-epass:hover {
-            background: #bae6fd;
-            color: #0c4a6e;
+            background: #d2ebd9;
+            color: var(--emerald-deep);
         }
 
         .btn-table-del {
@@ -730,6 +1175,7 @@
             color: #dc2626;
             border: 1px solid #fecaca;
             cursor: pointer;
+            padding: 6px 8px;
         }
 
         .btn-table-del:hover {
@@ -746,11 +1192,11 @@
         }
 
         .costing-table tr {
-            border-bottom: 1px solid #f1f5f9;
+            border-bottom: 1px solid #eff3ef;
         }
 
         .costing-table td {
-            padding: 10.5px 20px;
+            padding: 11px 22px;
             font-size: 12.5px;
         }
 
@@ -761,27 +1207,29 @@
 
         .costing-table td:last-child {
             text-align: right;
-            font-weight: 700;
+            font-weight: 800;
+            color: var(--emerald-dark);
         }
 
         .costing-table tr.total-row {
-            background: #f8fafc;
-            border-top: 2px solid var(--border-color);
+            background: var(--pearl);
+            border-top: 1.5px solid var(--border-gold);
             font-size: 14px;
-            font-weight: 800;
+            font-weight: 900;
         }
 
         .costing-table tr.total-row td {
-            padding: 13px 20px;
-            color: var(--navy);
+            padding: 13.5px 22px;
+            color: var(--emerald-dark);
         }
 
         .cost-hidden-msg {
             display: none;
-            padding: 30px;
+            padding: 36px;
             text-align: center;
             color: var(--text-muted);
             font-size: 13px;
+            font-weight: 600;
         }
 
         .costing-section.costing-hidden .costing-table {
@@ -791,6 +1239,28 @@
         .costing-section.costing-hidden .cost-hidden-msg {
             display: block;
         }
+
+        /* ══════════════════════════════════════
+           RESPONSIVE
+        ══════════════════════════════════════ */
+        @media (max-width: 1180px) {
+            .top-action-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 12px 20px;
+            }
+            .bar-btn-group {
+                justify-content: flex-start;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-banner { padding: 20px 16px 46px; }
+            .stats-wrapper { padding: 0 14px; }
+            .main-body { padding: 16px 14px 48px; }
+            .hero-voucher-seal { display: none; }
+            .client-info h1 { font-size: 20px; }
+        }
     </style>
 </head>
 
@@ -799,171 +1269,205 @@
     <!-- ══════════════ TOP ACTION BAR ══════════════ -->
     <header class="top-action-bar no-print">
         <div class="bar-brand">
-            <img src="{{ asset('assets/images/Global Hajj.png') }}" alt="Global Hajj & Umrah Services" class="bar-logo-img" onerror="this.src='{{ asset('assets/images/logo.png') }}'">
+            <div class="bar-logo-wrap">
+                <img src="{{ asset('assets/images/Global Hajj.png') }}" alt="Global Hajj & Umrah Services" class="bar-logo-img" onerror="this.src='{{ asset('assets/images/logo.png') }}'">
+            </div>
             <div class="bar-brand-text">
-                <h2>Global Hajj & Umrah Services</h2>
-                <p>Booking Management & Manifest Portal</p>
+                <h2>Global Hajj &amp; Umrah Services</h2>
+                <p>Booking Management &amp; Manifest Portal</p>
             </div>
         </div>
 
         <div class="bar-btn-group">
-            <!-- 1. Bulk Badges Sheet (VIP Executive Feature) -->
-            <a href="{{ route('pilgrim.bulk-badges', $booking->id) }}" target="_blank" class="action-btn btn-gold-luxury" title="Open printable A4 sheet of lanyard badges">
+            <!-- 1. Bulk Badges Sheet -->
+            <a href="{{ route('pilgrim.bulk-badges', $booking->id) }}" target="_blank" class="action-btn btn-gold-luxury" title="Open Hajji ID Cards Sheet (PDF Download)">
                 <i class="mdi mdi-badge-account-horizontal"></i> Hajji ID Card
             </a>
 
             <!-- 2. Hotel Voucher -->
-            <a href="{{ route('booking.voucher', $booking->id) }}" target="_blank" class="action-btn btn-navy-outline">
+            <a href="{{ route('booking.voucher', $booking->id) }}" target="_blank" class="action-btn btn-emerald-outline">
                 <i class="mdi mdi-ticket-confirmation-outline"></i> Hotel Voucher
             </a>
 
             <!-- 3. Agreement -->
-            <a href="{{ URL::signedRoute('booking.agreement', ['booking' => $booking->id]) }}" target="_blank" class="action-btn btn-navy-outline">
+            <a href="{{ URL::signedRoute('booking.agreement', ['booking' => $booking->id]) }}" target="_blank" class="action-btn btn-emerald-outline">
                 <i class="mdi mdi-file-sign"></i> Agreement
             </a>
 
             <!-- 4. Edit Booking -->
-            <a href="{{ route('booking.edit', $booking->id) }}" class="action-btn btn-navy-outline">
-                <i class="mdi mdi-pencil-outline"></i> Edit Booking
+            <a href="{{ route('booking.edit', $booking->id) }}" class="action-btn btn-emerald-outline">
+                <i class="mdi mdi-pencil-outline"></i> Edit
             </a>
 
             <!-- 5. Toggle Costing -->
-            <button class="action-btn btn-secondary-outline" id="toggleCostBtn" onclick="toggleCosting()">
+            <button type="button" class="action-btn btn-secondary-outline" id="toggleCostBtn" onclick="toggleCosting()">
                 <i class="mdi mdi-eye-off-outline" id="toggleCostIcon"></i>
                 <span id="toggleCostText">Hide Costing</span>
             </button>
 
             <!-- 6. Download PDF -->
-            <button class="action-btn btn-secondary-outline" onclick="downloadPDF()">
-                <i class="mdi mdi-file-download-outline"></i> PDF Export
+            <button type="button" class="action-btn btn-pdf-export" id="btnShowPdf" onclick="downloadPDF()">
+                <i class="mdi mdi-file-pdf-box"></i> PDF Export
             </button>
 
             <!-- 7. Back to Index -->
             <a href="{{ route('booking.index') }}" class="action-btn btn-secondary-outline">
-                <i class="mdi mdi-arrow-left"></i> Back to Bookings
+                <i class="mdi mdi-arrow-left"></i> Back
             </a>
         </div>
     </header>
 
-    <!-- ══════════════ HERO BANNER ══════════════ -->
+    <!-- ══════════════ ROYAL EMERALD HERO BANNER ══════════════ -->
     <div class="hero-banner" id="page-top">
-        <div class="hero-flex">
-            <div class="hero-client">
-                <div class="client-avatar">
-                    {{ strtoupper(substr($booking->client->name ?? 'P', 0, 1)) }}
+        <div class="hero-inner">
+            <div class="hero-flex">
+                <div class="hero-client">
+                    <div class="client-avatar-ring">
+                        <div class="client-avatar">
+                            {{ strtoupper(substr($booking->client->name ?? 'P', 0, 1)) }}
+                        </div>
+                    </div>
+                    <div class="client-info">
+                        <div class="client-kicker">
+                            <span>◆</span> PAKISTAN HAJJ MISSION · OFFICIAL BOOKING <span>◆</span>
+                        </div>
+                        <h1>{{ $booking->client->name ?? 'Guest Client' }}</h1>
+                        <div class="client-subtitle">
+                            @if ($booking->client->company_name ?? false)
+                                <span><i class="mdi mdi-office-building me-1"></i>{{ $booking->client->company_name }}</span>
+                                <span class="sub-dot">◆</span>
+                            @endif
+                            <span><i class="mdi mdi-barcode me-1"></i>Voucher #{{ $booking->voucher_number ?? $booking->id }}</span>
+                            @if ($booking->phone)
+                                <span class="sub-dot">◆</span>
+                                <span><i class="mdi mdi-phone me-1"></i>{{ $booking->phone }}</span>
+                            @endif
+                            @if ($booking->care_of)
+                                <span class="sub-dot">◆</span>
+                                <span><i class="mdi mdi-account-arrow-right me-1"></i>C/O: {{ $booking->care_of }}</span>
+                            @endif
+                        </div>
+
+                        <div class="badge-row">
+                            <!-- Package Type -->
+                            <span class="pill-badge" style="background: rgba(229, 184, 59, 0.22); color: #f9e8b3; border: 1px solid rgba(229, 184, 59, 0.55);">
+                                <i class="mdi mdi-kaaba"></i> {{ strtoupper($booking->package_type ?? 'HAJJ') }} {{ $booking->package_year ?? date('Y') }}
+                            </span>
+
+                            <!-- Booking Status -->
+                            @php
+                                $stClass = match(strtolower($booking->status ?? 'pending')) {
+                                    'confirmed' => ['bg' => 'rgba(22, 163, 74, 0.28)', 'color' => '#86efac', 'border' => 'rgba(134, 239, 172, 0.5)'],
+                                    'cancelled' => ['bg' => 'rgba(239, 68, 68, 0.28)', 'color' => '#fca5a5', 'border' => 'rgba(252, 165, 165, 0.5)'],
+                                    default => ['bg' => 'rgba(245, 158, 11, 0.24)', 'color' => '#fde68a', 'border' => 'rgba(253, 230, 138, 0.45)'],
+                                };
+                            @endphp
+                            <span class="pill-badge" style="background: {{ $stClass['bg'] }}; color: {{ $stClass['color'] }}; border: 1px solid {{ $stClass['border'] }};">
+                                <i class="mdi mdi-check-decagram"></i> {{ ucfirst($booking->status ?? 'Pending') }}
+                            </span>
+
+                            <!-- Camp / Maktab -->
+                            @if ($booking->camp)
+                                <span class="pill-badge" style="background: rgba(255, 255, 255, 0.12); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.28);">
+                                    <i class="mdi mdi-tent"></i> {{ $booking->camp }}
+                                </span>
+                            @endif
+
+                            <!-- Qurbani -->
+                            @if ($booking->qurbani_charges > 0 || ($booking->qurbani_option && $booking->qurbani_option !== 'not_included'))
+                                <span class="pill-badge" style="background: rgba(16, 185, 129, 0.22); color: #a7f3d0; border: 1px solid rgba(110, 231, 183, 0.4);">
+                                    <i class="mdi mdi-sheep"></i> Qurbani: {{ ucfirst(str_replace('_', ' ', $booking->qurbani_option)) }} @if($booking->qurbani_qty) ({{ $booking->qurbani_qty }}) @endif
+                                </span>
+                            @endif
+
+                            <!-- Package Name / Code -->
+                            @if ($booking->package && ($booking->package->code || $booking->package->package_number))
+                                <span class="pill-badge" style="background: rgba(2, 26, 8, 0.45); color: #e2eee6; border: 1px solid rgba(249, 232, 179, 0.28);">
+                                    Code: {{ $booking->package->code ?? $booking->package->package_number }}
+                                </span>
+                            @endif
+
+                            <!-- Pax Count -->
+                            <span class="pill-badge" style="background: linear-gradient(135deg, rgba(229, 184, 59, 0.3), rgba(184, 134, 11, 0.25)); color: #fff3c4; border: 1px solid rgba(249, 232, 179, 0.5);">
+                                <i class="mdi mdi-account-group"></i> {{ $booking->persons->count() ?: ($booking->no_of_pax ?? 1) }} Pax
+                            </span>
+                        </div>
+                    </div>
                 </div>
-                <div class="client-info">
-                    <h1>{{ $booking->client->name ?? 'Guest Client' }}</h1>
-                    <div class="client-subtitle">
-                        @if ($booking->client->company_name ?? false)
-                            <span><i class="mdi mdi-office-building me-1"></i>{{ $booking->client->company_name }}</span>
-                            <span>·</span>
-                        @endif
-                        <span><i class="mdi mdi-barcode me-1"></i>Voucher #{{ $booking->voucher_number ?? $booking->id }}</span>
-                        @if ($booking->phone)
-                            <span>·</span>
-                            <span><i class="mdi mdi-phone me-1"></i>{{ $booking->phone }}</span>
-                        @endif
-                        @if ($booking->care_of)
-                            <span>·</span>
-                            <span><i class="mdi mdi-account-arrow-right me-1"></i>C/O: {{ $booking->care_of }}</span>
-                        @endif
-                    </div>
 
-                    <div class="badge-row">
-                        <!-- Package Type -->
-                        @php
-                            $isHajj = strtolower($booking->package_type ?? 'hajj') === 'hajj';
-                        @endphp
-                        <span class="pill-badge" style="background: rgba(201, 168, 76, 0.22); color: #fde047; border: 1px solid rgba(201, 168, 76, 0.45);">
-                            <i class="mdi mdi-kaaba"></i> {{ strtoupper($booking->package_type ?? 'HAJJ') }} {{ $booking->package_year ?? date('Y') }}
-                        </span>
-
-                        <!-- Booking Status -->
-                        @php
-                            $stClass = match(strtolower($booking->status ?? 'pending')) {
-                                'confirmed' => ['bg' => 'rgba(16, 185, 129, 0.22)', 'color' => '#6ee7b7', 'border' => 'rgba(16, 185, 129, 0.45)'],
-                                'cancelled' => ['bg' => 'rgba(239, 68, 68, 0.22)', 'color' => '#fca5a5', 'border' => 'rgba(239, 68, 68, 0.45)'],
-                                default => ['bg' => 'rgba(245, 158, 11, 0.22)', 'color' => '#fcd34d', 'border' => 'rgba(245, 158, 11, 0.45)'],
-                            };
-                        @endphp
-                        <span class="pill-badge" style="background: {{ $stClass['bg'] }}; color: {{ $stClass['color'] }}; border: 1px solid {{ $stClass['border'] }};">
-                            <i class="mdi mdi-check-circle-outline"></i> {{ ucfirst($booking->status ?? 'Pending') }}
-                        </span>
-
-                        <!-- Camp / Maktab -->
-                        @if ($booking->camp)
-                            <span class="pill-badge" style="background: rgba(255, 255, 255, 0.12); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.25);">
-                                <i class="mdi mdi-tent"></i> {{ $booking->camp }}
-                            </span>
-                        @endif
-
-                        <!-- Qurbani -->
-                        @if ($booking->qurbani_charges > 0 || ($booking->qurbani_option && $booking->qurbani_option !== 'not_included'))
-                            <span class="pill-badge" style="background: rgba(16, 185, 129, 0.22); color: #a7f3d0; border: 1px solid rgba(16, 185, 129, 0.35);">
-                                <i class="mdi mdi-sheep"></i> Qurbani: {{ ucfirst(str_replace('_', ' ', $booking->qurbani_option)) }} @if($booking->qurbani_qty) ({{ $booking->qurbani_qty }}) @endif
-                            </span>
-                        @endif
-
-                        <!-- Package Name / Code -->
-                        @if ($booking->package && ($booking->package->code || $booking->package->package_number))
-                            <span class="pill-badge" style="background: rgba(255, 255, 255, 0.08); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.15);">
-                                Code: {{ $booking->package->code ?? $booking->package->package_number }}
-                            </span>
-                        @endif
-
-                        <!-- Pax Count -->
-                        <span class="pill-badge" style="background: rgba(201, 168, 76, 0.25); color: #fef08a; border: 1px solid rgba(201, 168, 76, 0.5);">
-                            <i class="mdi mdi-account-group"></i> {{ $booking->persons->count() ?: ($booking->no_of_pax ?? 1) }} Pax
-                        </span>
-                    </div>
+                <!-- Right Gold Voucher Seal -->
+                <div class="hero-voucher-seal">
+                    <div class="hero-voucher-label">Voucher No.</div>
+                    <div class="hero-voucher-num">#{{ $booking->voucher_number ?? $booking->id }}</div>
+                    <div class="hero-voucher-sub">{{ strtoupper($booking->package_type ?? 'HAJJ') }} · {{ $booking->package_year ?? date('Y') }}</div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ══════════════ QUICK KPI STATS STRIP ══════════════ -->
+    <!-- ══════════════ FLOATING KPI STATS PANEL ══════════════ -->
     @php
         $paxTotal = $booking->persons->count() ?: ($booking->no_of_pax ?? 1);
         $percentPaid = $booking->total_amount > 0 ? min(100, ($booking->total_received / $booking->total_amount) * 100) : 0;
     @endphp
-    <div class="stats-grid">
-        <div class="stat-card">
-            <span class="stat-title">Total Invoice Amount</span>
-            <span class="stat-num" style="color: var(--navy);">PKR {{ number_format($booking->total_amount, 0) }}</span>
-            <span class="stat-sub">Official Package Total</span>
-        </div>
-        <div class="stat-card">
-            <span class="stat-title">Total Received</span>
-            <span class="stat-num" style="color: var(--green);">PKR {{ number_format($booking->total_received, 0) }}</span>
-            <span class="stat-sub">{{ number_format($percentPaid, 1) }}% Cleared</span>
-        </div>
-        <div class="stat-card">
-            <span class="stat-title">Outstanding Balance</span>
-            <span class="stat-num" style="color: {{ $booking->balance > 0 ? 'var(--red)' : 'var(--green)' }};">
-                PKR {{ number_format($booking->balance, 0) }}
-            </span>
-            <span class="stat-sub">{{ $booking->balance > 0 ? 'Pending Collection' : 'Zero Balance — Fully Settled' }}</span>
-        </div>
-        <div class="stat-card">
-            <span class="stat-title">Per Pax Package Cost</span>
-            <span class="stat-num" style="color: var(--gold-dark);">PKR {{ number_format($booking->package_cost, 0) }}</span>
-            <span class="stat-sub">per person rate</span>
-        </div>
-        <div class="stat-card">
-            <span class="stat-title">Registered Pilgrims</span>
-            <span class="stat-num" style="color: var(--navy);">{{ $paxTotal }} Pax</span>
-            <span class="stat-sub">Booking Manifest</span>
-        </div>
-    </div>
+    <div class="stats-wrapper">
+        <div class="stats-panel">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon si-emerald"><i class="mdi mdi-file-document-outline"></i></div>
+                    <div class="stat-body">
+                        <span class="stat-title">Total Invoice</span>
+                        <span class="stat-num" style="color: var(--emerald-dark);">PKR {{ number_format($booking->total_amount, 0) }}</span>
+                        <span class="stat-sub">Official Package Total</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon si-success"><i class="mdi mdi-cash-check"></i></div>
+                    <div class="stat-body">
+                        <span class="stat-title">Total Received</span>
+                        <span class="stat-num" style="color: #15803d;">PKR {{ number_format($booking->total_received, 0) }}</span>
+                        <span class="stat-sub">{{ number_format($percentPaid, 1) }}% Cleared</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon {{ $booking->balance > 0 ? 'si-danger' : 'si-success' }}">
+                        <i class="mdi {{ $booking->balance > 0 ? 'mdi-cash-clock' : 'mdi-check-circle-outline' }}"></i>
+                    </div>
+                    <div class="stat-body">
+                        <span class="stat-title">Outstanding Balance</span>
+                        <span class="stat-num" style="color: {{ $booking->balance > 0 ? 'var(--red)' : '#15803d' }};">
+                            PKR {{ number_format($booking->balance, 0) }}
+                        </span>
+                        <span class="stat-sub">{{ $booking->balance > 0 ? 'Pending Collection' : 'Fully Settled' }}</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon si-gold"><i class="mdi mdi-tag-outline"></i></div>
+                    <div class="stat-body">
+                        <span class="stat-title">Per Pax Cost</span>
+                        <span class="stat-num" style="color: var(--gold-deep);">PKR {{ number_format($booking->package_cost, 0) }}</span>
+                        <span class="stat-sub">Per person rate</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon si-emerald"><i class="mdi mdi-account-group-outline"></i></div>
+                    <div class="stat-body">
+                        <span class="stat-title">Registered Pilgrims</span>
+                        <span class="stat-num" style="color: var(--emerald-dark);">{{ $paxTotal }} Pax</span>
+                        <span class="stat-sub">Booking Manifest</span>
+                    </div>
+                </div>
+            </div>
 
-    <div class="progress-container">
-        <div class="progress-header">
-            <span>Payment Clearance Progress</span>
-            <span style="color: var(--navy);">{{ number_format($percentPaid, 0) }}% Paid</span>
-        </div>
-        <div class="progress-track">
-            <div class="progress-fill" style="width: {{ $percentPaid }}%;"></div>
+            <div class="progress-container">
+                <div class="progress-header">
+                    <span><i class="mdi mdi-progress-check me-1 text-emerald"></i>Payment Clearance Progress</span>
+                    <span class="progress-pct-pill">{{ number_format($percentPaid, 0) }}% Paid</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" style="width: {{ $percentPaid }}%;"></div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -979,13 +1483,13 @@
             <div class="content-card">
                 <div class="card-top">
                     <div class="title-flex">
-                        <i class="mdi mdi-badge-account-outline text-primary"></i> Pilgrim Identity Manifest & ID Badges
+                        <i class="mdi mdi-badge-account-outline"></i> Pilgrim Identity Manifest &amp; ID Badges
                     </div>
                     <div class="d-flex align-items-center gap-2">
-                        <a href="{{ route('pilgrim.bulk-badges', $booking->id) }}" target="_blank" class="btn-table-icon btn-table-badge" title="Print all badges on A4 sheet">
-                            <i class="mdi mdi-printer"></i> Hajji ID Card (All)
+                        <a href="{{ route('pilgrim.bulk-badges', $booking->id) }}" target="_blank" class="btn-table-icon btn-table-gold" title="Download all Hajji ID Cards (PDF)">
+                            <i class="mdi mdi-file-pdf-box"></i> Hajji ID Card (All)
                         </a>
-                        <span class="count-pill">{{ $booking->persons->count() }} Pilgrims</span>
+                        <span class="count-pill">{{ $booking->persons->count() }} {{ $booking->persons->count() === 1 ? 'Pilgrim' : 'Pilgrims' }}</span>
                     </div>
                 </div>
 
@@ -993,17 +1497,17 @@
                     <table class="table-modern">
                         <thead>
                             <tr>
-                                <th style="width: 35px;">#</th>
-                                <th style="width: 45px;">Photo</th>
+                                <th style="width: 36px;">#</th>
+                                <th style="width: 52px;">Photo</th>
                                 <th>Pilgrim Name</th>
-                                <th>Hajj ID & HB #</th>
+                                <th>Hajj ID &amp; HB #</th>
                                 <th>Father / Husband</th>
                                 <th>Passport #</th>
                                 <th>Issue / Expiry</th>
                                 <th>CNIC / Phone</th>
                                 <th>Ticket</th>
                                 <th>Passport Doc</th>
-                                <th style="text-align: center; width: 160px;">ID Card Actions</th>
+                                <th style="text-align: center; width: 195px;">ID Card Actions</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -1011,7 +1515,7 @@
                                 @php
                                     $hajjId = \App\Models\BookingPerson::formatHajjId($person->hajj_id) ?? ('GH27' . str_pad($person->id, 3, '0', STR_PAD_LEFT));
                                     $hbNumber = \App\Models\BookingPerson::formatHbNumber($person->hb_number) ?? 'HB0001';
-                                    
+
                                     $pilgrimPhoto = null;
                                     if (!empty($person->photo) && file_exists(public_path($person->photo))) {
                                         $pilgrimPhoto = asset($person->photo);
@@ -1021,7 +1525,7 @@
                                 @endphp
                                 <tr>
                                     <td>
-                                        <span style="font-weight: 800; color: var(--navy); font-size: 11px;">{{ $loop->iteration }}</span>
+                                        <span style="font-weight: 800; color: var(--emerald-dark); font-size: 11.5px;">{{ $loop->iteration }}</span>
                                     </td>
                                     <td>
                                         @if ($pilgrimPhoto)
@@ -1035,54 +1539,50 @@
                                         @endif
                                     </td>
                                     <td>
-                                        <div style="font-weight: 800; color: var(--navy); font-size: 13px;">{{ $person->full_name }}</div>
+                                        <div style="font-weight: 800; color: var(--emerald-dark); font-size: 13px; white-space: nowrap;">{{ $person->full_name }}</div>
                                         @if($person->gender)
-                                            <span style="font-size: 10.5px; color: var(--text-muted);">
-                                                <i class="mdi {{ strtolower($person->gender) === 'female' ? 'mdi-gender-female text-danger' : 'mdi-gender-male text-primary' }}"></i>
+                                            <span style="font-size: 10.5px; color: var(--text-muted); white-space: nowrap;">
+                                                <i class="mdi {{ strtolower($person->gender) === 'female' ? 'mdi-gender-female text-danger' : 'mdi-gender-male text-emerald' }}"></i>
                                                 {{ ucfirst($person->gender) }}
                                                 @if($person->blood_group) · <strong style="color: #dc2626;">{{ $person->blood_group }}</strong>@endif
                                             </span>
                                         @endif
                                     </td>
                                     <td>
-                                        <div class="d-flex flex-column gap-1">
-                                            <span style="background: #0f1e36; color: #fde047; border: 1px solid #d4af37; font-size: 10px; font-weight: 800; padding: 1.5px 6px; border-radius: 4px; display: inline-block;">
-                                                {{ $hajjId }}
-                                            </span>
-                                            <span style="background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; font-size: 10px; font-weight: 800; padding: 1.5px 6px; border-radius: 4px; display: inline-block;">
-                                                {{ $hbNumber }}
-                                            </span>
+                                        <div class="d-flex flex-column gap-1" style="align-items: flex-start;">
+                                            <span class="chip-hajj">{{ $hajjId }}</span>
+                                            <span class="chip-hb">{{ $hbNumber }}</span>
                                         </div>
                                     </td>
                                     <td>
                                         <span style="font-weight: 600;">{{ $person->father_name ?: '—' }}</span>
                                     </td>
                                     <td>
-                                        <strong style="color: var(--gold-dark); font-size: 13px;">{{ $person->passport_number ?: '—' }}</strong>
+                                        <strong style="color: var(--gold-deep); font-size: 13px; white-space: nowrap;">{{ $person->passport_number ?: '—' }}</strong>
                                     </td>
-                                    <td>
+                                    <td style="white-space: nowrap;">
                                         <div style="font-size: 11.5px;">
                                             <div>Iss: {{ ($person->date_of_issue ?? $person->passport_issue_date) ? \Carbon\Carbon::parse($person->date_of_issue ?? $person->passport_issue_date)->format('d M Y') : '—' }}</div>
-                                            <div style="color: var(--text-muted);">Exp: {{ $person->passport_expiry_date ? \Carbon\Carbon::parse($person->passport_expiry_date)->format('d M Y') : '—' }}</div>
+                                            <div class="text-muted">Exp: {{ $person->passport_expiry_date ? \Carbon\Carbon::parse($person->passport_expiry_date)->format('d M Y') : '—' }}</div>
                                         </div>
                                     </td>
-                                    <td>
+                                    <td style="white-space: nowrap;">
                                         <div style="font-size: 11.5px;">
                                             <div>{{ $person->cnic ?: '—' }}</div>
-                                            <div style="color: var(--text-muted);">{{ $person->phone ?: '—' }}</div>
+                                            <div class="text-muted">{{ $person->phone ?: '—' }}</div>
                                         </div>
                                     </td>
                                     <td>
                                         @if(($person->ticket_status ?? 'on_ticket') === 'without_ticket')
-                                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-1" style="font-size: 10px; font-weight: 800;">Without Ticket</span>
+                                            <span class="status-chip status-chip-warn">Without Ticket</span>
                                         @else
-                                            <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1" style="font-size: 10px; font-weight: 800;">On Ticket</span>
+                                            <span class="status-chip status-chip-ok">On Ticket</span>
                                         @endif
                                     </td>
                                     <td>
                                         @if(!empty($person->passport_image) && file_exists(public_path($person->passport_image)))
-                                            <a href="{{ asset($person->passport_image) }}" target="_blank" class="btn btn-xs btn-outline-info py-0 px-2" style="font-size: 11px;" title="View uploaded passport document">
-                                                <i class="mdi mdi-file-document-outline me-1"></i>View
+                                            <a href="{{ asset($person->passport_image) }}" target="_blank" class="doc-view-btn" title="View uploaded passport document">
+                                                <i class="mdi mdi-file-document-outline"></i> View
                                             </a>
                                         @else
                                             <span class="text-muted small">—</span>
@@ -1090,8 +1590,8 @@
                                     </td>
                                     <td style="text-align: center;">
                                         <div class="table-action-btns">
-                                            <!-- Print Single Hajji ID Card -->
-                                            <a href="{{ route('pilgrim.badge', $person->id) }}" target="_blank" class="btn-table-icon btn-table-badge" title="Print Hajji ID Card">
+                                            <!-- Single Hajji ID Card -->
+                                            <a href="{{ route('pilgrim.badge', $person->id) }}" target="_blank" class="btn-table-icon btn-table-badge" title="Open Hajji ID Card & Download PDF">
                                                 <i class="mdi mdi-badge-account"></i> ID Card
                                             </a>
 
@@ -1123,7 +1623,7 @@
         <!-- ── SECTION 2: HOTEL ACCOMMODATIONS ── -->
         @if ($booking->hotels->count())
             <div class="section-header-title">
-                <i class="mdi mdi-office-building-marker-outline"></i> Accommodation & Hotel Manifest ({{ $booking->hotels->count() }})
+                <i class="mdi mdi-office-building-marker-outline"></i> Accommodation &amp; Hotel Manifest ({{ $booking->hotels->count() }})
             </div>
 
             <div class="hotel-cards-grid">
@@ -1148,8 +1648,8 @@
                                 <span class="hotel-loc-pill {{ $pillClass }}">
                                     <i class="mdi {{ $locIcon }}"></i> {{ $locTitle }}
                                 </span>
-                                <span style="background: #0f1e36; color: #fde047; font-weight: 800; padding: 2px 8px; border-radius: 6px; font-size: 11px;">
-                                    Room: {{ $hotel->room_number ?: '—' }}
+                                <span class="hotel-room-chip">
+                                    Room: {{ $hotel->room_number ?: 'Pending' }}
                                 </span>
                             </div>
 
@@ -1157,7 +1657,7 @@
 
                             <div class="hotel-specs-grid">
                                 <div class="hotel-spec-item">
-                                    <span class="hotel-spec-label">Nights & Type</span>
+                                    <span class="hotel-spec-label">Nights &amp; Type</span>
                                     <span class="hotel-spec-val">{{ $hotel->no_of_nights ?? 1 }} Nights · {{ ucfirst($hotel->room_type ?? 'Sharing') }}</span>
                                 </div>
                                 <div class="hotel-spec-item">
@@ -1185,7 +1685,7 @@
 
         <!-- ── SECTION 3: FLIGHTS & BOOKING PROFILE ── -->
         <div class="section-header-title">
-            <i class="mdi mdi-airplane-takeoff"></i> Flight Schedule & Booking Details
+            <i class="mdi mdi-airplane-takeoff"></i> Flight Schedule &amp; Booking Details
         </div>
 
         <div class="grid-2col">
@@ -1193,18 +1693,18 @@
             <div class="content-card">
                 <div class="card-top">
                     <div class="title-flex">
-                        <i class="mdi mdi-card-account-details-outline text-primary"></i> Booking Overview
+                        <i class="mdi mdi-card-account-details-outline"></i> Booking Overview
                     </div>
                     <span class="count-pill">ID #{{ $booking->id }}</span>
                 </div>
                 <table class="table-kv">
                     <tr>
                         <td>Voucher Number</td>
-                        <td><strong style="color: var(--navy);"><i class="mdi mdi-barcode me-1"></i>{{ $booking->voucher_number ?? '—' }}</strong></td>
+                        <td><strong style="color: var(--emerald-dark);"><i class="mdi mdi-barcode me-1 text-gold"></i>{{ $booking->voucher_number ?? '—' }}</strong></td>
                     </tr>
                     <tr>
                         <td>Passport Number</td>
-                        <td><strong style="color: var(--gold-dark);">{{ $booking->passport_number ?? '—' }}</strong></td>
+                        <td><strong style="color: var(--gold-deep);">{{ $booking->passport_number ?? '—' }}</strong></td>
                     </tr>
                     <tr>
                         <td>CNIC Number</td>
@@ -1225,7 +1725,7 @@
                     @if ($booking->camp)
                     <tr>
                         <td>Camp / Maktab</td>
-                        <td><strong style="color: var(--gold-dark);">{{ $booking->camp }}</strong></td>
+                        <td><strong style="color: var(--emerald-mid);">{{ $booking->camp }}</strong></td>
                     </tr>
                     @endif
                     <tr>
@@ -1249,7 +1749,7 @@
             <div class="content-card">
                 <div class="card-top">
                     <div class="title-flex">
-                        <i class="mdi mdi-airplane-clock text-primary"></i> Flight Itinerary
+                        <i class="mdi mdi-airplane-clock"></i> Flight Itinerary
                     </div>
                     <span class="count-pill">{{ ($booking->departure_date || $booking->arrival_date) ? 'Scheduled' : 'Pending' }}</span>
                 </div>
@@ -1264,9 +1764,9 @@
                             </span>
                         </div>
                         <div class="flight-connector">
-                            <i class="mdi mdi-airplane-takeoff" style="color: var(--gold); font-size: 18px;"></i>
+                            <i class="mdi mdi-airplane-takeoff" style="color: var(--gold-deep); font-size: 19px;"></i>
                             <div class="connector-line"></div>
-                            <span style="font-size: 10px; color: var(--text-muted); font-weight: 700;">{{ $booking->departure_airline ?? ($booking->arrival_airline ?? 'Flight') }}</span>
+                            <span style="font-size: 10px; color: var(--emerald-mid); font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px;">{{ $booking->departure_airline ?? ($booking->arrival_airline ?? 'Flight') }}</span>
                         </div>
                         <div class="flight-point text-end">
                             <span class="flight-code">{{ $booking->arrival_flight ?? 'ARR' }}</span>
@@ -1288,7 +1788,7 @@
                         <td>
                             <strong>{{ $booking->departure_flight ?? '—' }}</strong>
                             @if($booking->departure_pnr)
-                                <span class="badge bg-light text-primary border ms-1">{{ $booking->departure_pnr }}</span>
+                                <span class="pnr-chip">{{ $booking->departure_pnr }}</span>
                             @endif
                         </td>
                     </tr>
@@ -1305,7 +1805,7 @@
                         <td>
                             <strong>{{ $booking->arrival_flight ?? '—' }}</strong>
                             @if($booking->arrival_pnr)
-                                <span class="badge bg-light text-info border ms-1">{{ $booking->arrival_pnr }}</span>
+                                <span class="pnr-chip">{{ $booking->arrival_pnr }}</span>
                             @endif
                         </td>
                     </tr>
@@ -1320,7 +1820,7 @@
         <!-- ── SECTION 4: GROUND TRANSFERS & VISAS ── -->
         @if ($booking->transports->count() || $booking->visas->count())
             <div class="section-header-title">
-                <i class="mdi mdi-bus-clock"></i> Ground Logistics & Visas
+                <i class="mdi mdi-bus-clock"></i> Ground Logistics &amp; Visas
             </div>
 
             <div class="grid-2col">
@@ -1329,7 +1829,7 @@
                     <div class="content-card">
                         <div class="card-top">
                             <div class="title-flex">
-                                <i class="mdi mdi-bus text-primary"></i> Transport Transfers
+                                <i class="mdi mdi-bus"></i> Transport Transfers
                             </div>
                             <span class="count-pill">{{ $booking->transports->count() }}</span>
                         </div>
@@ -1344,9 +1844,9 @@
                             <tbody>
                                 @foreach ($booking->transports as $tr)
                                     <tr>
-                                        <td><strong style="color: var(--navy);">{{ $tr->route }}</strong></td>
+                                        <td><strong style="color: var(--emerald-dark);">{{ $tr->route }}</strong></td>
                                         <td>
-                                            <span class="pill-badge" style="background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1;">
+                                            <span class="pill-badge" style="background: var(--emerald-soft); color: var(--emerald-dark); border: 1px solid #bcd6c4;">
                                                 {{ ucfirst(str_replace('_', ' ', $tr->transport_type ?? 'bus')) }}
                                             </span>
                                         </td>
@@ -1363,7 +1863,7 @@
                     <div class="content-card">
                         <div class="card-top">
                             <div class="title-flex">
-                                <i class="mdi mdi-passport text-primary"></i> Visa Processing
+                                <i class="mdi mdi-passport"></i> Visa Processing
                             </div>
                             <span class="count-pill">{{ $booking->visas->count() }}</span>
                         </div>
@@ -1380,15 +1880,15 @@
                                 @foreach ($booking->visas as $visa)
                                     @php
                                         $vSt = match(strtolower($visa->status ?? 'pending')) {
-                                            'approved' => 'background: #dcfce7; color: #166534; border: 1px solid #bbf7d0;',
-                                            'submitted' => 'background: #fef3c7; color: #92400e; border: 1px solid #fde68a;',
-                                            'rejected' => 'background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca;',
-                                            default => 'background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1;',
+                                            'approved' => 'background: #e3f4e8; color: #0b5d22; border: 1px solid #a6d6b5;',
+                                            'submitted' => 'background: #fdf3cf; color: #755302; border: 1px solid #e0be59;',
+                                            'rejected' => 'background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca;',
+                                            default => 'background: #f1f4f2; color: #526658; border: 1px solid #cfd9d2;',
                                         };
                                     @endphp
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
-                                        <td><strong style="color: var(--navy);">{{ $visa->given_name ?: '—' }}</strong></td>
+                                        <td><strong style="color: var(--emerald-dark);">{{ $visa->given_name ?: '—' }}</strong></td>
                                         <td>{{ $visa->passport_number ?: '—' }}</td>
                                         <td>
                                             <span class="pill-badge" style="{{ $vSt }}">
@@ -1406,13 +1906,13 @@
 
         <!-- ── SECTION 5: FINANCIAL & COSTING SUMMARY ── -->
         <div class="section-header-title">
-            <i class="mdi mdi-cash-multiple"></i> Financial Ledger & Costing Breakdown
+            <i class="mdi mdi-cash-multiple"></i> Financial Ledger &amp; Costing Breakdown
         </div>
 
         <div class="content-card costing-section" id="costingSection">
             <div class="card-top">
                 <div class="title-flex">
-                    <i class="mdi mdi-calculator-variant-outline text-primary"></i> Costing Breakdown
+                    <i class="mdi mdi-calculator-variant-outline"></i> Costing Breakdown
                 </div>
                 <span class="count-pill">Official Account Ledger</span>
             </div>
@@ -1426,7 +1926,7 @@
                 @if ($booking->visa_charges > 0)
                 <tr>
                     <td>Visa Charges</td>
-                    <td>Consular & Service Fees</td>
+                    <td>Consular &amp; Service Fees</td>
                     <td>PKR {{ number_format($booking->visa_charges, 0) }}</td>
                 </tr>
                 @endif
@@ -1455,40 +1955,54 @@
                 <tr style="color: var(--red);">
                     <td><strong><i class="mdi mdi-tag-minus me-1"></i>Discount Applied</strong></td>
                     <td>Concession / Special Rebate</td>
-                    <td><strong>- PKR {{ number_format($booking->discount, 0) }}</strong></td>
+                    <td style="color: var(--red);"><strong>- PKR {{ number_format($booking->discount, 0) }}</strong></td>
                 </tr>
                 @endif
                 <tr class="total-row">
                     <td>Total Amount</td>
                     <td>Net Booking Amount</td>
-                    <td style="color: var(--navy); font-size: 15px;">PKR {{ number_format($booking->total_amount, 0) }}</td>
+                    <td style="color: var(--emerald-dark); font-size: 15.5px;">PKR {{ number_format($booking->total_amount, 0) }}</td>
                 </tr>
                 <tr>
-                    <td style="color: var(--green); font-weight: 700;">Total Received</td>
-                    <td style="color: var(--green);">Payments Credited</td>
-                    <td style="color: var(--green); font-size: 14px;">PKR {{ number_format($booking->total_received, 0) }}</td>
+                    <td style="color: #15803d; font-weight: 800;">Total Received</td>
+                    <td style="color: #15803d;">Payments Credited</td>
+                    <td style="color: #15803d; font-size: 14px;">PKR {{ number_format($booking->total_received, 0) }}</td>
                 </tr>
-                <tr class="total-row" style="background: {{ $booking->balance > 0 ? '#fef2f2' : '#f0fdf4' }};">
-                    <td style="color: {{ $booking->balance > 0 ? 'var(--red-dark)' : 'var(--green-dark)' }};">Balance Due</td>
-                    <td style="color: {{ $booking->balance > 0 ? 'var(--red-dark)' : 'var(--green-dark)' }};">
+                <tr class="total-row" style="background: {{ $booking->balance > 0 ? '#fef2f2' : '#eaf7ee' }}; border-top: 2px solid {{ $booking->balance > 0 ? '#fecaca' : '#9ed4ae' }};">
+                    <td style="color: {{ $booking->balance > 0 ? 'var(--red-dark)' : 'var(--emerald-dark)' }};">Balance Due</td>
+                    <td style="color: {{ $booking->balance > 0 ? 'var(--red-dark)' : 'var(--emerald-mid)' }};">
                         {{ $booking->balance > 0 ? 'Outstanding Dues' : 'Zero Balance — Fully Settled' }}
                     </td>
-                    <td style="color: {{ $booking->balance > 0 ? 'var(--red-dark)' : 'var(--green-dark)' }}; font-size: 16px; font-weight: 900;">
+                    <td style="color: {{ $booking->balance > 0 ? 'var(--red-dark)' : 'var(--emerald-dark)' }}; font-size: 16.5px; font-weight: 900;">
                         PKR {{ number_format($booking->balance, 0) }}
                     </td>
                 </tr>
             </table>
 
             <div class="cost-hidden-msg">
-                <i class="mdi mdi-eye-off-outline" style="font-size: 32px; color: #94a3b8; display: block; margin-bottom: 8px;"></i>
+                <i class="mdi mdi-eye-off-outline" style="font-size: 34px; color: var(--gold); display: block; margin-bottom: 8px;"></i>
                 Financial costing summary is hidden for client presentation.
             </div>
         </div>
 
     </main>
 
+    <div class="export-toast no-print" id="exportToast"></div>
+
     <!-- ══════════════ SCRIPTS ══════════════ -->
     <script>
+        function showToast(message, type = 'ok') {
+            var toast = document.getElementById('exportToast');
+            toast.className = 'export-toast no-print show ' + type;
+            toast.innerHTML = (type === 'ok'
+                ? '<i class="mdi mdi-check-circle"></i> '
+                : '<i class="mdi mdi-alert-circle"></i> ') + message;
+            clearTimeout(window.__showToastTimer);
+            window.__showToastTimer = setTimeout(function() {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+
         /* ── Costing Toggle ── */
         var costingVisible = true;
         function toggleCosting() {
@@ -1507,50 +2021,146 @@
             costingVisible = !costingVisible;
         }
 
-        /* ── PDF Download (html2pdf) ── */
-        function downloadPDF() {
-            var btns = document.querySelectorAll('.no-print');
-            btns.forEach(function(b) {
-                b.style.display = 'none';
+        function sanitizeForCanvas(root, win) {
+            var gcs = (win || window).getComputedStyle;
+            root.querySelectorAll('*').forEach(function(el) {
+                var cs = gcs(el);
+                var r = el.getBoundingClientRect();
+                if (cs.backgroundImage && cs.backgroundImage.indexOf('gradient') !== -1) {
+                    if (r.width < 4 || r.height < 4) {
+                        el.style.backgroundImage = 'none';
+                        if (!el.style.backgroundColor || el.style.backgroundColor === 'rgba(0, 0, 0, 0)') {
+                            el.style.backgroundColor = '#c99714';
+                        }
+                    }
+                }
             });
+        }
 
-            var element = document.getElementById('page-top').parentElement;
-            var clientName = '{{ addslashes($booking->client->name ?? "Booking") }}';
-            var filename = 'Global-Hajj-' + clientName.replace(/\s+/g, '-') + '.pdf';
+        /* ── PDF Download (html2canvas + jsPDF, multi-page A4) ── */
+        async function downloadPDF() {
+            var btn = document.getElementById('btnShowPdf');
+            var origHtml = btn ? btn.innerHTML : '';
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="mdi mdi-loading mdi-spin"></i> Saving PDF...';
+            }
 
-            var opt = {
-                margin: [6, 6, 6, 6],
-                filename: filename,
-                image: {
-                    type: 'jpeg',
-                    quality: 0.98
-                },
-                html2canvas: {
+            var stage = null;
+            try {
+                if (typeof html2canvas !== 'function' || !window.jspdf || !window.jspdf.jsPDF) {
+                    throw new Error('PDF library failed to load. Please refresh the page.');
+                }
+
+                if (document.fonts && document.fonts.ready) {
+                    try { await document.fonts.ready; } catch (e) {}
+                }
+
+                stage = document.createElement('div');
+                stage.className = 'pdf-export-stage';
+                stage.setAttribute('data-pdf-stage', '1');
+
+                // Clone hero banner, floating KPI stats, and main content
+                var heroEl = document.getElementById('page-top');
+                var statsEl = document.querySelector('.stats-wrapper');
+                var mainEl = document.getElementById('pdf-content');
+
+                if (heroEl) stage.appendChild(heroEl.cloneNode(true));
+                if (statsEl) stage.appendChild(statsEl.cloneNode(true));
+                if (mainEl) {
+                    var mainClone = mainEl.cloneNode(true);
+                    mainClone.style.paddingBottom = '28px';
+                    // Keep overflow tables fully visible in PDF
+                    mainClone.querySelectorAll('[style*="overflow-x"]').forEach(function(el) {
+                        el.style.overflowX = 'visible';
+                    });
+                    stage.appendChild(mainClone);
+                }
+
+                // Hide action buttons inside table rows if desired? Keep clean but avoid hover transforms
+                document.body.appendChild(stage);
+
+                var imgs = Array.from(stage.querySelectorAll('img'));
+                await Promise.all(imgs.map(function(img) {
+                    if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+                    return new Promise(function(resolve) {
+                        img.addEventListener('load', resolve, { once: true });
+                        img.addEventListener('error', resolve, { once: true });
+                        setTimeout(resolve, 3500);
+                    });
+                }));
+
+                sanitizeForCanvas(stage, window);
+
+                var canvas = await html2canvas(stage, {
                     scale: 2,
                     useCORS: true,
-                    allowTaint: true,
-                    backgroundColor: '#f8fafc',
-                    logging: false
-                },
-                jsPDF: {
+                    allowTaint: false,
+                    backgroundColor: '#f2f5f2',
+                    scrollX: 0,
+                    scrollY: 0,
+                    width: stage.scrollWidth,
+                    height: stage.scrollHeight,
+                    logging: false,
+                    onclone: function(clonedDoc) {
+                        if (clonedDoc.body) clonedDoc.body.style.zoom = '1';
+                        var st = clonedDoc.querySelector('[data-pdf-stage]');
+                        if (st) sanitizeForCanvas(st, clonedDoc.defaultView);
+                    }
+                });
+
+                var pdf = new window.jspdf.jsPDF({
                     unit: 'mm',
                     format: 'a4',
-                    orientation: 'portrait'
-                },
-                pagebreak: {
-                    mode: ['avoid-all', 'css', 'legacy']
-                }
-            };
+                    orientation: 'portrait',
+                    compress: true
+                });
 
-            html2pdf().set(opt).from(element).save().then(function() {
-                btns.forEach(function(b) {
-                    b.style.display = '';
-                });
-            }).catch(function() {
-                btns.forEach(function(b) {
-                    b.style.display = '';
-                });
-            });
+                var pageW = 210, pageH = 297;
+                var margin = 6;
+                var usableW = pageW - margin * 2;
+                var usableH = pageH - margin * 2;
+
+                // Slice tall canvas cleanly into A4 portrait pages
+                var pxPerMm = canvas.width / usableW;
+                var slicePxH = Math.floor(usableH * pxPerMm);
+                var yOffset = 0;
+                var pageIdx = 0;
+
+                while (yOffset < canvas.height) {
+                    var currentH = Math.min(slicePxH, canvas.height - yOffset);
+                    var pageCanvas = document.createElement('canvas');
+                    pageCanvas.width = canvas.width;
+                    pageCanvas.height = currentH;
+                    var ctx = pageCanvas.getContext('2d');
+                    ctx.fillStyle = '#f2f5f2';
+                    ctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+                    ctx.drawImage(canvas, 0, yOffset, canvas.width, currentH, 0, 0, canvas.width, currentH);
+
+                    if (pageIdx > 0) pdf.addPage();
+                    var imgData = pageCanvas.toDataURL('image/jpeg', 0.95);
+                    var drawH = currentH / pxPerMm;
+                    pdf.addImage(imgData, 'JPEG', margin, margin, usableW, drawH);
+
+                    yOffset += currentH;
+                    pageIdx++;
+                }
+
+                var clientName = @json($booking->client->name ?? 'Booking');
+                var voucherNo = @json((string) ($booking->voucher_number ?? $booking->id));
+                var safeName = String(clientName).replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'Booking';
+                pdf.save('Global-Hajj-' + safeName + '-Voucher-' + voucherNo + '.pdf');
+                showToast('Booking PDF downloaded!');
+            } catch (err) {
+                console.error('Show PDF export error:', err);
+                showToast('PDF download failed: ' + (err && err.message ? err.message : 'Please try again'), 'err');
+            } finally {
+                if (stage && stage.parentNode) stage.parentNode.removeChild(stage);
+                if (btn) {
+                    btn.innerHTML = origHtml;
+                    btn.disabled = false;
+                }
+            }
         }
     </script>
 

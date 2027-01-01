@@ -9,7 +9,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/MaterialDesign-Webfont/7.2.96/css/materialdesignicons.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
     @php
         $pkgType = strtolower($booking->package_type ?? 'hajj');
@@ -19,15 +20,7 @@
         $packageYear = $booking->package_year ?? date('Y');
         $hajjId = \App\Models\BookingPerson::formatHajjId($person->hajj_id) ?? ('GH27' . str_pad($person->id, 3, '0', STR_PAD_LEFT));
         $hbNumber = \App\Models\BookingPerson::formatHbNumber($person->hb_number) ?? 'HB0001';
-        $epassUrl = url('/pilgrim/e-pass/' . $person->id);
-        $qrCodeUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' . urlencode($epassUrl);
-        
-        $pilgrimPhoto = null;
-        if (!empty($person->photo) && file_exists(public_path($person->photo))) {
-            $pilgrimPhoto = asset($person->photo);
-        } elseif (!empty($person->passport_image) && file_exists(public_path($person->passport_image))) {
-            $pilgrimPhoto = asset($person->passport_image);
-        }
+        $safeFileName = 'Hajji_ID_' . trim(preg_replace('/[^A-Za-z0-9]+/', '_', $person->full_name), '_') . '_' . $hajjId;
     @endphp
 
     <style>
@@ -62,13 +55,13 @@
             padding: 12px 20px;
             border-radius: 12px;
             border: 1.5px solid #d4a017;
-            box-shadow: 0 10px 30px rgba(2, 26, 8, 0.45);
+            box-shadow: 0 10px 30px rgba(2, 26, 8, 0.2);
         }
 
         .btn-action {
-            background: linear-gradient(135deg, #d4a017 0%, #b8860b 100%);
-            color: #042d0f;
-            border: 1px solid #f7e1a3;
+            background: linear-gradient(135deg, #063b14 0%, #0e6f2a 100%);
+            color: #f9e8b3;
+            border: 1px solid #d4a017;
             padding: 9px 18px;
             border-radius: 8px;
             font-size: 13px;
@@ -78,13 +71,30 @@
             align-items: center;
             gap: 7px;
             text-decoration: none;
-            box-shadow: 0 4px 12px rgba(212, 160, 23, 0.35);
+            box-shadow: 0 4px 14px rgba(6, 59, 20, 0.28);
             transition: all 0.2s;
         }
 
-        .btn-action:hover {
+        .btn-action:hover:not(:disabled) {
             filter: brightness(1.1);
             transform: translateY(-1px);
+        }
+
+        .btn-action:disabled {
+            opacity: 0.72;
+            cursor: wait;
+        }
+
+        .btn-pdf {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            color: #ffffff;
+            border: 1px solid #f87171;
+            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.32);
+        }
+
+        .btn-pdf:hover:not(:disabled) {
+            filter: brightness(1.12);
+            color: #ffffff;
         }
 
         .btn-secondary {
@@ -94,23 +104,29 @@
             box-shadow: none;
         }
 
-        .btn-secondary:hover {
+        .btn-secondary:hover:not(:disabled) {
             background: #f8fafc;
             border-color: #94a3b8;
         }
 
-        .btn-pdf {
-            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
-            color: #ffffff;
-            border: 1px solid #f87171;
-            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
+        /* ── Export Status Toast ── */
+        .export-toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            z-index: 99999;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
         }
-
-        .btn-pdf:hover {
-            filter: brightness(1.15);
-            transform: translateY(-1px);
-            color: #ffffff;
-        }
+        .export-toast.show { display: inline-flex; }
+        .export-toast.ok { background: #063b14; color: #f9e8b3; border: 1px solid #d4a017; }
+        .export-toast.err { background: #991b1b; color: #ffffff; border: 1px solid #fca5a5; }
 
         /* ── Print Styling ── */
         @media print {
@@ -119,7 +135,8 @@
                 padding: 0;
                 margin: 0;
             }
-            .no-print-bar {
+            .no-print-bar,
+            .export-toast {
                 display: none !important;
             }
             .badge-card {
@@ -140,9 +157,6 @@
 
     <!-- ── Top Actions ── -->
     <div class="no-print-bar">
-        <button class="btn-action" onclick="window.print()">
-            <i class="mdi mdi-printer"></i> Print ID Badge
-        </button>
         <button type="button" class="btn-action btn-pdf" id="btnDownloadPdf" onclick="downloadBadgePdf()">
             <i class="mdi mdi-file-pdf-box"></i> Download PDF
         </button>
@@ -170,31 +184,152 @@
         'cardId' => 'printableBadgeCard',
     ])
 
+    <div class="export-toast" id="exportToast"></div>
+
     <script>
-        function downloadBadgePdf() {
-            const btn = document.getElementById('btnDownloadPdf');
-            const origHtml = btn.innerHTML;
-            btn.innerHTML = '<i class="mdi mdi-loading mdi-spin"></i> Preparing PDF...';
-            btn.disabled = true;
+        const BADGE_FILE_BASE = @json($safeFileName);
 
-            const card = document.getElementById('printableBadgeCard');
-            const opt = {
-                margin:       [0, 0, 0, 0],
-                filename:     'Hajji_ID_{{ preg_replace("/[^A-Za-z0-9]/", "_", $person->full_name) }}_{{ $hajjId }}.pdf',
-                image:        { type: 'jpeg', quality: 0.98 },
-                html2canvas:  { scale: 2.5, useCORS: true, logging: false },
-                jsPDF:        { unit: 'mm', format: [86, 126], orientation: 'portrait' }
-            };
+        function showToast(message, type = 'ok') {
+            const toast = document.getElementById('exportToast');
+            toast.className = 'export-toast show ' + type;
+            toast.innerHTML = (type === 'ok'
+                ? '<i class="mdi mdi-check-circle"></i> '
+                : '<i class="mdi mdi-alert-circle"></i> ') + message;
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3800);
+        }
 
-            html2pdf().set(opt).from(card).save().then(() => {
-                btn.innerHTML = origHtml;
-                btn.disabled = false;
-            }).catch(err => {
-                console.error('PDF generation error, fallback to print:', err);
-                btn.innerHTML = origHtml;
-                btn.disabled = false;
-                window.print();
+        async function inlineQrImages(root) {
+            const qrImgs = Array.from(root.querySelectorAll('img.qr-img'));
+            await Promise.all(qrImgs.map(async (img) => {
+                const src = img.getAttribute('src');
+                if (!src || src.startsWith('data:')) return;
+                try {
+                    const res = await fetch(src, { mode: 'cors', cache: 'force-cache' });
+                    if (!res.ok) return;
+                    const blob = await res.blob();
+                    const dataUrl = await new Promise((resolve, reject) => {
+                        const reader = new FileReader();
+                        reader.onloadend = () => resolve(reader.result);
+                        reader.onerror = reject;
+                        reader.readAsDataURL(blob);
+                    });
+                    img.removeAttribute('crossorigin');
+                    img.src = dataUrl;
+                } catch (e) {
+                    console.warn('QR inline fetch skipped:', e);
+                }
+            }));
+        }
+
+        async function waitForImages(root) {
+            const imgs = Array.from(root.querySelectorAll('img'));
+            await Promise.all(imgs.map((img) => {
+                if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+                return new Promise((resolve) => {
+                    const done = () => resolve();
+                    img.addEventListener('load', done, { once: true });
+                    img.addEventListener('error', done, { once: true });
+                    setTimeout(done, 4000);
+                });
+            }));
+        }
+
+        function sanitizeForCanvas(root) {
+            root.querySelectorAll('*').forEach((el) => {
+                const cs = getComputedStyle(el);
+                const r = el.getBoundingClientRect();
+                if (cs.backgroundImage && cs.backgroundImage.indexOf('gradient') !== -1) {
+                    if (r.width < 4 || r.height < 4) {
+                        el.style.backgroundImage = 'none';
+                        if (!el.style.backgroundColor || el.style.backgroundColor === 'rgba(0, 0, 0, 0)') {
+                            el.style.backgroundColor = '#d8ae3a';
+                        }
+                    }
+                }
             });
+        }
+
+        async function prepareCardClone(cardEl) {
+            const wrap = document.createElement('div');
+            wrap.setAttribute('data-export-wrap', '1');
+            wrap.style.cssText = 'position:fixed;left:-9999px;top:0;pointer-events:none;background:transparent;padding:0;margin:0;width:86mm;height:126mm;overflow:visible;';
+
+            const clone = cardEl.cloneNode(true);
+            clone.removeAttribute('id');
+            clone.classList.add('is-exporting');
+            clone.style.margin = '0';
+            wrap.appendChild(clone);
+            document.body.appendChild(wrap);
+
+            if (document.fonts && document.fonts.ready) {
+                try { await document.fonts.ready; } catch (e) {}
+            }
+            await inlineQrImages(clone);
+            await waitForImages(clone);
+            sanitizeForCanvas(clone);
+
+            return { wrap, clone };
+        }
+
+        async function downloadBadgePdf() {
+            const btnPdf = document.getElementById('btnDownloadPdf');
+            const origHtml = btnPdf.innerHTML;
+
+            btnPdf.disabled = true;
+            btnPdf.innerHTML = '<i class="mdi mdi-loading mdi-spin"></i> Saving PDF...';
+
+            let wrap = null;
+            try {
+                const card = document.getElementById('printableBadgeCard');
+                const prepared = await prepareCardClone(card);
+                wrap = prepared.wrap;
+
+                if (typeof html2canvas !== 'function' || !window.jspdf || !window.jspdf.jsPDF) {
+                    throw new Error('PDF library failed to load. Please refresh.');
+                }
+
+                const canvas = await html2canvas(prepared.clone, {
+                    scale: 3,
+                    useCORS: true,
+                    allowTaint: false,
+                    backgroundColor: '#faf8f2',
+                    scrollX: 0,
+                    scrollY: 0,
+                    logging: false,
+                    onclone: (clonedDoc) => {
+                        if (clonedDoc.body) clonedDoc.body.style.zoom = '1';
+                        clonedDoc.querySelectorAll('[data-export-wrap] *').forEach((el) => {
+                            const cs = clonedDoc.defaultView.getComputedStyle(el);
+                            const r = el.getBoundingClientRect();
+                            if (cs.backgroundImage && cs.backgroundImage.indexOf('gradient') !== -1 && (r.width < 4 || r.height < 4)) {
+                                el.style.backgroundImage = 'none';
+                                el.style.backgroundColor = '#d8ae3a';
+                            }
+                        });
+                    }
+                });
+
+                const imgData = canvas.toDataURL('image/png', 1.0);
+                const pdf = new window.jspdf.jsPDF({
+                    unit: 'mm',
+                    format: [86, 126],
+                    orientation: 'portrait',
+                    compress: true
+                });
+                pdf.addImage(imgData, 'PNG', 0, 0, 86, 126);
+                pdf.save(BADGE_FILE_BASE + '.pdf');
+                showToast('ID Card PDF downloaded!');
+            } catch (err) {
+                console.error('ID Card download error:', err);
+                showToast('Download failed: ' + (err && err.message ? err.message : 'Please try again'), 'err');
+            } finally {
+                if (wrap && wrap.parentNode) wrap.parentNode.removeChild(wrap);
+                btnPdf.innerHTML = origHtml;
+                btnPdf.disabled = false;
+            }
         }
     </script>
 </body>

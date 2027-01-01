@@ -85,6 +85,10 @@
     <!-- Subtle inner hairline gold foil trim -->
     <div class="card-foil-trim"></div>
 
+    <!-- Animated holographic foil sheen (screen only, ignored in PDF/print) -->
+    <div class="card-shimmer" data-html2canvas-ignore="true" aria-hidden="true"></div>
+    <div class="card-gloss" data-html2canvas-ignore="true" aria-hidden="true"></div>
+
     <!-- Top Lanyard Hole -->
     <div class="lanyard-hole-collar">
         <div class="lanyard-hole-guide"></div>
@@ -103,7 +107,11 @@
         </div>
 
         <div class="hero-brand-title">{{ $appName }}</div>
-        <div class="hero-card-pill">HAJJ ID CARD · {{ $packageYear }} / {{ $hijriYear }}H</div>
+        <div class="hero-card-pill">
+            <span class="pill-gem">◆</span>
+            <span>HAJJ ID CARD · {{ $packageYear }} / {{ $hijriYear }}H</span>
+            <span class="pill-gem">◆</span>
+        </div>
     </header>
 
     <!-- ══ Arched Mihrab Portrait Frame Sitting on Gold Foil Wave ══ -->
@@ -195,7 +203,7 @@
             <div class="qr-corners">
                 <span class="qr-c tl"></span><span class="qr-c tr"></span>
                 <span class="qr-c bl"></span><span class="qr-c br"></span>
-                <img src="{{ $qrCodeUrl }}" alt="Scan Live Pass" class="qr-img">
+                <img src="{{ $qrCodeUrl }}" alt="Scan Live Pass" class="qr-img" crossorigin="anonymous">
             </div>
             <div class="qr-info">
                 <div class="qr-title">Scan Live E-Pass</div>
@@ -205,7 +213,7 @@
                 </span>
             </div>
             <div class="qr-helpline">
-                <span class="help-badge">SOS</span>
+                <span class="help-badge"><span class="help-pulse" data-html2canvas-ignore="true"></span>SOS</span>
                 <span class="help-num">{{ $saudiHelpline }}</span>
                 <span class="help-sub">KSA 24/7</span>
             </div>

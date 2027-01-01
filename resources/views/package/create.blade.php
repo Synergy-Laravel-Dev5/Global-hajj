@@ -253,7 +253,7 @@
                                 </div>
                             </div>
 
-                            {{-- Azizia Separate Room Addon --}}
+                            {{-- Azizia Separate Room Addon moved to Booking (Quad is included; Triple/Double upgrade charged per booking)
                             <h5 class="section-subhead">🏢 Azizia Separate Room Add-On Rates</h5>
                             <div class="row g-3">
                                 <div class="col-md-4">
@@ -280,6 +280,11 @@
                                         <input type="number" name="azizia_double_usd" class="form-control" placeholder="USD" value="{{ old('azizia_double_usd') }}">
                                     </div>
                                 </div>
+                            </div>
+                            --}}
+                            <div class="alert alert-light border mt-3 mb-0 py-2 px-3 small text-muted">
+                                <i class="mdi mdi-information-outline text-primary me-1"></i>
+                                <strong>Azizia Note:</strong> Quad / Sharing (4–5 persons) is included in the package. Separate Triple &amp; Double Azizia upgrade charges are added directly inside <strong>Booking</strong>.
                             </div>
 
                             <div class="d-flex justify-content-between mt-4">
